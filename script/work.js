@@ -40,9 +40,15 @@ document.addEventListener("DOMContentLoaded", () => {
             resolve();
           }
         };
-        img.src = slide.slideImg;
+        img.src = slideImageFor(slide);
       });
     });
+  }
+
+  // Phones get a portrait cover with the cards above the title.
+  function slideImageFor(slide) {
+    const isNarrow = window.matchMedia("(max-width: 1000px)").matches;
+    return isNarrow && slide.slideImgMobile ? slide.slideImgMobile : slide.slideImg;
   }
 
   function createSlide(slideIndex) {
@@ -54,7 +60,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const slideImg = document.createElement("div");
     slideImg.className = "slide-img";
     const img = document.createElement("img");
-    img.src = slideData.slideImg;
+    img.src = slideImageFor(slideData);
     img.alt = "";
 
     img.style.opacity = "0";

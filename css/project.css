@@ -95,9 +95,16 @@
   align-items: center;
 }
 
+.project-snapshot picture,
+.project-banner-img picture {
+  display: contents;
+}
+
+/* Keep the whole tile visible: size by whichever of width or height runs
+   out first instead of cropping a fixed 65% box. */
 .project-snapshot img {
-  width: 65%;
-  height: 65%;
+  width: min(70vw, calc(65svh * 16 / 9));
+  height: auto;
   aspect-ratio: 16/9;
   object-fit: cover;
   border: 1px dashed var(--base-secondary-dark);
@@ -224,6 +231,11 @@
   }
 
   .project-banner-img {
+    aspect-ratio: 4/5;
+  }
+
+  .project-snapshot img {
+    width: min(86vw, calc(68svh * 4 / 5));
     aspect-ratio: 4/5;
   }
 
