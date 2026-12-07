@@ -5,7 +5,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Data Poisoning on CNN-based IDS | IEEE Publication | Mahendra Reddy</title>
-    <meta name="description" content="IEEE publication by Mahendra Reddy on quantifying data poisoning impact in CNN-based intrusion detection systems." />
+    <meta name="description" content="IEEE ICCES 2025 paper by Settypalli Mahendra Reddy quantifying label-flipping data poisoning attacks on a CNN-based intrusion detection system." />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://techtyphoon.me/publication3" />
     <link rel="icon" href="/global/site-icon.png" />
@@ -82,10 +82,10 @@
             <div class="publication-meta">
                 <div class="publication-meta-col">
                     <p data-animate-type="line-reveal" data-animate-delay="0.25">
-                        IEEE Conference 2025
+                        IEEE ICCES 2025
                     </p>
                     <p data-animate-type="line-reveal" data-animate-delay="0.3">
-                        Research Paper
+                        Conference Paper
                     </p>
                 </div>
                 <div class="publication-meta-col">
@@ -102,7 +102,7 @@
                             Authors
                         </p>
                         <p data-animate-type="line-reveal" data-animate-delay="0.3">
-                            Mahendra Reddy, et al.
+                            Settypalli Mahendra Reddy, S P Sumukh Vishwa Adithya, Bommu Sridhar Reddy, Swaminadhan Rajula
                         </p>
                     </div>
                 </div>
@@ -112,7 +112,7 @@
 
     <section class="publication-banner-img">
         <div class="container">
-            <img src="/publications/Qunatifying.png" alt="Data Poisoning Impact on CNN-based Intrusion Detection" />
+            <img src="/publications/Qunatifying.png" alt="Data Poisoning on CNN-based IDS" />
         </div>
     </section>
 
@@ -129,19 +129,19 @@
                         Data Poisoning
                     </p>
                     <p data-animate-type="line-reveal" data-animate-delay="0.4" data-animate-on-scroll="true">
-                        Intrusion Detection
+                        Label Flipping
                     </p>
                     <p data-animate-type="line-reveal" data-animate-delay="0.5" data-animate-on-scroll="true">
-                        Adversarial Machine Learning
+                        Intrusion Detection
                     </p>
                     <p data-animate-type="line-reveal" data-animate-delay="0.6" data-animate-on-scroll="true">
-                        CNN Security
+                        Convolutional Neural Networks
                     </p>
                     <p data-animate-type="line-reveal" data-animate-delay="0.7" data-animate-on-scroll="true">
-                        Network Security
+                        CICIDS2017, UNSW-NB15
                     </p>
                     <p data-animate-type="line-reveal" data-animate-delay="0.8" data-animate-on-scroll="true">
-                        Model Robustness
+                        Adversarial Machine Learning
                     </p>
                 </div>
                 <div class="publication-overview-copy">
@@ -150,38 +150,20 @@
                     </p>
                     <br />
                     <p data-animate-type="line-reveal" data-animate-delay="1" data-animate-on-scroll="true">
-                        This research quantifies the vulnerability of Convolutional Neural Network-based Intrusion
-                        Detection Systems (IDS) to data poisoning attacks — a class of adversarial manipulation where
-                        malicious samples are injected into training data to degrade model performance at inference
-                        time. As deep learning models become increasingly relied upon for network security, understanding
-                        their susceptibility to training-time attacks is critical for building trustworthy defense
-                        systems. We present a systematic case study examining multiple poisoning strategies and their
-                        measurable impact on CNN-based IDS accuracy and reliability.
+                        The integration of Artificial Intelligence (AI) into Network Intrusion Detection Systems (IDS) has significantly enhanced their ability to identify complex and novel threats. However, this reliance on data-driven models introduces critical vulnerabilities to adversarial machine learning. Data poisoning attacks, in particular, compromise the integrity of the training process by injecting malicious data, thereby creating systemic weaknesses in the resulting model.
                     </p>
                     <br />
                     <p data-animate-type="line-reveal" data-animate-delay="1.2" data-animate-on-scroll="true">
-                        Our experiments evaluate label-flipping, backdoor injection, and gradient-based poisoning
-                        techniques across varying contamination ratios on standard network intrusion datasets including
-                        NSL-KDD and CICIDS. We measure the degradation in detection rates, the increase in false
-                        positive and false negative rates, and the stealthiness of each attack in evading common data
-                        sanitization defenses. Results demonstrate that even modest poisoning ratios can cause
-                        significant performance degradation, with certain attack strategies reducing detection accuracy
-                        by over 25% while remaining undetectable by standard outlier removal methods.
+                        This paper provides a quantitative analysis of the impact of poisoning attacks on a Convolutional Neural Network (CNN) based IDS designed for network traffic classification. Using the CICIDS2017 and UNSW-NB15 datasets, a targeted label-flipping poisoning attack is simulated, where a fraction of malicious training samples are intentionally mislabeled as benign.
                     </p>
                     <br />
                     <p data-animate-type="line-reveal" data-animate-delay="1.4" data-animate-on-scroll="true">
-                        Beyond quantifying the threat, we evaluate the effectiveness of several defense mechanisms
-                        including robust training algorithms, spectral signature detection, and activation clustering
-                        for identifying poisoned samples. Our analysis provides security practitioners with concrete
-                        risk assessments and actionable recommendations for hardening CNN-based IDS deployments
-                        against data poisoning threats in real-world network environments.
+                        Experimental results demonstrate a severe degradation in model performance, with a notable drop in accuracy, precision, recall, and F1-score. More critically, the attack successfully creates a blind spot, as evidenced by a drastic reduction in recall for the targeted attack category. This study underscores the fragility of AI-based IDS in adversarial settings and highlights the urgent need for robust defense mechanisms. The paper concludes by discussing viable defense strategies, such as data sanitization and adversarial training, to fortify AI-based security systems against such integrity-based attacks.
                     </p>
                 </div>
             </div>
         </div>
     </section>
-
-
 
     <section class="publication-info">
         <div class="container">
@@ -189,23 +171,23 @@
             <div class="publication-info-col">
                 <div class="publication-info-copy">
                     <p class="mono" data-animate-type="scramble" data-animate-delay="0.2" data-animate-on-scroll="true">
-                        <span>&#9654;</span> Methodology
+                        <span>&#9654;</span> Published in
                     </p>
                     <br />
                     <p data-animate-type="line-reveal" data-animate-delay="0.25" data-animate-on-scroll="true">
-                        We designed a controlled experimental framework to isolate the effects of different poisoning
-                        strategies on CNN-based IDS models. Baseline models were trained on clean datasets to establish
-                        reference performance metrics. Poisoned variants were then created by systematically
-                        contaminating training data at 1%, 5%, 10%, and 20% ratios using each attack method. All
-                        models shared identical architectures and hyperparameters to ensure fair comparison.
+                        2025 10th International Conference on Communication and Electronics Systems (ICCES)
                     </p>
-                    <br />
-                    <p data-animate-type="line-reveal" data-animate-delay="0.7" data-animate-on-scroll="true">
-                        Defense evaluations followed a realistic threat model where defenders had no prior knowledge
-                        of the specific attack type employed. Each mitigation technique was applied as a preprocessing
-                        step or training modification, and its effectiveness was measured by the recovery in detection
-                        accuracy relative to clean baselines. Statistical significance testing across multiple random
-                        seeds ensured the reliability and reproducibility of all reported results.
+                    <p data-animate-type="line-reveal" data-animate-delay="0.35" data-animate-on-scroll="true">
+                        Conference: 28-30 October 2025, Coimbatore, India
+                    </p>
+                    <p data-animate-type="line-reveal" data-animate-delay="0.45" data-animate-on-scroll="true">
+                        On IEEE Xplore since 21 January 2026
+                    </p>
+                    <p data-animate-type="line-reveal" data-animate-delay="0.55" data-animate-on-scroll="true">
+                        DOI: <a href="https://doi.org/10.1109/ICCES67310.2025.11337104" target="_blank" rel="noopener noreferrer" style="color: inherit;">10.1109/ICCES67310.2025.11337104</a>
+                    </p>
+                    <p data-animate-type="line-reveal" data-animate-delay="0.65" data-animate-on-scroll="true">
+                        Authors: Settypalli Mahendra Reddy, S P Sumukh Vishwa Adithya, Bommu Sridhar Reddy, Swaminadhan Rajula
                     </p>
                 </div>
             </div>
@@ -217,9 +199,10 @@
             <a href="https://ieeexplore.ieee.org/document/11337104" class="download-btn" target="_blank" rel="noopener noreferrer">View on IEEE Xplore</a>
             <button class="cite-btn" data-citation="@inproceedings{reddy2025poisoning,
   title={Quantifying the Impact of Data Poisoning: A Case Study on CNN-based Intrusion Detection Systems},
-  author={Reddy, Mahendra and others},
-  booktitle={IEEE Conference},
+  author={Reddy, Settypalli Mahendra and Adithya, S P Sumukh Vishwa and Reddy, Bommu Sridhar and Rajula, Swaminadhan},
+  booktitle={2025 10th International Conference on Communication and Electronics Systems (ICCES)},
   year={2025},
+  doi={10.1109/ICCES67310.2025.11337104},
   url={https://ieeexplore.ieee.org/document/11337104}
 }">Cite Paper</button>
             <p class="copyright-notice" style="margin-top: 1rem; font-size: 0.85rem; opacity: 0.6;">© IEEE. Personal use of this material is permitted.</p>
@@ -249,8 +232,8 @@
             <div class="next-publication-header-divider"></div>
             <div class="next-publication-meta">
                 <div class="next-publication-meta-col">
-                    <p>IEEE 2025</p>
-                    <p>Research Paper</p>
+                    <p>IEEE ICECA 2025</p>
+                    <p>Conference Paper</p>
                 </div>
                 <div class="next-publication-meta-col">
                     <div class="next-publication-meta-sub-col">
@@ -259,7 +242,7 @@
                     </div>
                     <div class="next-publication-meta-sub-col">
                         <p>Authors</p>
-                        <p>Mahendra Reddy, et al.</p>
+                        <p>Settypalli Mahendra Reddy, Harshavardhan Reddy Kommidi, Raja Lokesh Sai Varun, Swaminadhan Rajula</p>
                     </div>
                 </div>
             </div>

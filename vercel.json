@@ -43,6 +43,10 @@
     {
       "source": "/publication4",
       "destination": "/publication4.html"
+    },
+    {
+      "source": "/publication5",
+      "destination": "/publication5.html"
     }
   ]
 }

@@ -5,7 +5,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Lightweight Object Detection on Edge Devices | IEEE Publication | Mahendra Reddy</title>
-    <meta name="description" content="IEEE publication by Mahendra Reddy on lightweight deep learning models for real-time object detection on edge devices." />
+    <meta name="description" content="IEEE ICCES 2025 paper by Settypalli Mahendra Reddy comparing YOLOv5n, MobileNet-SSD and EfficientDet-D0 for real-time object detection on edge devices." />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://techtyphoon.me/publication1" />
     <link rel="icon" href="/global/site-icon.png" />
@@ -82,10 +82,10 @@
             <div class="publication-meta">
                 <div class="publication-meta-col">
                     <p data-animate-type="line-reveal" data-animate-delay="0.25">
-                        IEEE Conference 2025
+                        IEEE ICCES 2025
                     </p>
                     <p data-animate-type="line-reveal" data-animate-delay="0.3">
-                        Research Paper
+                        Conference Paper
                     </p>
                 </div>
                 <div class="publication-meta-col">
@@ -94,7 +94,7 @@
                             2025
                         </p>
                         <p data-animate-type="line-reveal" data-animate-delay="0.3">
-                            Deep Learning, Edge Computing
+                            Object Detection, Edge AI
                         </p>
                     </div>
                     <div class="publication-meta-sub-col">
@@ -102,7 +102,7 @@
                             Authors
                         </p>
                         <p data-animate-type="line-reveal" data-animate-delay="0.3">
-                            Mahendra Reddy, et al.
+                            Settypalli Mahendra Reddy, N Charvi Reddy, Harshavardhan Reddy Kommidi, Swaminadhan Rajula
                         </p>
                     </div>
                 </div>
@@ -112,7 +112,7 @@
 
     <section class="publication-banner-img">
         <div class="container">
-            <img src="/publications/comparative.png" alt="Lightweight Deep Learning Object Detection on Edge Devices" />
+            <img src="/publications/comparative.png" alt="Lightweight Object Detection on Edge Devices" />
         </div>
     </section>
 
@@ -132,16 +132,16 @@
                         Edge Computing
                     </p>
                     <p data-animate-type="line-reveal" data-animate-delay="0.5" data-animate-on-scroll="true">
-                        Lightweight CNNs
+                        YOLOv5n
                     </p>
                     <p data-animate-type="line-reveal" data-animate-delay="0.6" data-animate-on-scroll="true">
-                        Real-Time Inference
+                        MobileNet-SSD
                     </p>
                     <p data-animate-type="line-reveal" data-animate-delay="0.7" data-animate-on-scroll="true">
-                        Model Compression
+                        EfficientDet-D0
                     </p>
                     <p data-animate-type="line-reveal" data-animate-delay="0.8" data-animate-on-scroll="true">
-                        Embedded Systems
+                        Model Efficiency
                     </p>
                 </div>
                 <div class="publication-overview-copy">
@@ -150,38 +150,20 @@
                     </p>
                     <br />
                     <p data-animate-type="line-reveal" data-animate-delay="1" data-animate-on-scroll="true">
-                        This paper presents a systematic comparative analysis of lightweight deep learning architectures
-                        optimized for real-time object detection on resource-constrained edge devices. With the growing
-                        demand for on-device intelligence in applications such as autonomous navigation, surveillance,
-                        and industrial automation, deploying accurate yet computationally efficient detection models has
-                        become a critical challenge. We benchmark several state-of-the-art lightweight architectures
-                        including MobileNet-SSD, YOLOv5-Nano, EfficientDet-Lite, and TinyML variants across multiple
-                        edge platforms such as Raspberry Pi, NVIDIA Jetson Nano, and Google Coral.
+                        The proliferation of edge computing has intensified the need for deep learning models that balance high accuracy with the strict computational constraints of on-device deployment. This paper presents a systematic comparative analysis of three influential lightweight object detection networks: YOLOv5n, MobileNet-SSD, and EfficientDet-D0.
                     </p>
                     <br />
                     <p data-animate-type="line-reveal" data-animate-delay="1.2" data-animate-on-scroll="true">
-                        Our evaluation spans key metrics including mean Average Precision (mAP), frames per second (FPS),
-                        memory footprint, power consumption, and thermal behavior under sustained inference loads.
-                        Results reveal significant trade-offs between detection accuracy and inference speed across
-                        different hardware-software configurations. We further investigate the impact of model
-                        compression techniques — quantization, pruning, and knowledge distillation — on balancing
-                        these trade-offs for practical deployment scenarios.
+                        The study synthesizes performance metrics from peer-reviewed literature, focusing on mean Average Precision (mAP), inference speed in Frames Per Second (FPS), model size, and power consumption on representative edge hardware, using the COCO and PASCAL VOC datasets as benchmarks.
                     </p>
                     <br />
                     <p data-animate-type="line-reveal" data-animate-delay="1.4" data-animate-on-scroll="true">
-                        The study provides actionable guidelines for practitioners selecting detection models for
-                        specific edge deployment contexts, demonstrating that no single architecture universally
-                        dominates. Instead, the optimal choice depends heavily on the target hardware constraints,
-                        acceptable latency thresholds, and detection accuracy requirements of the application domain.
-                        Our findings contribute a reproducible benchmarking framework that can be extended to evaluate
-                        future lightweight architectures as they emerge.
+                        The analysis reveals that YOLOv5n offers a compelling balance of high throughput and a compact model size, making it suitable for real-time mobile applications. EfficientDet-D0 achieves superior accuracy and parameter efficiency but at a greater computational cost. MobileNet-SSD excels in high-throughput scenarios where deployment flexibility is key. This work provides a structured framework to guide practitioners in making informed model selections that align with the specific resource limitations and performance targets of edge-based object detection tasks, emphasizing the need for a holistic evaluation beyond accuracy alone.
                     </p>
                 </div>
             </div>
         </div>
     </section>
-
-
 
     <section class="publication-info">
         <div class="container">
@@ -189,23 +171,23 @@
             <div class="publication-info-col">
                 <div class="publication-info-copy">
                     <p class="mono" data-animate-type="scramble" data-animate-delay="0.2" data-animate-on-scroll="true">
-                        <span>&#9654;</span> Methodology
+                        <span>&#9654;</span> Published in
                     </p>
                     <br />
                     <p data-animate-type="line-reveal" data-animate-delay="0.25" data-animate-on-scroll="true">
-                        We established a unified evaluation pipeline to ensure fair comparison across all models and
-                        hardware platforms. Each architecture was trained on the COCO dataset under standardized
-                        conditions and subsequently converted to platform-specific optimized formats (TensorFlow Lite,
-                        ONNX, TensorRT). Inference benchmarks were conducted under controlled thermal and power
-                        conditions with statistical significance testing over multiple runs.
+                        2025 10th International Conference on Communication and Electronics Systems (ICCES)
                     </p>
-                    <br />
-                    <p data-animate-type="line-reveal" data-animate-delay="0.7" data-animate-on-scroll="true">
-                        Model compression experiments applied INT8 quantization, structured pruning at varying sparsity
-                        levels, and knowledge distillation from larger teacher models. Each technique was evaluated
-                        independently and in combination to measure cumulative effects on accuracy degradation and
-                        inference speedup. Power consumption was monitored using external measurement equipment to
-                        capture real-world energy profiles relevant to battery-powered edge deployments.
+                    <p data-animate-type="line-reveal" data-animate-delay="0.35" data-animate-on-scroll="true">
+                        Conference: 28-30 October 2025, Coimbatore, India
+                    </p>
+                    <p data-animate-type="line-reveal" data-animate-delay="0.45" data-animate-on-scroll="true">
+                        On IEEE Xplore since 21 January 2026
+                    </p>
+                    <p data-animate-type="line-reveal" data-animate-delay="0.55" data-animate-on-scroll="true">
+                        DOI: <a href="https://doi.org/10.1109/ICCES67310.2025.11337102" target="_blank" rel="noopener noreferrer" style="color: inherit;">10.1109/ICCES67310.2025.11337102</a>
+                    </p>
+                    <p data-animate-type="line-reveal" data-animate-delay="0.65" data-animate-on-scroll="true">
+                        Authors: Settypalli Mahendra Reddy, N Charvi Reddy, Harshavardhan Reddy Kommidi, Swaminadhan Rajula
                     </p>
                 </div>
             </div>
@@ -215,11 +197,12 @@
     <section class="publication-download">
         <div class="container">
             <a href="https://ieeexplore.ieee.org/document/11337102" class="download-btn" target="_blank" rel="noopener noreferrer">View on IEEE Xplore</a>
-            <button class="cite-btn" data-citation="@inproceedings{reddy2025comparative,
+            <button class="cite-btn" data-citation="@inproceedings{reddy2025lightweight,
   title={A Comparative Study of Lightweight Deep Learning Models for Real-Time Object Detection on Edge Devices},
-  author={Reddy, Mahendra and others},
-  booktitle={IEEE Conference},
+  author={Reddy, Settypalli Mahendra and Reddy, N Charvi and Kommidi, Harshavardhan Reddy and Rajula, Swaminadhan},
+  booktitle={2025 10th International Conference on Communication and Electronics Systems (ICCES)},
   year={2025},
+  doi={10.1109/ICCES67310.2025.11337102},
   url={https://ieeexplore.ieee.org/document/11337102}
 }">Cite Paper</button>
             <p class="copyright-notice" style="margin-top: 1rem; font-size: 0.85rem; opacity: 0.6;">© IEEE. Personal use of this material is permitted.</p>
@@ -231,47 +214,35 @@
         <div class="home-spotlight-top-bar">
             <div class="container">
                 <div class="symbols-container">
-                    <div class="symbol">
-                        <img src="/symbols/s1-light.png" alt="Symbol" />
-                    </div>
-                    <div class="symbol">
-                        <img src="/symbols/s2-light.png" alt="Symbol" />
-                    </div>
-                    <div class="symbol">
-                        <img src="/symbols/s3-light.png" alt="Symbol" />
-                    </div>
+                    <div class="symbol"><img src="/symbols/s1-light.png" alt="Symbol" /></div>
+                    <div class="symbol"><img src="/symbols/s2-light.png" alt="Symbol" /></div>
+                    <div class="symbol"><img src="/symbols/s3-light.png" alt="Symbol" /></div>
                 </div>
                 <div class="symbols-container">
-                    <div class="symbol">
-                        <img src="/symbols/s3-light.png" alt="Symbol" />
-                    </div>
-                    <div class="symbol">
-                        <img src="/symbols/s2-light.png" alt="Symbol" />
-                    </div>
-                    <div class="symbol">
-                        <img src="/symbols/s1-light.png" alt="Symbol" />
-                    </div>
+                    <div class="symbol"><img src="/symbols/s3-light.png" alt="Symbol" /></div>
+                    <div class="symbol"><img src="/symbols/s2-light.png" alt="Symbol" /></div>
+                    <div class="symbol"><img src="/symbols/s1-light.png" alt="Symbol" /></div>
                 </div>
             </div>
         </div>
         <div class="container next-publication-data">
             <div class="next-publication-title">
-                <h3>Automated Vehicle Detection & Counting</h3>
+                <h3>Automated Vehicle Detection &amp; Counting</h3>
             </div>
             <div class="next-publication-header-divider"></div>
             <div class="next-publication-meta">
                 <div class="next-publication-meta-col">
-                    <p>IEEE 2025</p>
-                    <p>Research Paper</p>
+                    <p>IEEE ICONAT 2025</p>
+                    <p>Conference Paper</p>
                 </div>
                 <div class="next-publication-meta-col">
                     <div class="next-publication-meta-sub-col">
                         <p>2025</p>
-                        <p>Computer Vision, Traffic</p>
+                        <p>Computer Vision, Traffic Analysis</p>
                     </div>
                     <div class="next-publication-meta-sub-col">
                         <p>Authors</p>
-                        <p>Mahendra Reddy, et al.</p>
+                        <p>Yelchuri Lakshmi Raj Harsha, N. Neelima, S. Mahendra Reddy, Vivek Venugopal</p>
                     </div>
                 </div>
             </div>
@@ -298,7 +269,6 @@
                 setTimeout(() => { this.textContent = original; }, 2000);
             });
         });
-    </script>
-</body>
+    </script></body>
 
 </html>
