@@ -17,6 +17,21 @@
   box-sizing: border-box;
 }
 
+/* Full-width sections use 100vw, which includes the vertical scrollbar,
+   so the page was a few pixels wider than the window and showed a
+   horizontal scrollbar. Clip sideways overflow without making a new
+   scroll container (keeps GSAP pinning and Lenis working). */
+html {
+  overflow-x: hidden;
+}
+
+@supports (overflow-x: clip) {
+  html,
+  body {
+    overflow-x: clip;
+  }
+}
+
 body {
   font-family: "Host Grotesk";
   background-color: var(--base-100);
