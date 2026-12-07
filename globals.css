@@ -32,6 +32,41 @@ html {
   }
 }
 
+/* Slim scrollbar in the site's palette instead of the browser default.
+   Chrome, Edge and Safari use the ::-webkit-scrollbar rules; Firefox
+   (which has no ::-webkit-scrollbar) uses scrollbar-width/color. */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--base-secondary-dark);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--base-300);
+  border-width: 1px;
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: var(--base-secondary-dark) transparent;
+  }
+}
+
 body {
   font-family: "Host Grotesk";
   background-color: var(--base-100);
