@@ -18,6 +18,7 @@ let isMenuVisible = true;
 let isAnimating = false;
 let splitTexts = [];
 let footerSplitTexts = [];
+let timeSplit = null;
 
 function scrambleText(elements, duration = 0.4) {
   const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*()";
@@ -75,6 +76,7 @@ function initMenu() {
       type: "chars",
     });
     footerSplitTexts.push(split);
+    if (element.classList.contains("menu-time")) timeSplit = split;
 
     gsap.set(split.chars, {
       opacity: 0,
@@ -249,35 +251,46 @@ function handleScroll() {
   lastScrollY = currentScrollY;
 }
 
-function updateTime() {
-  const now = new Date();
-  const timeString = now.toLocaleTimeString("en-US", {
+function getIstTime() {
+  const timeString = new Date().toLocaleTimeString("en-GB", {
     hour12: false,
+    timeZone: "Asia/Kolkata",
   });
+  return `${timeString} IST`;
+}
+
+function updateTime() {
   const timeElement = document.querySelector(".menu-time");
-  if (timeElement) {
-    if (!isOpen) {
-      timeElement.textContent = `${timeString} LOCAL`;
-    } else {
-      const timeSplit = footerSplitTexts.find(
-        (split) => split.element === timeElement
-      );
+  if (!timeElement) return;
 
-      if (timeSplit && timeSplit.chars) {
-        const newText = `${timeString} LOCAL`;
-        const oldChars = timeSplit.chars;
-
-        newText.split("").forEach((char, index) => {
-          if (oldChars[index]) {
-            oldChars[index].textContent = char;
-          }
-        });
-      }
-    }
+  const newText = getIstTime();
+  // Keep the split characters in place so the open/close animation
+  // always works on the live clock instead of detached nodes.
+  // SplitText may or may not keep spaces as chars, so match either way.
+  const chars = timeSplit && timeSplit.chars;
+  const full = newText.split("");
+  const noSpaces = newText.replace(/\s/g, "").split("");
+  const target =
+    chars && chars.length === full.length
+      ? full
+      : chars && chars.length === noSpaces.length
+      ? noSpaces
+      : null;
+  if (target) {
+    target.forEach((char, index) => {
+      chars[index].textContent = char;
+    });
+  } else {
+    timeElement.textContent = newText;
   }
 }
 
 function init() {
+  // Write the real time before the text is split, so the clock never
+  // shows a placeholder.
+  const timeElement = document.querySelector(".menu-time");
+  if (timeElement) timeElement.textContent = getIstTime();
+
   initMenu();
 
   if (menuHeader) {

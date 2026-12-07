@@ -1,35 +1,35 @@
 const slides = [
   {
-    slideTitle: "Autonomous Drone Swarm",
+    slideTitle: "SnapPDF",
     slideDescription:
-      "An IEEE-backed system for coordinating multiple UAVs in search and rescue operations. Features real-time pathfinding and collision avoidance.",
+      "An offline PDF and photo toolkit for Android that never asks for internet or storage access. Now in closed testing on Google Play.",
     slideUrl: "/project",
-    slideTags: ["Robotics", "Python", "IEEE", "AI"],
-    slideImg: "/work/slider-img-1.jpg",
+    slideTags: ["Flutter", "Kotlin", "PDFBox", "ML Kit"],
+    slideImg: "/work/snappdf-cover.jpg",
   },
   {
-    slideTitle: "Blockchain Voting System",
+    slideTitle: "BharatIntel",
     slideDescription:
-      "A decentralized application ensuring secure and transparent elections. Built to solve voter fraud using Ethereum smart contracts.",
+      "An AI pipeline that reads 11 news sources, drops duplicate stories, ranks what matters and writes a daily briefing PDF on its own.",
     slideUrl: "/project2.html",
-    slideTags: ["Blockchain", "Solidity", "React", "Security"],
-    slideImg: "/work/slider-img-2.jpg",
+    slideTags: ["Python", "LLMs", "Embeddings", "React"],
+    slideImg: "/work/bharatintel-cover.jpg",
   },
   {
-    slideTitle: "Smart Grid Analysis",
+    slideTitle: "Finance Backend",
     slideDescription:
-      "Deep learning model for predicting power load in urban environments. Published findings on efficiency improvements in renewable energy sectors.",
+      "A financial records API where viewers read, analysts dig into numbers and only admins change data, with JWT auth and role checks.",
     slideUrl: "/project3.html",
-    slideTags: ["Data Science", "Machine Learning", "Python", "Energy"],
-    slideImg: "/work/slider-img-3.jpg",
+    slideTags: ["Java 17", "Spring Boot", "PostgreSQL", "Docker"],
+    slideImg: "/work/finance-backend-cover.jpg",
   },
   {
-    slideTitle: "IoT Home Automation",
+    slideTitle: "Carousel Studio",
     slideDescription:
-      "A custom hardware-software bridge allowing voice control of legacy appliances. Integrated with Alexa and Google Home APIs.",
+      "Turns one sentence into a ready-to-post social media carousel, from the hook to every slide, so a creator only reviews and tweaks.",
     slideUrl: "/project4.html",
-    slideTags: ["IoT", "Embedded C", "Hardware", "MQTT"],
-    slideImg: "/work/slider-img-4.jpg",
+    slideTags: ["Next.js", "React", "TypeScript", "AI"],
+    slideImg: "/work/carousel-studio-cover.jpg",
   },
 ];
 

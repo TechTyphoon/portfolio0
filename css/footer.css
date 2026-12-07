@@ -43,46 +43,50 @@ footer .footer-top .footer-col:nth-child(1) p.mono {
 footer .footer-email-row {
   width: 75%;
   display: flex;
-  gap: 1rem;
+  align-items: center;
+  gap: 1.5rem;
   padding: 1rem 0;
+  color: var(--base-100);
 }
 
-footer .footer-email-row input {
+footer .footer-email {
   flex: 1;
-  width: 100%;
+  min-width: 0;
   font-family: "Host Grotesk";
   font-weight: 900;
-  font-size: 3rem;
-  color: var(--base-100);
+  font-size: clamp(1.4rem, 3.4vw, 3rem);
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+  transition: color 0.25s ease;
 }
 
-footer .footer-email-row input::placeholder {
-  color: var(--base-secondary-dark);
-  opacity: 0.75;
-}
-
-footer .footer-email-row button {
-  outline: none;
-  border: none;
-  color: var(--base-100);
-  background-color: rgba(255, 255, 255, 0.1);
+footer .footer-email-btn {
+  flex-shrink: 0;
   width: 4rem;
   height: 4rem;
   border-radius: 100%;
+  background-color: rgba(255, 255, 255, 0.1);
   display: flex;
   justify-content: center;
   align-items: center;
+  transition: background-color 0.25s ease, transform 0.25s ease;
 }
 
-footer .footer-email-row button img {
+footer .footer-email-btn img {
   width: 0.75rem;
+  height: auto;
   object-fit: contain;
 }
 
-footer .footer-email-row input {
-  border: none;
-  outline: none;
-  background: none;
+footer .footer-email-row:hover .footer-email,
+footer .footer-email-row:focus-visible .footer-email {
+  color: var(--accent-1);
+}
+
+footer .footer-email-row:hover .footer-email-btn,
+footer .footer-email-row:focus-visible .footer-email-btn {
+  background-color: var(--accent-1);
+  transform: translateX(0.35rem);
 }
 
 footer .footer-bottom {
@@ -138,16 +142,12 @@ footer a {
     width: 100%;
   }
 
-  footer .footer-email-row input {
-    font-size: 2rem;
-  }
-
-  footer .footer-email-row button {
+  footer .footer-email-btn {
     width: 3rem;
     height: 3rem;
   }
 
-  footer .footer-email-row button img {
+  footer .footer-email-btn img {
     width: 0.5rem;
   }
 

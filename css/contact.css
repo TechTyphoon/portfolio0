@@ -29,6 +29,54 @@
   aspect-ratio: 5/3.5;
 }
 
+.contact .contact-gif video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.contact .contact-email {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  align-self: flex-start;
+  color: var(--base-100);
+}
+
+.contact .contact-email-label {
+  font-family: "DM Mono";
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  color: var(--accent-3);
+}
+
+.contact .contact-email-address {
+  font-family: "Host Grotesk";
+  font-weight: 700;
+  font-size: clamp(1.15rem, 2vw, 1.75rem);
+  border-bottom: 2px solid var(--accent-1);
+  padding-bottom: 0.2rem;
+  overflow-wrap: anywhere;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.contact .contact-email:hover .contact-email-address,
+.contact .contact-email:focus-visible .contact-email-address {
+  color: var(--accent-1);
+  border-color: var(--accent-3);
+}
+
+.contact .contact-social {
+  color: inherit;
+}
+
+.contact .contact-social:hover p {
+  color: var(--accent-1);
+}
+
 .home-spotlight-top-bar {
   position: absolute;
   top: 0;
@@ -66,8 +114,7 @@
     width: 95%;
   }
 
-  .contact .home-spotlight-bottom-bar p:nth-child(2),
-  .contact .home-spotlight-bottom-bar p:nth-child(3) {
-    display: none;
+  .contact .container .contact-header {
+    gap: 1.25rem;
   }
 }

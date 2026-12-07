@@ -40,6 +40,25 @@
   gap: 2rem;
 }
 
+.hero .hero-content .hero-eyebrow {
+  margin-bottom: 1.5rem;
+  color: var(--base-secondary-dark);
+}
+
+.hero .hero-content .hero-footer-tags a {
+  font-family: "DM Mono";
+  font-size: 0.85rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  color: inherit;
+  transition: color 0.2s ease;
+}
+
+.hero .hero-content .hero-footer-tags a:hover,
+.hero .hero-content .hero-footer-tags a:focus-visible {
+  color: var(--base-secondary-dark);
+}
+
 .hero .hero-cards {
   position: absolute;
   top: 50%;
@@ -600,7 +619,7 @@
   }
 
   .hero .hero-content .hero-header h1 {
-    font-size: 20vw;
+    font-size: 16.5vw;
   }
 
   .hero .hero-cards {
@@ -610,16 +629,23 @@
 
 @media (max-width: 1000px) {
   .hero .hero-content .hero-header h1 {
-    font-size: 22.5vw;
+    font-size: 15vw;
+  }
+
+  .hero .hero-content .hero-footer {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1.25rem;
   }
 
   .hero .hero-content .hero-footer-copy {
-    display: none;
+    width: 100%;
   }
 
   .hero .hero-content .hero-footer-tags {
     width: 100%;
     justify-content: space-between;
+    gap: 1rem;
   }
 
   .hero .hero-cards .card p {
@@ -704,22 +730,30 @@
 
 @media (max-width: 600px) {
   .hero .hero-content .hero-header h1 {
-    font-size: 25vw;
+    font-size: 15vw;
+  }
+
+  .hero .hero-content .hero-header {
+    padding-top: 12svh;
   }
 
   .hero .hero-cards {
-    top: 65%;
+    top: 47%;
     width: 75%;
   }
 }
 
 @media (max-width: 500px) {
   .hero .hero-content .hero-header h1 {
-    font-size: 30vw;
+    font-size: 15vw;
   }
 
   .hero .hero-cards {
-    width: 85%;
+    width: 80%;
+  }
+
+  .hero .hero-content .hero-footer-copy p.md {
+    font-size: 0.95rem;
   }
 }
 
