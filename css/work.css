@@ -130,7 +130,8 @@
 
 @media (max-width: 1000px) {
   .slide-header {
-    top: 50%;
+    /* Sit below the cards in the phone cover image */
+    top: 66%;
     bottom: unset;
     transform: translate(-50%, -50%);
     width: 90%;

@@ -13,7 +13,8 @@
 }
 
 .contact .container .contact-header {
-  width: 70%;
+  /* Leave room for the video on the right so the title never runs under it */
+  width: 62%;
   display: flex;
   flex-direction: column;
   gap: 2rem;

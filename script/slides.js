@@ -6,6 +6,7 @@ const slides = [
     slideUrl: "/project",
     slideTags: ["Flutter", "Kotlin", "PDFBox", "ML Kit"],
     slideImg: "/work/snappdf-cover.jpg",
+    slideImgMobile: "/work/snappdf-slide-m.jpg",
   },
   {
     slideTitle: "BharatIntel",
@@ -14,6 +15,7 @@ const slides = [
     slideUrl: "/project2.html",
     slideTags: ["Python", "LLMs", "Embeddings", "React"],
     slideImg: "/work/bharatintel-cover.jpg",
+    slideImgMobile: "/work/bharatintel-slide-m.jpg",
   },
   {
     slideTitle: "Finance Backend",
@@ -22,6 +24,7 @@ const slides = [
     slideUrl: "/project3.html",
     slideTags: ["Java 17", "Spring Boot", "PostgreSQL", "Docker"],
     slideImg: "/work/finance-backend-cover.jpg",
+    slideImgMobile: "/work/finance-backend-slide-m.jpg",
   },
   {
     slideTitle: "Carousel Studio",
@@ -30,6 +33,7 @@ const slides = [
     slideUrl: "/project4.html",
     slideTags: ["Next.js", "React", "TypeScript", "AI"],
     slideImg: "/work/carousel-studio-cover.jpg",
+    slideImgMobile: "/work/carousel-studio-slide-m.jpg",
   },
 ];
 
