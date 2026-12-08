@@ -1,5 +1,23 @@
 document.documentElement.classList.add("js");
 
+// theme: system (default) -> light -> dark
+const root = document.documentElement;
+const themeBtn = document.querySelector(".theme-btn");
+const LABEL = { system: "match system", light: "light", dark: "dark" };
+const applyTheme = (pref) => {
+  root.dataset.themePref = pref;
+  if (pref === "system") delete root.dataset.theme; else root.dataset.theme = pref;
+  try { pref === "system" ? localStorage.removeItem("theme") : localStorage.setItem("theme", pref); } catch {}
+  if (themeBtn) { const l = "Theme: " + LABEL[pref]; themeBtn.setAttribute("aria-label", l); themeBtn.title = l; }
+};
+if (themeBtn) {
+  applyTheme(root.dataset.themePref || "system");
+  themeBtn.addEventListener("click", () => {
+    const order = ["system", "light", "dark"];
+    applyTheme(order[(order.indexOf(root.dataset.themePref || "system") + 1) % 3]);
+  });
+}
+
 // header border once scrolled
 const header = document.querySelector(".site-header");
 const onScroll = () => header && header.classList.toggle("scrolled", window.scrollY > 8);
