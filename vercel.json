@@ -1,52 +1,31 @@
 {
-  "rewrites": [
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
     {
-      "source": "/about",
-      "destination": "/about.html"
+      "source": "/index",
+      "destination": "/",
+      "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(work|publications|global)/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000"
+        }
+      ]
     },
     {
-      "source": "/work",
-      "destination": "/work.html"
-    },
-    {
-      "source": "/project",
-      "destination": "/project.html"
-    },
-    {
-      "source": "/project2",
-      "destination": "/project2.html"
-    },
-    {
-      "source": "/project3",
-      "destination": "/project3.html"
-    },
-    {
-      "source": "/project4",
-      "destination": "/project4.html"
-    },
-    {
-      "source": "/contact",
-      "destination": "/contact.html"
-    },
-    {
-      "source": "/publication1",
-      "destination": "/publication1.html"
-    },
-    {
-      "source": "/publication2",
-      "destination": "/publication2.html"
-    },
-    {
-      "source": "/publication3",
-      "destination": "/publication3.html"
-    },
-    {
-      "source": "/publication4",
-      "destination": "/publication4.html"
-    },
-    {
-      "source": "/publication5",
-      "destination": "/publication5.html"
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
     }
   ]
 }

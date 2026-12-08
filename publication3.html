@@ -1,288 +1,95 @@
 <!DOCTYPE html>
 <html lang="en">
-
-<head>
+  <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Data Poisoning on CNN-based IDS | IEEE Publication | Mahendra Reddy</title>
-    <meta name="description" content="IEEE ICCES 2025 paper by Settypalli Mahendra Reddy quantifying label-flipping data poisoning attacks on a CNN-based intrusion detection system." />
-    <meta name="robots" content="index, follow" />
-    <link rel="canonical" href="https://techtyphoon.me/publication3" />
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="TechTyphoon" />
-    <meta property="og:title" content="Data Poisoning on CNN-based IDS | IEEE Publication | Mahendra Reddy" />
-    <meta property="og:description" content="IEEE ICCES 2025 paper by Settypalli Mahendra Reddy quantifying label-flipping data poisoning attacks on a CNN-based intrusion detection system." />
-    <meta property="og:url" content="https://techtyphoon.me/publication3" />
-    <meta property="og:image" content="https://techtyphoon.me/global/og-image.jpg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Quantifying the Impact of Data Poisoning: A Case Study on CNN-based Intrusion Detection Systems | Mahendra Reddy, IEEE ICCES 2025</title>
+    <meta name="description" content="IEEE ICCES 2025 paper by Settypalli Mahendra Reddy, S P Sumukh Vishwa Adithya and others. The integration of Artificial Intelligence (AI) into Network Intrusion Detection Systems (IDS) has significantly…" />
+    <meta name="author" content="Mahendra Reddy" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="https://www.techtyphoon.me/publication3" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Mahendra Reddy" />
+    <meta property="og:title" content="Quantifying the Impact of Data Poisoning: A Case Study on CNN-based Intrusion Detection Systems | Mahendra Reddy, IEEE ICCES 2025" />
+    <meta property="og:description" content="IEEE ICCES 2025 paper by Settypalli Mahendra Reddy, S P Sumukh Vishwa Adithya and others. The integration of Artificial Intelligence (AI) into Network Intrusion Detection Systems (IDS) has significantly…" />
+    <meta property="og:url" content="https://www.techtyphoon.me/publication3" />
+    <meta property="og:image" content="https://www.techtyphoon.me/global/og-image.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="en_IN" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@TechTyph00n" />
-    <meta name="twitter:title" content="Data Poisoning on CNN-based IDS | IEEE Publication | Mahendra Reddy" />
-    <meta name="twitter:description" content="IEEE ICCES 2025 paper by Settypalli Mahendra Reddy quantifying label-flipping data poisoning attacks on a CNN-based intrusion detection system." />
-    <meta name="twitter:image" content="https://techtyphoon.me/global/og-image.jpg" />
-    <meta name="theme-color" content="#f9f4eb" />
+    <meta name="twitter:creator" content="@TechTyph00n" />
+    <meta name="twitter:title" content="Quantifying the Impact of Data Poisoning: A Case Study on CNN-based Intrusion Detection Systems | Mahendra Reddy, IEEE ICCES 2025" />
+    <meta name="twitter:description" content="IEEE ICCES 2025 paper by Settypalli Mahendra Reddy, S P Sumukh Vishwa Adithya and others. The integration of Artificial Intelligence (AI) into Network Intrusion Detection Systems (IDS) has significantly…" />
+    <meta name="twitter:image" content="https://www.techtyphoon.me/global/og-image.jpg" />
+    <meta name="theme-color" content="#0d0d0c" />
     <link rel="icon" href="/global/site-icon.png" />
-    <link rel="stylesheet" href="/globals.css" />
-    <link rel="stylesheet" href="/css/transition.css" />
-    <link rel="stylesheet" href="/css/menu.css" />
-    <link rel="stylesheet" href="/css/publication.css" />
-</head>
-
-<body>
-    <div class="transition">
-        <div class="transition-overlay overlay"></div>
-        <div class="transition-logo">
-            <img src="/global/logo.png" alt="Logo" />
-        </div>
-    </div>
-
-    <div class="mask-transition"></div>
-    <div class="mask-bg-overlay"></div>
-
-    <nav class="menu">
-      <div class="menu-header">
-        <a href="#" class="menu-logo" aria-label="Open menu"><img src="/global/logo.png" alt="TechTyphoon logo" /></a>
-        <button class="menu-toggle" aria-label="Toggle menu">
-          <div class="menu menu-hamburger-icon">
-            <span class="menu-item"></span>
-            <span class="menu-item"></span>
-          </div>
-        </button>
+    <link rel="apple-touch-icon" href="/global/site-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@500&display=swap" />
+    <link rel="stylesheet" href="/css/site.css" />
+    <meta name="citation_title" content="Quantifying the Impact of Data Poisoning: A Case Study on CNN-based Intrusion Detection Systems" />
+    <meta name="citation_author" content="Settypalli Mahendra Reddy" />
+    <meta name="citation_author" content="S P Sumukh Vishwa Adithya" />
+    <meta name="citation_author" content="Bommu Sridhar Reddy" />
+    <meta name="citation_author" content="Swaminadhan Rajula" />
+    <meta name="citation_publication_date" content="2026/01/21" />
+    <meta name="citation_conference_title" content="2025 10th International Conference on Communication and Electronics Systems (ICCES)" />
+    <meta name="citation_publisher" content="IEEE" />
+    <meta name="citation_doi" content="10.1109/ICCES67310.2025.11337104" />
+    <meta name="citation_abstract_html_url" content="https://ieeexplore.ieee.org/document/11337104" />
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "@id": "https://www.techtyphoon.me/#person", "name": "Mahendra Reddy", "givenName": "Mahendra", "familyName": "Reddy", "alternateName": ["Settypalli Mahendra Reddy", "S. Mahendra Reddy", "TechTyphoon"], "url": "https://www.techtyphoon.me/", "image": "https://www.techtyphoon.me/global/og-image.jpg", "email": "mailto:techtyphoon.html@gmail.com", "jobTitle": "Full-Stack Developer", "description": "Full-stack developer in Bengaluru building web apps, Android apps and AI pipelines, with five papers on IEEE Xplore.", "worksFor": {"@type": "Organization", "name": "EduTinker"}, "alumniOf": {"@type": "CollegeOrUniversity", "name": "Amrita Vishwa Vidyapeetham", "department": "Amrita School of Engineering, Bengaluru"}, "address": {"@type": "PostalAddress", "addressLocality": "Bengaluru", "addressCountry": "IN"}, "knowsAbout": ["Full-stack development", "React", "Next.js", "TypeScript", "Flutter", "Kotlin", "Spring Boot", "Python", "LLM pipelines", "Federated learning", "Edge AI", "IoT security"], "sameAs": ["https://github.com/TechTyphoon", "https://www.linkedin.com/in/s-mahendra-reddy/", "https://x.com/TechTyph00n", "https://ieeexplore.ieee.org/author/557699179520819"]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "headline": "Quantifying the Impact of Data Poisoning: A Case Study on CNN-based Intrusion Detection Systems", "name": "Quantifying the Impact of Data Poisoning: A Case Study on CNN-based Intrusion Detection Systems", "author": [{"@id": "https://www.techtyphoon.me/#person"}, {"@type": "Person", "name": "S P Sumukh Vishwa Adithya"}, {"@type": "Person", "name": "Bommu Sridhar Reddy"}, {"@type": "Person", "name": "Swaminadhan Rajula"}], "datePublished": "2026-01-21", "publisher": {"@type": "Organization", "name": "IEEE"}, "isPartOf": {"@type": "PublicationEvent", "name": "2025 10th International Conference on Communication and Electronics Systems (ICCES)", "location": "Coimbatore, India"}, "sameAs": ["https://doi.org/10.1109/ICCES67310.2025.11337104", "https://ieeexplore.ieee.org/document/11337104"], "identifier": {"@type": "PropertyValue", "propertyID": "DOI", "value": "10.1109/ICCES67310.2025.11337104"}, "url": "https://www.techtyphoon.me/publication3", "keywords": "Data Poisoning, Label Flipping, Intrusion Detection, Convolutional Neural Networks, CICIDS2017, UNSW-NB15, Adversarial Machine Learning"}</script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="/" aria-label="Mahendra Reddy, home">Mahendra Reddy <small>TechTyphoon</small></a>
+        <nav class="nav" aria-label="Main"><a href="/work">Work</a><a href="/research" aria-current="page">Research</a><a href="/about">About</a><a href="/contact">Contact</a></nav>
+        <span class="status"><span class="dot" aria-hidden="true"></span>Open to remote roles</span>
+        <button class="menu-btn" aria-expanded="false" aria-label="Open menu">Menu</button>
       </div>
-      <div class="menu-overlay">
-        <nav class="menu-nav" aria-label="Main">
-          <ul>
-            <li><a href="/">Home</a></li>
-            <li><a href="/about">About</a></li>
-            <li><a href="/work">Projects</a></li>
-            <li><a href="/contact">Contact</a></li>
-          </ul>
-        </nav>
-        <div class="menu-footer">
-          <div class="menu-social">
-            <a href="https://github.com/TechTyphoon" target="_blank" rel="noopener noreferrer"><span>&#9654;</span> GitHub</a>
-            <a href="https://www.linkedin.com/in/s-mahendra-reddy/" target="_blank" rel="noopener noreferrer"><span>&#9654;</span> LinkedIn</a>
-            <a href="https://x.com/TechTyph00n" target="_blank" rel="noopener noreferrer"><span>&#9654;</span> X</a>
-          </div>
-          <div class="menu-time">--:--:-- IST</div>
+    </header>
+    <main id="main">
+      <article>
+      <section class="page-head wrap">
+        <span class="label reveal"><a href="/research">Research</a> / IEEE ICCES 2025</span>
+        <h1 class="long reveal">Quantifying the Impact of Data Poisoning: A Case Study on CNN-based Intrusion Detection Systems</h1>
+        <p class="authors reveal"><b>Settypalli Mahendra Reddy</b>, S P Sumukh Vishwa Adithya, Bommu Sridhar Reddy, Swaminadhan Rajula</p>
+        <div class="meta-grid reveal">
+          <div><span class="label">Conference</span>IEEE ICCES 2025, Coimbatore, India</div>
+          <div><span class="label">Held</span>28–30 October 2025</div>
+          <div><span class="label">On IEEE Xplore</span>21 January 2026</div>
+          <div><span class="label">DOI</span><a class="link" href="https://doi.org/10.1109/ICCES67310.2025.11337104" target="_blank" rel="noopener">10.1109/ICCES67310.2025.11337104</a></div>
         </div>
+      </section>
+      <section class="wrap">
+        <div class="block"><span class="label reveal">Abstract</span><div class="body abstract reveal"><p>The integration of Artificial Intelligence (AI) into Network Intrusion Detection Systems (IDS) has significantly enhanced their ability to identify complex and novel threats. However, this reliance on data-driven models introduces critical vulnerabilities to adversarial machine learning. Data poisoning attacks, in particular, compromise the integrity of the training process by injecting malicious data, thereby creating systemic weaknesses in the resulting model.</p><p>This paper provides a quantitative analysis of the impact of poisoning attacks on a Convolutional Neural Network (CNN) based IDS designed for network traffic classification. Using the CICIDS2017 and UNSW-NB15 datasets, a targeted label-flipping poisoning attack is simulated, where a fraction of malicious training samples are intentionally mislabeled as benign.</p><p>Experimental results demonstrate a severe degradation in model performance, with a notable drop in accuracy, precision, recall, and F1-score. More critically, the attack successfully creates a blind spot, as evidenced by a drastic reduction in recall for the targeted attack category. This study underscores the fragility of AI-based IDS in adversarial settings and highlights the urgent need for robust defense mechanisms. The paper concludes by discussing viable defense strategies, such as data sanitization and adversarial training, to fortify AI-based security systems against such integrity-based attacks.</p></div></div>
+        <div class="block"><span class="label reveal">Keywords</span><div class="body reveal"><ul class="kw"><li>Data Poisoning</li><li>Label Flipping</li><li>Intrusion Detection</li><li>Convolutional Neural Networks</li><li>CICIDS2017, UNSW-NB15</li><li>Adversarial Machine Learning</li></ul></div></div>
+        <div class="block"><span class="label reveal">Published in</span><div class="body reveal"><p>2025 10th International Conference on Communication and Electronics Systems (ICCES). Coimbatore, India, 28–30 October 2025.</p><p><a class="btn" href="https://ieeexplore.ieee.org/document/11337104" target="_blank" rel="noopener">Read it on IEEE Xplore <span class="arrow">↗</span></a></p><div class="paper-thumb"><img src="/publications/Qunatifying.jpg" width="900" height="951" loading="lazy" decoding="async" alt="First page of Quantifying the Impact of Data Poisoning: A Case Study on CNN-based Intrusion Detection Systems" /></div></div></div>
+        <div class="block"><span class="label reveal">Cite</span><div class="body reveal"><div class="cite"><button class="copy" type="button" data-copy="bib">Copy</button><pre id="bib">@inproceedings{reddy2025data,
+  title     = {Quantifying the Impact of Data Poisoning: A Case Study on CNN-based Intrusion Detection Systems},
+  author    = {Settypalli Mahendra Reddy and S P Sumukh Vishwa Adithya and Bommu Sridhar Reddy and Swaminadhan Rajula},
+  booktitle = {2025 10th International Conference on Communication and Electronics Systems (ICCES)},
+  year      = {2025},
+  publisher = {IEEE},
+  doi       = {10.1109/ICCES67310.2025.11337104},
+  url       = {https://ieeexplore.ieee.org/document/11337104}
+}</pre></div><p style="margin-top:16px;font-size:14px" class="muted">© IEEE. Abstract shown for personal, non-commercial use.</p></div></div>
+      </section>
+      </article>
+      <a class="next wrap" href="/publication4"><span class="label">Next paper</span><span class="t" style="font-size:clamp(28px,4vw,56px)">RAFL <span class="arrow">↗</span></span></a>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <span>© 2026 Mahendra Reddy · TechTyphoon</span>
+        <span>Bengaluru · <span data-clock>IST</span></span>
+        <span class="note">Designed and built by hand. <a class="link" href="#main">Back to top ↑</a></span>
       </div>
-    </nav>
-
-    <div class="home-spotlight-top-bar">
-        <div class="container">
-            <div class="symbols-container">
-                <div class="symbol">
-                    <img src="/symbols/s1-dark.png" alt="Symbol" />
-                </div>
-            </div>
-            <div class="symbols-container">
-                <div class="symbol">
-                    <img src="/symbols/s1-dark.png" alt="Symbol" />
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <section class="publication-header">
-        <div class="container">
-            <div class="publication-title">
-                <h3 data-animate-type="reveal" data-animate-delay="0.25">
-                    Quantifying the Impact of Data Poisoning: A Case Study on CNN-based Intrusion Detection Systems
-                </h3>
-            </div>
-            <div class="publication-header-divider"></div>
-            <div class="publication-meta">
-                <div class="publication-meta-col">
-                    <p data-animate-type="line-reveal" data-animate-delay="0.25">
-                        IEEE ICCES 2025
-                    </p>
-                    <p data-animate-type="line-reveal" data-animate-delay="0.3">
-                        Conference Paper
-                    </p>
-                </div>
-                <div class="publication-meta-col">
-                    <div class="publication-meta-sub-col">
-                        <p data-animate-type="line-reveal" data-animate-delay="0.25">
-                            2025
-                        </p>
-                        <p data-animate-type="line-reveal" data-animate-delay="0.3">
-                            Cybersecurity, Adversarial ML
-                        </p>
-                    </div>
-                    <div class="publication-meta-sub-col">
-                        <p data-animate-type="line-reveal" data-animate-delay="0.25">
-                            Authors
-                        </p>
-                        <p data-animate-type="line-reveal" data-animate-delay="0.3">
-                            Settypalli Mahendra Reddy, S P Sumukh Vishwa Adithya, Bommu Sridhar Reddy, Swaminadhan Rajula
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="publication-banner-img">
-        <div class="container">
-            <img src="/publications/Qunatifying.jpg" alt="Data Poisoning on CNN-based IDS" />
-        </div>
-    </section>
-
-    <section class="publication-overview">
-        <div class="container">
-            <div class="publication-overview-col"></div>
-            <div class="publication-overview-col">
-                <div class="publication-keywords">
-                    <p class="mono" data-animate-type="scramble" data-animate-delay="0.2" data-animate-on-scroll="true">
-                        <span>&#9654;</span> Keywords
-                    </p>
-                    <br />
-                    <p data-animate-type="line-reveal" data-animate-delay="0.3" data-animate-on-scroll="true">
-                        Data Poisoning
-                    </p>
-                    <p data-animate-type="line-reveal" data-animate-delay="0.4" data-animate-on-scroll="true">
-                        Label Flipping
-                    </p>
-                    <p data-animate-type="line-reveal" data-animate-delay="0.5" data-animate-on-scroll="true">
-                        Intrusion Detection
-                    </p>
-                    <p data-animate-type="line-reveal" data-animate-delay="0.6" data-animate-on-scroll="true">
-                        Convolutional Neural Networks
-                    </p>
-                    <p data-animate-type="line-reveal" data-animate-delay="0.7" data-animate-on-scroll="true">
-                        CICIDS2017, UNSW-NB15
-                    </p>
-                    <p data-animate-type="line-reveal" data-animate-delay="0.8" data-animate-on-scroll="true">
-                        Adversarial Machine Learning
-                    </p>
-                </div>
-                <div class="publication-overview-copy">
-                    <p class="mono" data-animate-type="scramble" data-animate-delay="0.9" data-animate-on-scroll="true">
-                        <span>&#9654;</span> Abstract
-                    </p>
-                    <br />
-                    <p data-animate-type="line-reveal" data-animate-delay="1" data-animate-on-scroll="true">
-                        The integration of Artificial Intelligence (AI) into Network Intrusion Detection Systems (IDS) has significantly enhanced their ability to identify complex and novel threats. However, this reliance on data-driven models introduces critical vulnerabilities to adversarial machine learning. Data poisoning attacks, in particular, compromise the integrity of the training process by injecting malicious data, thereby creating systemic weaknesses in the resulting model.
-                    </p>
-                    <br />
-                    <p data-animate-type="line-reveal" data-animate-delay="1.2" data-animate-on-scroll="true">
-                        This paper provides a quantitative analysis of the impact of poisoning attacks on a Convolutional Neural Network (CNN) based IDS designed for network traffic classification. Using the CICIDS2017 and UNSW-NB15 datasets, a targeted label-flipping poisoning attack is simulated, where a fraction of malicious training samples are intentionally mislabeled as benign.
-                    </p>
-                    <br />
-                    <p data-animate-type="line-reveal" data-animate-delay="1.4" data-animate-on-scroll="true">
-                        Experimental results demonstrate a severe degradation in model performance, with a notable drop in accuracy, precision, recall, and F1-score. More critically, the attack successfully creates a blind spot, as evidenced by a drastic reduction in recall for the targeted attack category. This study underscores the fragility of AI-based IDS in adversarial settings and highlights the urgent need for robust defense mechanisms. The paper concludes by discussing viable defense strategies, such as data sanitization and adversarial training, to fortify AI-based security systems against such integrity-based attacks.
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="publication-info">
-        <div class="container">
-            <div class="publication-info-col"></div>
-            <div class="publication-info-col">
-                <div class="publication-info-copy">
-                    <p class="mono" data-animate-type="scramble" data-animate-delay="0.2" data-animate-on-scroll="true">
-                        <span>&#9654;</span> Published in
-                    </p>
-                    <br />
-                    <p data-animate-type="line-reveal" data-animate-delay="0.25" data-animate-on-scroll="true">
-                        2025 10th International Conference on Communication and Electronics Systems (ICCES)
-                    </p>
-                    <p data-animate-type="line-reveal" data-animate-delay="0.35" data-animate-on-scroll="true">
-                        Conference: 28-30 October 2025, Coimbatore, India
-                    </p>
-                    <p data-animate-type="line-reveal" data-animate-delay="0.45" data-animate-on-scroll="true">
-                        On IEEE Xplore since 21 January 2026
-                    </p>
-                    <p data-animate-type="line-reveal" data-animate-delay="0.55" data-animate-on-scroll="true">
-                        DOI: <a href="https://doi.org/10.1109/ICCES67310.2025.11337104" target="_blank" rel="noopener noreferrer" style="color: inherit;">10.1109/ICCES67310.2025.11337104</a>
-                    </p>
-                    <p data-animate-type="line-reveal" data-animate-delay="0.65" data-animate-on-scroll="true">
-                        Authors: Settypalli Mahendra Reddy, S P Sumukh Vishwa Adithya, Bommu Sridhar Reddy, Swaminadhan Rajula
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="publication-download">
-        <div class="container">
-            <a href="https://ieeexplore.ieee.org/document/11337104" class="download-btn" target="_blank" rel="noopener noreferrer">View on IEEE Xplore</a>
-            <button class="cite-btn" data-citation="@inproceedings{reddy2025poisoning,
-  title={Quantifying the Impact of Data Poisoning: A Case Study on CNN-based Intrusion Detection Systems},
-  author={Reddy, Settypalli Mahendra and Adithya, S P Sumukh Vishwa and Reddy, Bommu Sridhar and Rajula, Swaminadhan},
-  booktitle={2025 10th International Conference on Communication and Electronics Systems (ICCES)},
-  year={2025},
-  doi={10.1109/ICCES67310.2025.11337104},
-  url={https://ieeexplore.ieee.org/document/11337104}
-}">Cite Paper</button>
-            <p class="copyright-notice" style="margin-top: 1rem; font-size: 0.85rem; opacity: 0.6;">© IEEE. Personal use of this material is permitted.</p>
-        </div>
-    </section>
-
-    <a href="/publication4" class="next-publication-link" style="text-decoration: none; color: inherit; display: block; cursor: pointer;">
-    <section class="next-publication">
-        <div class="home-spotlight-top-bar">
-            <div class="container">
-                <div class="symbols-container">
-                    <div class="symbol"><img src="/symbols/s1-light.png" alt="Symbol" /></div>
-                    <div class="symbol"><img src="/symbols/s2-light.png" alt="Symbol" /></div>
-                    <div class="symbol"><img src="/symbols/s3-light.png" alt="Symbol" /></div>
-                </div>
-                <div class="symbols-container">
-                    <div class="symbol"><img src="/symbols/s3-light.png" alt="Symbol" /></div>
-                    <div class="symbol"><img src="/symbols/s2-light.png" alt="Symbol" /></div>
-                    <div class="symbol"><img src="/symbols/s1-light.png" alt="Symbol" /></div>
-                </div>
-            </div>
-        </div>
-        <div class="container next-publication-data">
-            <div class="next-publication-title">
-                <h3>Resource-Aware Federated Learning</h3>
-            </div>
-            <div class="next-publication-header-divider"></div>
-            <div class="next-publication-meta">
-                <div class="next-publication-meta-col">
-                    <p>IEEE ICECA 2025</p>
-                    <p>Conference Paper</p>
-                </div>
-                <div class="next-publication-meta-col">
-                    <div class="next-publication-meta-sub-col">
-                        <p>2025</p>
-                        <p>Federated Learning, Edge AI</p>
-                    </div>
-                    <div class="next-publication-meta-sub-col">
-                        <p>Authors</p>
-                        <p>Settypalli Mahendra Reddy, Harshavardhan Reddy Kommidi, Raja Lokesh Sai Varun, Swaminadhan Rajula</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="home-spotlight-bottom-bar">
-            <div class="container">
-                <p class="mono"><span>&#9654;</span> Next research</p>
-                <p class="mono">/ Publication 04</p>
-            </div>
-        </div>
-    </section>
-    </a>
-
-    <script type="module" src="/script/lenis-scroll.js"></script>
-    <script type="module" src="/script/transition.js"></script>
-    <script type="module" src="/script/menu.js"></script>
-    <script type="module" src="/script/project.js"></script>
-    <script>
-        document.querySelector('.cite-btn').addEventListener('click', function () {
-            const citation = this.getAttribute('data-citation');
-            navigator.clipboard.writeText(citation).then(() => {
-                const original = this.textContent;
-                this.textContent = 'Copied!';
-                setTimeout(() => { this.textContent = original; }, 2000);
-            });
-        });
-    </script></body>
-
+    </footer>
+    <script type="module" src="/js/main.js"></script>
+  </body>
 </html>

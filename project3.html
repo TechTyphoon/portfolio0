@@ -2,370 +2,80 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Finance Backend | Project | Mahendra Reddy</title>
-    <meta name="description" content="Finance Backend by Mahendra Reddy: a Spring Boot and PostgreSQL API for financial records with JWT auth, role-based access, analytics and audit logs." />
-    <meta name="robots" content="index, follow" />
-    <link rel="canonical" href="https://techtyphoon.me/project3" />
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="TechTyphoon" />
-    <meta property="og:title" content="Finance Backend | Project | Mahendra Reddy" />
-    <meta property="og:description" content="Finance Backend by Mahendra Reddy: a Spring Boot and PostgreSQL API for financial records with JWT auth, role-based access, analytics and audit logs." />
-    <meta property="og:url" content="https://techtyphoon.me/project3" />
-    <meta property="og:image" content="https://techtyphoon.me/global/og-image.jpg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Finance Backend | Backend API by Mahendra Reddy</title>
+    <meta name="description" content="Finance Backend: A financial records API where viewers read, analysts dig into the numbers and only admins change anything. Built by Mahendra Reddy with Java 17, Spring Boot 3.2, Spring Security + JWT." />
+    <meta name="author" content="Mahendra Reddy" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="https://www.techtyphoon.me/project3" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Mahendra Reddy" />
+    <meta property="og:title" content="Finance Backend | Backend API by Mahendra Reddy" />
+    <meta property="og:description" content="Finance Backend: A financial records API where viewers read, analysts dig into the numbers and only admins change anything. Built by Mahendra Reddy with Java 17, Spring Boot 3.2, Spring Security + JWT." />
+    <meta property="og:url" content="https://www.techtyphoon.me/project3" />
+    <meta property="og:image" content="https://www.techtyphoon.me/global/og-image.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="en_IN" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@TechTyph00n" />
-    <meta name="twitter:title" content="Finance Backend | Project | Mahendra Reddy" />
-    <meta name="twitter:description" content="Finance Backend by Mahendra Reddy: a Spring Boot and PostgreSQL API for financial records with JWT auth, role-based access, analytics and audit logs." />
-    <meta name="twitter:image" content="https://techtyphoon.me/global/og-image.jpg" />
-    <meta name="theme-color" content="#f9f4eb" />
+    <meta name="twitter:creator" content="@TechTyph00n" />
+    <meta name="twitter:title" content="Finance Backend | Backend API by Mahendra Reddy" />
+    <meta name="twitter:description" content="Finance Backend: A financial records API where viewers read, analysts dig into the numbers and only admins change anything. Built by Mahendra Reddy with Java 17, Spring Boot 3.2, Spring Security + JWT." />
+    <meta name="twitter:image" content="https://www.techtyphoon.me/global/og-image.jpg" />
+    <meta name="theme-color" content="#0d0d0c" />
     <link rel="icon" href="/global/site-icon.png" />
-    <link rel="stylesheet" href="/globals.css" />
-    <link rel="stylesheet" href="/css/transition.css" />
-    <link rel="stylesheet" href="/css/menu.css" />
-    <link rel="stylesheet" href="/css/project.css" />
+    <link rel="apple-touch-icon" href="/global/site-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@500&display=swap" />
+    <link rel="stylesheet" href="/css/site.css" />
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "@id": "https://www.techtyphoon.me/#person", "name": "Mahendra Reddy", "givenName": "Mahendra", "familyName": "Reddy", "alternateName": ["Settypalli Mahendra Reddy", "S. Mahendra Reddy", "TechTyphoon"], "url": "https://www.techtyphoon.me/", "image": "https://www.techtyphoon.me/global/og-image.jpg", "email": "mailto:techtyphoon.html@gmail.com", "jobTitle": "Full-Stack Developer", "description": "Full-stack developer in Bengaluru building web apps, Android apps and AI pipelines, with five papers on IEEE Xplore.", "worksFor": {"@type": "Organization", "name": "EduTinker"}, "alumniOf": {"@type": "CollegeOrUniversity", "name": "Amrita Vishwa Vidyapeetham", "department": "Amrita School of Engineering, Bengaluru"}, "address": {"@type": "PostalAddress", "addressLocality": "Bengaluru", "addressCountry": "IN"}, "knowsAbout": ["Full-stack development", "React", "Next.js", "TypeScript", "Flutter", "Kotlin", "Spring Boot", "Python", "LLM pipelines", "Federated learning", "Edge AI", "IoT security"], "sameAs": ["https://github.com/TechTyphoon", "https://www.linkedin.com/in/s-mahendra-reddy/", "https://x.com/TechTyph00n", "https://ieeexplore.ieee.org/author/557699179520819"]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "Finance Backend", "description": "A financial records API where viewers read, analysts dig into the numbers and only admins change anything.", "author": {"@id": "https://www.techtyphoon.me/#person"}, "url": "https://www.techtyphoon.me/project3", "codeRepository": "https://github.com/TechTyphoon/Zorvyn", "programmingLanguage": ["Java 17", "Spring Boot 3.2", "Spring Security + JWT"]}</script>
   </head>
   <body>
-    <div class="transition">
-      <div class="transition-overlay overlay"></div>
-      <div class="transition-logo">
-        <img src="/global/logo.png" alt="Logo" />
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="/" aria-label="Mahendra Reddy, home">Mahendra Reddy <small>TechTyphoon</small></a>
+        <nav class="nav" aria-label="Main"><a href="/work" aria-current="page">Work</a><a href="/research">Research</a><a href="/about">About</a><a href="/contact">Contact</a></nav>
+        <span class="status"><span class="dot" aria-hidden="true"></span>Open to remote roles</span>
+        <button class="menu-btn" aria-expanded="false" aria-label="Open menu">Menu</button>
       </div>
-    </div>
-
-    <div class="mask-transition"></div>
-    <div class="mask-bg-overlay"></div>
-
-    <nav class="menu">
-      <div class="menu-header">
-        <a href="#" class="menu-logo" aria-label="Open menu"><img src="/global/logo.png" alt="TechTyphoon logo" /></a>
-        <button class="menu-toggle" aria-label="Toggle menu">
-          <div class="menu menu-hamburger-icon">
-            <span class="menu-item"></span>
-            <span class="menu-item"></span>
-          </div>
-        </button>
+    </header>
+    <main id="main">
+      <section class="page-head wrap">
+        <span class="label reveal"><a href="/work">Work</a> / 03</span>
+        <h1 class="reveal">Finance Backend</h1>
+        <p class="intro reveal">A financial records API where viewers read, analysts dig into the numbers and only admins change anything.</p>
+        <div class="meta-grid reveal">
+          <div><span class="label">Year</span>2026</div>
+          <div><span class="label">Type</span>Backend API</div>
+          <div><span class="label">Status</span>Open source, built as a technical assignment</div>
+          <div><span class="label">Links</span><a class="link" href="https://github.com/TechTyphoon/Zorvyn" target="_blank" rel="noopener">Code on GitHub ↗</a></div>
+        </div>
+      </section>
+      <section class="wrap">
+        <figure class="figure reveal"><div class="media"><img src="/work/finance-backend-1.jpg" srcset="/work/finance-backend-1-800.jpg 800w, /work/finance-backend-1.jpg 1600w" sizes="(max-width: 1280px) 100vw, 1280px" width="1600" height="1000" alt="Admin-only deactivation with guards against locking out yourself or the last admin" decoding="async" fetchpriority="high" /></div><figcaption>Admin-only deactivation with guards against locking out yourself or the last admin</figcaption></figure>
+      </section>
+      <section class="wrap">
+        <div class="block"><span class="label reveal">The problem</span><div class="body reveal"><p>A finance team needs one place to keep its records, where viewers can read, analysts can dig into numbers and only admins can change data, with a record of who changed what.</p></div></div>
+        <div class="block"><span class="label reveal">What I built</span><div class="body reveal"><p>The API uses stateless JWT auth with BCrypt passwords and three roles, Viewer, Analyst and Admin, checked at both URL and method level. The user&#x27;s role is loaded on every request, so a role change or a deactivation takes effect immediately instead of at the next login.</p><p>Records support full CRUD with filters by type, category and date, plus pagination and sorting through JPA Specifications. Dashboard totals and trends come from native SQL. Every change is audit-logged as JSONB, users are soft-deleted, and the last admin can&#x27;t be demoted or removed.</p></div></div>
+        <div class="block"><span class="label reveal">What it does</span><div class="body reveal"><ul class="features"><li><h3>Auth</h3><ul><li>Stateless JWT login</li><li>Passwords hashed with BCrypt</li></ul></li><li><h3>Roles</h3><ul><li>Viewer, Analyst and Admin</li><li>Checked at URL and method level</li><li>Role changes apply on the next request</li></ul></li><li><h3>Records</h3><ul><li>Full CRUD for financial records</li><li>Filter by type, category and date</li><li>Paginated and sortable</li></ul></li><li><h3>Analytics</h3><ul><li>Totals and category breakdowns</li><li>Monthly and weekly trends in native SQL</li></ul></li><li><h3>Audit</h3><ul><li>Every change logged as JSONB</li><li>The last admin can&#x27;t be removed</li></ul></li></ul></div></div>
+        <div class="block"><span class="label reveal">Stack</span><div class="body reveal"><ul class="stack"><li>Java 17</li><li>Spring Boot 3.2</li><li>Spring Security + JWT</li><li>PostgreSQL 16</li><li>Flyway</li><li>Docker</li></ul></div></div>
+      </section>
+      <section class="wrap">
+        <figure class="figure reveal"><div class="media"><img src="/work/finance-backend-2.jpg" srcset="/work/finance-backend-2-800.jpg 800w, /work/finance-backend-2.jpg 1600w" sizes="(max-width: 1280px) 100vw, 1280px" width="1600" height="1000" alt="The stateless Spring Security filter chain with role rules per route" decoding="async" loading="lazy" /></div><figcaption>The stateless Spring Security filter chain with role rules per route</figcaption></figure>
+      </section>
+      <a class="next wrap" href="/project4"><span class="label">Next project</span><span class="t">Carousel Studio <span class="arrow">↗</span></span></a>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <span>© 2026 Mahendra Reddy · TechTyphoon</span>
+        <span>Bengaluru · <span data-clock>IST</span></span>
+        <span class="note">Designed and built by hand. <a class="link" href="#main">Back to top ↑</a></span>
       </div>
-      <div class="menu-overlay">
-        <nav class="menu-nav" aria-label="Main">
-          <ul>
-            <li><a href="/">Home</a></li>
-            <li><a href="/about">About</a></li>
-            <li><a href="/work">Projects</a></li>
-            <li><a href="/contact">Contact</a></li>
-          </ul>
-        </nav>
-        <div class="menu-footer">
-          <div class="menu-social">
-            <a href="https://github.com/TechTyphoon" target="_blank" rel="noopener noreferrer"><span>&#9654;</span> GitHub</a>
-            <a href="https://www.linkedin.com/in/s-mahendra-reddy/" target="_blank" rel="noopener noreferrer"><span>&#9654;</span> LinkedIn</a>
-            <a href="https://x.com/TechTyph00n" target="_blank" rel="noopener noreferrer"><span>&#9654;</span> X</a>
-          </div>
-          <div class="menu-time">--:--:-- IST</div>
-        </div>
-      </div>
-    </nav>
-
-    <div class="home-spotlight-top-bar">
-      <div class="container">
-        <div class="symbols-container">
-          <div class="symbol">
-            <img src="/symbols/s1-dark.png" alt="" />
-          </div>
-        </div>
-        <div class="symbols-container">
-          <div class="symbol">
-            <img src="/symbols/s1-dark.png" alt="" />
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <section class="project-header">
-      <div class="container">
-        <div class="project-title">
-          <h3 data-animate-type="reveal" data-animate-delay="0.25">
-            Finance Backend
-          </h3>
-        </div>
-        <div class="project-header-divider"></div>
-        <div class="project-meta">
-          <div class="project-meta-col">
-            <p data-animate-type="line-reveal" data-animate-delay="0.25">
-              Build Log 03
-            </p>
-            <p data-animate-type="line-reveal" data-animate-delay="0.3">
-              Financial records API with role-based access
-            </p>
-          </div>
-          <div class="project-meta-col">
-            <div class="project-meta-sub-col">
-              <p data-animate-type="line-reveal" data-animate-delay="0.25">
-                2026
-              </p>
-              <p data-animate-type="line-reveal" data-animate-delay="0.3">
-                Backend, Java + Spring Boot
-              </p>
-            </div>
-            <div class="project-meta-sub-col">
-              <p data-animate-type="line-reveal" data-animate-delay="0.25">
-                Status
-              </p>
-              <p data-animate-type="line-reveal" data-animate-delay="0.3">
-                Built as a technical assignment
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="project-banner-img">
-      <div class="container">
-        <picture><source media="(max-width: 1000px)" srcset="/work/finance-backend-cover-m.jpg" /><img src="/work/finance-backend-cover.jpg" alt="Finance Backend feature overview" /></picture>
-      </div>
-    </section>
-
-    <section class="project-overview">
-      <div class="container">
-        <div class="project-overview-col"></div>
-        <div class="project-overview-col">
-          <div class="project-stack">
-            <p
-              class="mono"
-              data-animate-type="scramble"
-              data-animate-delay="0.2"
-              data-animate-on-scroll="true"
-            >
-              <span>&#9654;</span> Stack
-            </p>
-            <br />
-            <p
-              data-animate-type="line-reveal"
-              data-animate-delay="0.3"
-              data-animate-on-scroll="true"
-            >
-              Java 17
-            </p>
-            <p
-              data-animate-type="line-reveal"
-              data-animate-delay="0.4"
-              data-animate-on-scroll="true"
-            >
-              Spring Boot 3.2
-            </p>
-            <p
-              data-animate-type="line-reveal"
-              data-animate-delay="0.5"
-              data-animate-on-scroll="true"
-            >
-              Spring Security + JWT
-            </p>
-            <p
-              data-animate-type="line-reveal"
-              data-animate-delay="0.6"
-              data-animate-on-scroll="true"
-            >
-              PostgreSQL 16
-            </p>
-            <p
-              data-animate-type="line-reveal"
-              data-animate-delay="0.7"
-              data-animate-on-scroll="true"
-            >
-              Flyway
-            </p>
-            <p
-              data-animate-type="line-reveal"
-              data-animate-delay="0.8"
-              data-animate-on-scroll="true"
-            >
-              Docker
-            </p>
-          </div>
-          <div class="project-overview-copy">
-            <p
-              class="mono"
-              data-animate-type="scramble"
-              data-animate-delay="0.9"
-              data-animate-on-scroll="true"
-            >
-              <span>&#9654;</span> The problem
-            </p>
-            <br />
-            <p
-              data-animate-type="line-reveal"
-              data-animate-delay="1"
-              data-animate-on-scroll="true"
-            >
-              A finance team needs one place to keep records where viewers can read, analysts can dig into numbers and only admins can change data, with a record of who changed what.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="project-snapshots">
-      <div class="home-spotlight-top-bar">
-        <div class="container">
-          <div class="symbols-container">
-            <div class="symbol">
-              <img src="/symbols/s1-light.png" alt="" />
-            </div>
-            <div class="symbol">
-              <img src="/symbols/s2-light.png" alt="" />
-            </div>
-          </div>
-          <div class="symbols-container">
-            <div class="symbol">
-              <img src="/symbols/s2-light.png" alt="" />
-            </div>
-            <div class="symbol">
-              <img src="/symbols/s1-light.png" alt="" />
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="home-spotlight-bottom-bar">
-        <div class="container">
-          <p
-            class="mono"
-            data-animate-type="scramble"
-            data-animate-delay="0.2"
-            data-animate-on-scroll="true"
-          >
-            <span>&#9654;</span> Features
-          </p>
-          <p
-            class="mono"
-            data-animate-type="scramble"
-            data-animate-delay="0.25"
-            data-animate-on-scroll="true"
-          >
-            / Keep scrolling
-          </p>
-        </div>
-      </div>
-      <div class="project-snapshots-wrapper">
-        <div class="project-snapshot">
-          <picture><source media="(max-width: 1000px)" srcset="/project-images/finance-backend-1-m.jpg" /><img src="/project-images/finance-backend-1.jpg" alt="Finance Backend: Auth. Stateless JWT login; Passwords hashed with BCrypt" loading="lazy" /></picture>
-        </div>
-        <div class="project-snapshot">
-          <picture><source media="(max-width: 1000px)" srcset="/project-images/finance-backend-2-m.jpg" /><img src="/project-images/finance-backend-2.jpg" alt="Finance Backend: Roles. Viewer, Analyst and Admin; Checked at URL and method level; Role changes apply on the next request" loading="lazy" /></picture>
-        </div>
-        <div class="project-snapshot">
-          <picture><source media="(max-width: 1000px)" srcset="/project-images/finance-backend-3-m.jpg" /><img src="/project-images/finance-backend-3.jpg" alt="Finance Backend: Records. Full CRUD for financial records; Filter by type, category and date; Paginated and sortable" loading="lazy" /></picture>
-        </div>
-        <div class="project-snapshot">
-          <picture><source media="(max-width: 1000px)" srcset="/project-images/finance-backend-4-m.jpg" /><img src="/project-images/finance-backend-4.jpg" alt="Finance Backend: Analytics. Totals and category breakdowns; Monthly and weekly trends in native SQL" loading="lazy" /></picture>
-        </div>
-        <div class="project-snapshot">
-          <picture><source media="(max-width: 1000px)" srcset="/project-images/finance-backend-5-m.jpg" /><img src="/project-images/finance-backend-5.jpg" alt="Finance Backend: Audit. Every change logged as JSONB; The last admin can&#x27;t be removed; Users are soft-deleted" loading="lazy" /></picture>
-        </div>
-      </div>
-    </section>
-
-    <section class="project-info">
-      <div class="container">
-        <div class="project-info-col"></div>
-        <div class="project-info-col">
-          <div class="project-info-copy">
-            <p
-              class="mono"
-              data-animate-type="scramble"
-              data-animate-delay="0.2"
-              data-animate-on-scroll="true"
-            >
-              <span>&#9654;</span> What I built
-            </p>
-            <br />
-            <p
-              data-animate-type="line-reveal"
-              data-animate-delay="0.25"
-              data-animate-on-scroll="true"
-            >
-              The API uses stateless JWT auth with BCrypt passwords and three roles, Viewer, Analyst and Admin, checked at both URL and method level. The user&#x27;s role is loaded on every request, so a role change or deactivation takes effect immediately.
-            </p>
-            <br />
-            <p
-              data-animate-type="line-reveal"
-              data-animate-delay="0.5"
-              data-animate-on-scroll="true"
-            >
-              Records support full CRUD with filters by type, category and date, plus pagination and sorting through JPA Specifications. Dashboard totals and monthly and weekly trends come from native SQL. Every change is audit-logged as JSONB, users are soft-deleted, and the last admin can&#x27;t be removed. Flyway handles migrations and a multi-stage Docker build ships it.
-            </p>
-            <div class="project-links">
-              <a href="https://github.com/TechTyphoon/Zorvyn" target="_blank" rel="noopener noreferrer"><span>&#9654;</span> View the code on GitHub</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <a href="/project4" class="next-project-link" aria-label="Next project: Carousel Studio">
-    <section class="next-project">
-      <div class="home-spotlight-top-bar">
-        <div class="container">
-          <div class="symbols-container">
-            <div class="symbol">
-              <img src="/symbols/s1-light.png" alt="" />
-            </div>
-            <div class="symbol">
-              <img src="/symbols/s2-light.png" alt="" />
-            </div>
-            <div class="symbol">
-              <img src="/symbols/s3-light.png" alt="" />
-            </div>
-          </div>
-          <div class="symbols-container">
-            <div class="symbol">
-              <img src="/symbols/s3-light.png" alt="" />
-            </div>
-            <div class="symbol">
-              <img src="/symbols/s2-light.png" alt="" />
-            </div>
-            <div class="symbol">
-              <img src="/symbols/s1-light.png" alt="" />
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="container next-project-data">
-        <div class="next-project-title">
-          <h3>Carousel Studio</h3>
-        </div>
-        <div class="next-project-header-divider"></div>
-        <div class="next-project-meta">
-          <div class="next-project-meta-col">
-            <p>Build Log 04</p>
-            <p>Turns an idea into a social media carousel</p>
-          </div>
-          <div class="next-project-meta-col">
-            <div class="next-project-meta-sub-col">
-              <p>2026</p>
-              <p>Frontend, Next.js + AI</p>
-            </div>
-            <div class="next-project-meta-sub-col">
-              <p>Status</p>
-              <p>Built as a technical assignment</p>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="home-spotlight-bottom-bar">
-        <div class="container">
-          <p class="mono"><span>&#9654;</span> Next project</p>
-          <p class="mono">/ Open it</p>
-        </div>
-      </div>
-    </section>
-    </a>
-
-    <script type="module" src="/script/lenis-scroll.js"></script>
-    <script type="module" src="/script/transition.js"></script>
-    <script type="module" src="/script/menu.js"></script>
-    <script type="module" src="/script/project.js"></script>
+    </footer>
+    <script type="module" src="/js/main.js"></script>
   </body>
 </html>

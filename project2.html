@@ -2,370 +2,81 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>BharatIntel | Project | Mahendra Reddy</title>
-    <meta name="description" content="BharatIntel by Mahendra Reddy: an agent-based Python pipeline that collects, ranks and summarizes the news into a daily PDF briefing." />
-    <meta name="robots" content="index, follow" />
-    <link rel="canonical" href="https://techtyphoon.me/project2" />
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="TechTyphoon" />
-    <meta property="og:title" content="BharatIntel | Project | Mahendra Reddy" />
-    <meta property="og:description" content="BharatIntel by Mahendra Reddy: an agent-based Python pipeline that collects, ranks and summarizes the news into a daily PDF briefing." />
-    <meta property="og:url" content="https://techtyphoon.me/project2" />
-    <meta property="og:image" content="https://techtyphoon.me/global/og-image.jpg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>BharatIntel | AI pipeline by Mahendra Reddy</title>
+    <meta name="description" content="BharatIntel: Reads 11 news sources, drops the duplicates, ranks what matters and writes a daily briefing PDF on its own. Built by Mahendra Reddy with Python, LLM APIs, sentence-transformers." />
+    <meta name="author" content="Mahendra Reddy" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="https://www.techtyphoon.me/project2" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Mahendra Reddy" />
+    <meta property="og:title" content="BharatIntel | AI pipeline by Mahendra Reddy" />
+    <meta property="og:description" content="BharatIntel: Reads 11 news sources, drops the duplicates, ranks what matters and writes a daily briefing PDF on its own. Built by Mahendra Reddy with Python, LLM APIs, sentence-transformers." />
+    <meta property="og:url" content="https://www.techtyphoon.me/project2" />
+    <meta property="og:image" content="https://www.techtyphoon.me/global/og-image.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="en_IN" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@TechTyph00n" />
-    <meta name="twitter:title" content="BharatIntel | Project | Mahendra Reddy" />
-    <meta name="twitter:description" content="BharatIntel by Mahendra Reddy: an agent-based Python pipeline that collects, ranks and summarizes the news into a daily PDF briefing." />
-    <meta name="twitter:image" content="https://techtyphoon.me/global/og-image.jpg" />
-    <meta name="theme-color" content="#f9f4eb" />
+    <meta name="twitter:creator" content="@TechTyph00n" />
+    <meta name="twitter:title" content="BharatIntel | AI pipeline by Mahendra Reddy" />
+    <meta name="twitter:description" content="BharatIntel: Reads 11 news sources, drops the duplicates, ranks what matters and writes a daily briefing PDF on its own. Built by Mahendra Reddy with Python, LLM APIs, sentence-transformers." />
+    <meta name="twitter:image" content="https://www.techtyphoon.me/global/og-image.jpg" />
+    <meta name="theme-color" content="#0d0d0c" />
     <link rel="icon" href="/global/site-icon.png" />
-    <link rel="stylesheet" href="/globals.css" />
-    <link rel="stylesheet" href="/css/transition.css" />
-    <link rel="stylesheet" href="/css/menu.css" />
-    <link rel="stylesheet" href="/css/project.css" />
+    <link rel="apple-touch-icon" href="/global/site-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@500&display=swap" />
+    <link rel="stylesheet" href="/css/site.css" />
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "@id": "https://www.techtyphoon.me/#person", "name": "Mahendra Reddy", "givenName": "Mahendra", "familyName": "Reddy", "alternateName": ["Settypalli Mahendra Reddy", "S. Mahendra Reddy", "TechTyphoon"], "url": "https://www.techtyphoon.me/", "image": "https://www.techtyphoon.me/global/og-image.jpg", "email": "mailto:techtyphoon.html@gmail.com", "jobTitle": "Full-Stack Developer", "description": "Full-stack developer in Bengaluru building web apps, Android apps and AI pipelines, with five papers on IEEE Xplore.", "worksFor": {"@type": "Organization", "name": "EduTinker"}, "alumniOf": {"@type": "CollegeOrUniversity", "name": "Amrita Vishwa Vidyapeetham", "department": "Amrita School of Engineering, Bengaluru"}, "address": {"@type": "PostalAddress", "addressLocality": "Bengaluru", "addressCountry": "IN"}, "knowsAbout": ["Full-stack development", "React", "Next.js", "TypeScript", "Flutter", "Kotlin", "Spring Boot", "Python", "LLM pipelines", "Federated learning", "Edge AI", "IoT security"], "sameAs": ["https://github.com/TechTyphoon", "https://www.linkedin.com/in/s-mahendra-reddy/", "https://x.com/TechTyph00n", "https://ieeexplore.ieee.org/author/557699179520819"]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "BharatIntel", "description": "Reads 11 news sources, drops the duplicates, ranks what matters and writes a daily briefing PDF on its own.", "author": {"@id": "https://www.techtyphoon.me/#person"}, "url": "https://www.techtyphoon.me/project2", "codeRepository": "https://github.com/TechTyphoon/BharatIntel", "programmingLanguage": ["Python", "LLM APIs", "sentence-transformers"]}</script>
   </head>
   <body>
-    <div class="transition">
-      <div class="transition-overlay overlay"></div>
-      <div class="transition-logo">
-        <img src="/global/logo.png" alt="Logo" />
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="/" aria-label="Mahendra Reddy, home">Mahendra Reddy <small>TechTyphoon</small></a>
+        <nav class="nav" aria-label="Main"><a href="/work" aria-current="page">Work</a><a href="/research">Research</a><a href="/about">About</a><a href="/contact">Contact</a></nav>
+        <span class="status"><span class="dot" aria-hidden="true"></span>Open to remote roles</span>
+        <button class="menu-btn" aria-expanded="false" aria-label="Open menu">Menu</button>
       </div>
-    </div>
-
-    <div class="mask-transition"></div>
-    <div class="mask-bg-overlay"></div>
-
-    <nav class="menu">
-      <div class="menu-header">
-        <a href="#" class="menu-logo" aria-label="Open menu"><img src="/global/logo.png" alt="TechTyphoon logo" /></a>
-        <button class="menu-toggle" aria-label="Toggle menu">
-          <div class="menu menu-hamburger-icon">
-            <span class="menu-item"></span>
-            <span class="menu-item"></span>
-          </div>
-        </button>
+    </header>
+    <main id="main">
+      <section class="page-head wrap">
+        <span class="label reveal"><a href="/work">Work</a> / 02</span>
+        <h1 class="reveal">BharatIntel</h1>
+        <p class="intro reveal">Reads 11 news sources, drops the duplicates, ranks what matters and writes a daily briefing PDF on its own.</p>
+        <div class="meta-grid reveal">
+          <div><span class="label">Year</span>2026</div>
+          <div><span class="label">Type</span>AI pipeline</div>
+          <div><span class="label">Status</span>Open source, built as a technical assignment</div>
+          <div><span class="label">Links</span><a class="link" href="https://github.com/TechTyphoon/BharatIntel" target="_blank" rel="noopener">Code on GitHub ↗</a></div>
+        </div>
+      </section>
+      <section class="wrap">
+        <figure class="figure reveal"><div class="media"><img src="/work/bharatintel-1.jpg" srcset="/work/bharatintel-1-800.jpg 800w, /work/bharatintel-1.jpg 1600w" sizes="(max-width: 1280px) 100vw, 1280px" width="1600" height="1000" alt="First page of a real briefing BharatIntel generated on 9 April 2026" decoding="async" fetchpriority="high" /></div><figcaption>First page of a real briefing BharatIntel generated on 9 April 2026</figcaption></figure>
+      </section>
+      <section class="wrap">
+        <div class="block"><span class="label reveal">The problem</span><div class="body reveal"><p>Reading a dozen news sites every morning takes too long. BharatIntel does it for you: it pulls stories from 11 sources, removes duplicates, ranks what matters and writes a clean daily briefing as a PDF, with no manual steps.</p></div></div>
+        <div class="block"><span class="label reveal">What I built</span><div class="body reveal"><p>The pipeline is a chain of independent agents: a collector for RSS feeds, the GNews API and scrapers; a curator that removes near-duplicate stories with sentence embeddings; a ranker that mixes LLM scores with heuristic signals and diversity reranking; a summarizer; and a publisher that writes PDF, HTML and a JSON archive.</p><p>An orchestrator runs the stages in order and keeps a failure in one stage from crashing the run. It runs daily on an APScheduler cron, and a React dashboard lets anyone plug in their own API keys and generate a briefing on demand.</p></div></div>
+        <div class="block"><span class="label reveal">What it does</span><div class="body reveal"><ul class="features"><li><h3>Collect</h3><ul><li>11 sources: RSS, the GNews API and scrapers</li><li>Fetched in parallel</li></ul></li><li><h3>Curate</h3><ul><li>Semantic dedup of near-duplicate stories</li><li>Embeddings from sentence-transformers</li></ul></li><li><h3>Rank</h3><ul><li>LLM scoring plus heuristic signals</li><li>Diversity reranking across categories</li></ul></li><li><h3>Summarize</h3><ul><li>Section narratives and headlines</li><li>An executive summary on top</li></ul></li><li><h3>Publish</h3><ul><li>PDF with ReportLab, HTML with Jinja2</li><li>Runs daily on a cron</li><li>Dashboard to run it on demand</li></ul></li></ul></div></div>
+        <div class="block"><span class="label reveal">Stack</span><div class="body reveal"><ul class="stack"><li>Python</li><li>LLM APIs</li><li>sentence-transformers</li><li>ReportLab + Jinja2</li><li>APScheduler</li><li>React (Vite)</li></ul></div></div>
+      </section>
+      <section class="wrap">
+        <figure class="figure reveal"><div class="media"><img src="/work/bharatintel-2.jpg" srcset="/work/bharatintel-2-800.jpg 800w, /work/bharatintel-2.jpg 1600w" sizes="(max-width: 1280px) 100vw, 1280px" width="1600" height="1000" alt="Two pages of the generated briefing: executive summary, headlines and sections with sources" decoding="async" loading="lazy" /></div><figcaption>Two pages of the generated briefing: executive summary, headlines and sections with sources</figcaption></figure>
+        <figure class="figure reveal"><div class="media"><img src="/work/bharatintel-3.jpg" srcset="/work/bharatintel-3-800.jpg 800w, /work/bharatintel-3.jpg 1600w" sizes="(max-width: 1280px) 100vw, 1280px" width="1600" height="1000" alt="The pipeline orchestrator: collect, curate, summarize, publish" decoding="async" loading="lazy" /></div><figcaption>The pipeline orchestrator: collect, curate, summarize, publish</figcaption></figure>
+      </section>
+      <a class="next wrap" href="/project3"><span class="label">Next project</span><span class="t">Finance Backend <span class="arrow">↗</span></span></a>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <span>© 2026 Mahendra Reddy · TechTyphoon</span>
+        <span>Bengaluru · <span data-clock>IST</span></span>
+        <span class="note">Designed and built by hand. <a class="link" href="#main">Back to top ↑</a></span>
       </div>
-      <div class="menu-overlay">
-        <nav class="menu-nav" aria-label="Main">
-          <ul>
-            <li><a href="/">Home</a></li>
-            <li><a href="/about">About</a></li>
-            <li><a href="/work">Projects</a></li>
-            <li><a href="/contact">Contact</a></li>
-          </ul>
-        </nav>
-        <div class="menu-footer">
-          <div class="menu-social">
-            <a href="https://github.com/TechTyphoon" target="_blank" rel="noopener noreferrer"><span>&#9654;</span> GitHub</a>
-            <a href="https://www.linkedin.com/in/s-mahendra-reddy/" target="_blank" rel="noopener noreferrer"><span>&#9654;</span> LinkedIn</a>
-            <a href="https://x.com/TechTyph00n" target="_blank" rel="noopener noreferrer"><span>&#9654;</span> X</a>
-          </div>
-          <div class="menu-time">--:--:-- IST</div>
-        </div>
-      </div>
-    </nav>
-
-    <div class="home-spotlight-top-bar">
-      <div class="container">
-        <div class="symbols-container">
-          <div class="symbol">
-            <img src="/symbols/s1-dark.png" alt="" />
-          </div>
-        </div>
-        <div class="symbols-container">
-          <div class="symbol">
-            <img src="/symbols/s1-dark.png" alt="" />
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <section class="project-header">
-      <div class="container">
-        <div class="project-title">
-          <h3 data-animate-type="reveal" data-animate-delay="0.25">
-            BharatIntel
-          </h3>
-        </div>
-        <div class="project-header-divider"></div>
-        <div class="project-meta">
-          <div class="project-meta-col">
-            <p data-animate-type="line-reveal" data-animate-delay="0.25">
-              Build Log 02
-            </p>
-            <p data-animate-type="line-reveal" data-animate-delay="0.3">
-              AI-written daily news briefing
-            </p>
-          </div>
-          <div class="project-meta-col">
-            <div class="project-meta-sub-col">
-              <p data-animate-type="line-reveal" data-animate-delay="0.25">
-                2026
-              </p>
-              <p data-animate-type="line-reveal" data-animate-delay="0.3">
-                AI pipeline, Python + React
-              </p>
-            </div>
-            <div class="project-meta-sub-col">
-              <p data-animate-type="line-reveal" data-animate-delay="0.25">
-                Status
-              </p>
-              <p data-animate-type="line-reveal" data-animate-delay="0.3">
-                Built as a technical assignment
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="project-banner-img">
-      <div class="container">
-        <picture><source media="(max-width: 1000px)" srcset="/work/bharatintel-cover-m.jpg" /><img src="/work/bharatintel-cover.jpg" alt="BharatIntel feature overview" /></picture>
-      </div>
-    </section>
-
-    <section class="project-overview">
-      <div class="container">
-        <div class="project-overview-col"></div>
-        <div class="project-overview-col">
-          <div class="project-stack">
-            <p
-              class="mono"
-              data-animate-type="scramble"
-              data-animate-delay="0.2"
-              data-animate-on-scroll="true"
-            >
-              <span>&#9654;</span> Stack
-            </p>
-            <br />
-            <p
-              data-animate-type="line-reveal"
-              data-animate-delay="0.3"
-              data-animate-on-scroll="true"
-            >
-              Python
-            </p>
-            <p
-              data-animate-type="line-reveal"
-              data-animate-delay="0.4"
-              data-animate-on-scroll="true"
-            >
-              LLM APIs
-            </p>
-            <p
-              data-animate-type="line-reveal"
-              data-animate-delay="0.5"
-              data-animate-on-scroll="true"
-            >
-              sentence-transformers
-            </p>
-            <p
-              data-animate-type="line-reveal"
-              data-animate-delay="0.6"
-              data-animate-on-scroll="true"
-            >
-              ReportLab + Jinja2
-            </p>
-            <p
-              data-animate-type="line-reveal"
-              data-animate-delay="0.7"
-              data-animate-on-scroll="true"
-            >
-              APScheduler
-            </p>
-            <p
-              data-animate-type="line-reveal"
-              data-animate-delay="0.8"
-              data-animate-on-scroll="true"
-            >
-              React (Vite)
-            </p>
-          </div>
-          <div class="project-overview-copy">
-            <p
-              class="mono"
-              data-animate-type="scramble"
-              data-animate-delay="0.9"
-              data-animate-on-scroll="true"
-            >
-              <span>&#9654;</span> The problem
-            </p>
-            <br />
-            <p
-              data-animate-type="line-reveal"
-              data-animate-delay="1"
-              data-animate-on-scroll="true"
-            >
-              Reading a dozen news sites every morning takes too long. BharatIntel does it automatically: it pulls stories from 11 sources, removes duplicates, ranks what matters and writes a clean daily briefing as a PDF, with no manual steps.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="project-snapshots">
-      <div class="home-spotlight-top-bar">
-        <div class="container">
-          <div class="symbols-container">
-            <div class="symbol">
-              <img src="/symbols/s1-light.png" alt="" />
-            </div>
-            <div class="symbol">
-              <img src="/symbols/s2-light.png" alt="" />
-            </div>
-          </div>
-          <div class="symbols-container">
-            <div class="symbol">
-              <img src="/symbols/s2-light.png" alt="" />
-            </div>
-            <div class="symbol">
-              <img src="/symbols/s1-light.png" alt="" />
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="home-spotlight-bottom-bar">
-        <div class="container">
-          <p
-            class="mono"
-            data-animate-type="scramble"
-            data-animate-delay="0.2"
-            data-animate-on-scroll="true"
-          >
-            <span>&#9654;</span> Features
-          </p>
-          <p
-            class="mono"
-            data-animate-type="scramble"
-            data-animate-delay="0.25"
-            data-animate-on-scroll="true"
-          >
-            / Keep scrolling
-          </p>
-        </div>
-      </div>
-      <div class="project-snapshots-wrapper">
-        <div class="project-snapshot">
-          <picture><source media="(max-width: 1000px)" srcset="/project-images/bharatintel-1-m.jpg" /><img src="/project-images/bharatintel-1.jpg" alt="BharatIntel: Collect. 11 news sources: RSS, GNews API and scrapers; Fetched in parallel" loading="lazy" /></picture>
-        </div>
-        <div class="project-snapshot">
-          <picture><source media="(max-width: 1000px)" srcset="/project-images/bharatintel-2-m.jpg" /><img src="/project-images/bharatintel-2.jpg" alt="BharatIntel: Curate. Semantic dedup of near-duplicate stories; Embeddings from sentence-transformers" loading="lazy" /></picture>
-        </div>
-        <div class="project-snapshot">
-          <picture><source media="(max-width: 1000px)" srcset="/project-images/bharatintel-3-m.jpg" /><img src="/project-images/bharatintel-3.jpg" alt="BharatIntel: Rank. LLM scoring plus heuristic signals; Diversity reranking across categories" loading="lazy" /></picture>
-        </div>
-        <div class="project-snapshot">
-          <picture><source media="(max-width: 1000px)" srcset="/project-images/bharatintel-4-m.jpg" /><img src="/project-images/bharatintel-4.jpg" alt="BharatIntel: Summarize. Section narratives and headlines; An executive summary on top" loading="lazy" /></picture>
-        </div>
-        <div class="project-snapshot">
-          <picture><source media="(max-width: 1000px)" srcset="/project-images/bharatintel-5-m.jpg" /><img src="/project-images/bharatintel-5.jpg" alt="BharatIntel: Publish. PDF with ReportLab, HTML with Jinja2; Runs daily on an APScheduler cron; React dashboard to run it on demand" loading="lazy" /></picture>
-        </div>
-      </div>
-    </section>
-
-    <section class="project-info">
-      <div class="container">
-        <div class="project-info-col"></div>
-        <div class="project-info-col">
-          <div class="project-info-copy">
-            <p
-              class="mono"
-              data-animate-type="scramble"
-              data-animate-delay="0.2"
-              data-animate-on-scroll="true"
-            >
-              <span>&#9654;</span> What I built
-            </p>
-            <br />
-            <p
-              data-animate-type="line-reveal"
-              data-animate-delay="0.25"
-              data-animate-on-scroll="true"
-            >
-              The pipeline is four independent agents: a collector for RSS feeds, the GNews API and scrapers; a curator that removes near-duplicate stories with sentence embeddings; a ranker that combines LLM scores with heuristic signals and diversity reranking; and a publisher that writes PDF, HTML and a JSON archive.
-            </p>
-            <br />
-            <p
-              data-animate-type="line-reveal"
-              data-animate-delay="0.5"
-              data-animate-on-scroll="true"
-            >
-              An orchestrator runs the agents in order, keeps a failure in one stage from breaking the rest, and runs daily on an APScheduler cron. A React dashboard lets anyone plug in their own API keys and generate a briefing on demand.
-            </p>
-            <div class="project-links">
-              <a href="https://github.com/TechTyphoon/BharatIntel" target="_blank" rel="noopener noreferrer"><span>&#9654;</span> View the code on GitHub</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <a href="/project3" class="next-project-link" aria-label="Next project: Finance Backend">
-    <section class="next-project">
-      <div class="home-spotlight-top-bar">
-        <div class="container">
-          <div class="symbols-container">
-            <div class="symbol">
-              <img src="/symbols/s1-light.png" alt="" />
-            </div>
-            <div class="symbol">
-              <img src="/symbols/s2-light.png" alt="" />
-            </div>
-            <div class="symbol">
-              <img src="/symbols/s3-light.png" alt="" />
-            </div>
-          </div>
-          <div class="symbols-container">
-            <div class="symbol">
-              <img src="/symbols/s3-light.png" alt="" />
-            </div>
-            <div class="symbol">
-              <img src="/symbols/s2-light.png" alt="" />
-            </div>
-            <div class="symbol">
-              <img src="/symbols/s1-light.png" alt="" />
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="container next-project-data">
-        <div class="next-project-title">
-          <h3>Finance Backend</h3>
-        </div>
-        <div class="next-project-header-divider"></div>
-        <div class="next-project-meta">
-          <div class="next-project-meta-col">
-            <p>Build Log 03</p>
-            <p>Financial records API with role-based access</p>
-          </div>
-          <div class="next-project-meta-col">
-            <div class="next-project-meta-sub-col">
-              <p>2026</p>
-              <p>Backend, Java + Spring Boot</p>
-            </div>
-            <div class="next-project-meta-sub-col">
-              <p>Status</p>
-              <p>Built as a technical assignment</p>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="home-spotlight-bottom-bar">
-        <div class="container">
-          <p class="mono"><span>&#9654;</span> Next project</p>
-          <p class="mono">/ Open it</p>
-        </div>
-      </div>
-    </section>
-    </a>
-
-    <script type="module" src="/script/lenis-scroll.js"></script>
-    <script type="module" src="/script/transition.js"></script>
-    <script type="module" src="/script/menu.js"></script>
-    <script type="module" src="/script/project.js"></script>
+    </footer>
+    <script type="module" src="/js/main.js"></script>
   </body>
 </html>
