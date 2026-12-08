@@ -7,6 +7,7 @@ export default defineConfig({
       input: {
         main: resolve(__dirname, "index.html"),
         work: resolve(__dirname, "work.html"),
+        freelance: resolve(__dirname, "freelance.html"),
         research: resolve(__dirname, "research.html"),
         about: resolve(__dirname, "about.html"),
         contact: resolve(__dirname, "contact.html"),
