@@ -225,3 +225,20 @@ a:hover .arrow{transform:translate(3px,-3px)}
   .card .row{flex-direction:column;gap:8px}
 }
 main{flex:1}
+/* freelance */
+.services-intro{font-size:clamp(18px,1.6vw,22px);line-height:1.5;color:var(--muted);max-width:56ch;margin:0 0 clamp(28px,4vw,48px)}
+.services{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:0 24px;border-top:1px solid var(--line)}
+.services li{padding:28px 0 32px;border-bottom:1px solid var(--line)}
+.services .num{display:block;font:500 12px var(--mono);color:var(--faint);margin-bottom:18px}
+.services h3{font-size:20px;letter-spacing:-.02em;margin-bottom:10px}
+.services p{margin:0;font-size:16px;line-height:1.55;color:var(--muted)}
+.block .body .services p{font-size:16px;color:var(--muted)}
+.services-2{grid-template-columns:repeat(2,1fr)}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s;display:grid;gap:0}
+.steps li{counter-increment:s;display:grid;grid-template-columns:48px 1fr;column-gap:16px;padding:18px 0;border-top:1px solid var(--line)}
+.steps li:first-child{border-top:0;padding-top:0}
+.steps li::before{content:counter(s,decimal-leading-zero);font:500 12px/2 var(--mono);color:var(--accent);grid-row:span 2}
+.steps h3{font-size:18px;margin-bottom:6px}
+.block .body .steps p{font-size:16px;color:var(--muted);margin:0}
+@media (max-width:1100px){.status{display:none}.services{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){.services,.services-2{grid-template-columns:1fr}.services li{padding:22px 0 24px}}
