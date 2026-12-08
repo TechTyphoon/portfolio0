@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://techtyphoon.me/sitemap.xml
+Sitemap: https://www.techtyphoon.me/sitemap.xml
