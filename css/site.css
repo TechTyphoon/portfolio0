@@ -355,3 +355,13 @@ main{flex:1}
 .recon img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line)}
 .recon .tag{margin-right:6px}
 @media (max-width:640px){.post .tlg-legend li{grid-template-columns:26px 1fr}.post .tlg-legend .tag{grid-column:2}}
+/* blog post: mail screenshots, pull quote, green timeline marker */
+.mailshot{margin:8px 0 28px}
+.mailshot a{display:block}
+.mailshot img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line)}
+.mailshot .tag{margin-right:6px}
+.mailshot figcaption{font:500 12px/1.6 var(--mono);color:var(--faint);margin-top:14px;letter-spacing:.02em}
+.post .pull{margin:8px 0 24px;padding:4px 0 4px 18px;border-left:2px solid var(--accent);font-family:"Instrument Serif",serif;font-style:italic;font-size:clamp(20px,2.4vw,26px);line-height:1.4;color:var(--text)}
+.tlg-m.g circle{fill:var(--bg);stroke:var(--dot)}
+.tlg-m.g text{fill:var(--dot)}
+.tlg-legend b.g{border:1.5px solid var(--dot);color:var(--dot)}
