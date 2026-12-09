@@ -11,6 +11,7 @@ export default defineConfig({
         research: resolve(__dirname, "research.html"),
         blog: resolve(__dirname, "blog.html"),
         blogAndroidBankingTrojan: resolve(__dirname, "blog/android-banking-trojan.html"),
+        blogGithubSuspension: resolve(__dirname, "blog/github-account-suspension.html"),
         about: resolve(__dirname, "about.html"),
         contact: resolve(__dirname, "contact.html"),
         project: resolve(__dirname, "project.html"),
