@@ -13,16 +13,19 @@
     <meta property="og:title" content="A fake “BaDoo” app took over my phone for 12 hours. Here’s how it worked. | Mahendra Reddy" />
     <meta property="og:description" content="How a Telegram link put a two-stage Android banking trojan on my realme phone: timeline, attack chain, packing tricks, attacker infrastructure, indicators of compromise and how to protect yourself." />
     <meta property="og:url" content="https://www.techtyphoon.me/blog/android-banking-trojan" />
-    <meta property="og:image" content="https://www.techtyphoon.me/global/og-image.jpg" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
+    <meta property="og:image" content="https://www.techtyphoon.me/blog/android-banking-trojan-cover.jpg" />
+    <meta property="og:image:width" content="1600" />
+    <meta property="og:image:height" content="840" />
     <meta property="og:locale" content="en_IN" />
+    <meta property="article:published_time" content="2026-12-09" />
+    <meta property="article:author" content="https://www.techtyphoon.me/about" />
+    <meta property="article:section" content="Android security" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@TechTyph00n" />
     <meta name="twitter:creator" content="@TechTyph00n" />
     <meta name="twitter:title" content="A fake “BaDoo” app took over my phone for 12 hours. Here’s how it worked. | Mahendra Reddy" />
     <meta name="twitter:description" content="How a Telegram link put a two-stage Android banking trojan on my realme phone: timeline, attack chain, packing tricks, attacker infrastructure, indicators of compromise and how to protect yourself." />
-    <meta name="twitter:image" content="https://www.techtyphoon.me/global/og-image.jpg" />
+    <meta name="twitter:image" content="https://www.techtyphoon.me/blog/android-banking-trojan-cover.jpg" />
     <meta name="theme-color" content="#0d0d0c" media="(prefers-color-scheme: dark)" />
     <meta name="theme-color" content="#f5f4ef" media="(prefers-color-scheme: light)" />
     <script>(function(){var d=document.documentElement,t;try{t=localStorage.getItem("theme")}catch(e){}if(t==="light"||t==="dark"){d.dataset.theme=t;d.dataset.themePref=t}else{d.dataset.themePref="system"}})()</script>
@@ -33,7 +36,7 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@500&display=swap" />
     <link rel="stylesheet" href="/css/site.css" />
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "@id": "https://www.techtyphoon.me/#person", "name": "Mahendra Reddy", "givenName": "Mahendra", "familyName": "Reddy", "alternateName": ["Settypalli Mahendra Reddy", "S. Mahendra Reddy", "TechTyphoon"], "url": "https://www.techtyphoon.me/", "image": "https://www.techtyphoon.me/global/og-image.jpg", "email": "mailto:hello@techtyphoon.me", "jobTitle": "AI Engineer", "description": "AI engineer in Bengaluru who builds AI-powered apps, websites and pipelines, takes freelance projects and has five papers on IEEE Xplore.", "worksFor": {"@type": "Organization", "name": "EduTinker"}, "alumniOf": {"@type": "CollegeOrUniversity", "name": "Amrita Vishwa Vidyapeetham", "department": "Amrita School of Engineering, Bengaluru"}, "address": {"@type": "PostalAddress", "addressLocality": "Bengaluru", "addressCountry": "IN"}, "knowsAbout": ["AI engineering", "Generative AI", "Full-stack development", "React", "Next.js", "TypeScript", "Flutter", "Kotlin", "Spring Boot", "Python", "LLM pipelines", "Federated learning", "Edge AI", "IoT security"], "sameAs": ["https://github.com/TechTyphoon", "https://www.linkedin.com/in/s-mahendra-reddy/", "https://x.com/TechTyph00n", "https://ieeexplore.ieee.org/author/557699179520819", "https://scholar.google.com/citations?user=0Jo8HcUAAAAJ", "https://orcid.org/0009-0006-3596-4688"]}</script>
-    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "A fake “BaDoo” app took over my phone for 12 hours. Here’s how it worked.", "description": "How a Telegram link put a two-stage Android banking trojan on my realme phone: timeline, attack chain, packing tricks, attacker infrastructure, indicators of compromise and how to protect yourself.", "datePublished": "2026-12-09", "dateModified": "2026-12-09", "author": {"@id": "https://www.techtyphoon.me/#person"}, "publisher": {"@id": "https://www.techtyphoon.me/#person"}, "image": "https://www.techtyphoon.me/global/og-image.jpg", "mainEntityOfPage": "https://www.techtyphoon.me/blog/android-banking-trojan", "url": "https://www.techtyphoon.me/blog/android-banking-trojan", "inLanguage": "en-IN", "keywords": "Android malware, banking trojan, UPI fraud, Accessibility abuse, dropper, IOCs, PhonePe, Telegram"}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "A fake “BaDoo” app took over my phone for 12 hours. Here’s how it worked.", "description": "How a Telegram link put a two-stage Android banking trojan on my realme phone: timeline, attack chain, packing tricks, attacker infrastructure, indicators of compromise and how to protect yourself.", "datePublished": "2026-12-09", "dateModified": "2026-12-09", "author": {"@id": "https://www.techtyphoon.me/#person"}, "publisher": {"@id": "https://www.techtyphoon.me/#person"}, "image": "https://www.techtyphoon.me/blog/android-banking-trojan-cover.jpg", "mainEntityOfPage": "https://www.techtyphoon.me/blog/android-banking-trojan", "url": "https://www.techtyphoon.me/blog/android-banking-trojan", "inLanguage": "en-IN", "keywords": "Android malware, banking trojan, UPI fraud, Accessibility abuse, dropper, IOCs, PhonePe, Telegram"}</script>
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -58,14 +61,44 @@
         <span class="label reveal"><a href="/blog">Blog</a> / Android security</span>
         <h1 class="long reveal">A fake “BaDoo” app took over my phone for 12 hours. Here’s how it worked.</h1>
         <p class="intro reveal">A Telegram link put a banking trojan on my Android phone. By the next morning someone had used it to start a gift card payment in PhonePe that I never made. I pulled the malware apart and read my phone’s logs. This is what I found, in plain language first, with the technical detail further down.</p>
-        <div class="meta-grid reveal">
-          <div><span class="label">Published</span><time datetime="2026-12-09">9 December 2026</time></div>
-          <div><span class="label">Device</span>realme 13+ 5G (RMX5000)</div>
-          <div><span class="label">Exposure</span>About 12 hours</div>
-          <div><span class="label">Status</span>Removed. Samples preserved for law enforcement.</div>
-        </div>
+        <div class="byline reveal"><span>Mahendra Reddy</span><span aria-hidden="true">·</span><time datetime="2026-12-09">9 December 2026</time><span aria-hidden="true">·</span><span>11 min read</span></div>
+        <figure class="cover reveal"><img src="/blog/android-banking-trojan-cover.jpg" width="1600" height="840" alt="Title card: a fake BaDoo app took over my phone for 12 hours. The attack chain runs Telegram link, dropper, trojan, Accessibility, remote control." /></figure>
+        <ul class="stats reveal" aria-label="The incident in numbers">
+          <li><b>3 min 15 s</b><span>From opening Telegram to the trojan’s last permission grab in the logs</span></li>
+          <li><b>~12 hours</b><span>On the phone before I removed it</span></li>
+          <li><b>0</b><span>Public reports matching its hashes, domain or packages</span></li>
+          <li><b>No money</b><span>Lost, because the account had nothing left in it</span></li>
+        </ul>
       </section>
       <section class="wrap post">
+        <aside class="takeaways" aria-label="Key takeaways">
+          <span class="label">Key takeaways</span>
+          <ul>
+            <li>One tap on a Telegram link was enough. Nothing came from the Play Store.</li>
+            <li>Accessibility is the real prize. Once it had it, the trojan went after five more permissions in under a minute.</li>
+            <li>A black “Updating System…” screen that won’t respond to touch can mean someone else is using your phone.</li>
+            <li>If it happens to you, call 1930 straight away. Money can sometimes be frozen if it’s reported fast.</li>
+            <li>Defenders: block the domain <code>dfd953[.]top</code>, not its IPs, which are shared Cloudflare addresses.</li>
+          </ul>
+        </aside>
+        <nav class="toc" aria-label="On this page">
+          <span class="label">On this page</span>
+          <ol>
+            <li><a href="#summary">What happened, in 60 seconds</a></li>
+            <li><a href="#timeline">Timeline</a></li>
+            <li><a href="#chain">How the attack chain works</a></li>
+            <li><a href="#removal">How I got it off the phone</a></li>
+            <li><a href="#analysis">Technical analysis</a></li>
+            <li><a href="#iocs">Indicators of compromise</a></li>
+            <li><a href="#traced">What I could trace, and what I couldn’t</a></li>
+            <li><a href="#known">Is it known? LWTV and TZRat</a></li>
+            <li><a href="#if-hit">If this happens to you</a></li>
+            <li><a href="#protect">How to protect yourself</a></li>
+            <li><a href="#adb">Check your own phone</a></li>
+            <li><a href="#sources">Sources</a></li>
+          </ol>
+        </nav>
+
         <h2 id="summary">What happened, in 60 seconds</h2>
         <ul>
           <li>I tapped a link in Telegram. Chrome downloaded an app, and it was installed.</li>
@@ -79,38 +112,63 @@
 
         <h2 id="timeline">Timeline</h2>
         <p>Device: realme 13+ 5G (RMX5000), Android 15 with realme UI. All times are IST.</p>
-        <div class="table-wrap"><table>
-          <thead><tr><th>Time</th><th>What happened</th><th>How sure</th></tr></thead>
-          <tbody>
-            <tr><td>8 Dec, 20:24:19</td><td>Telegram is opened.</td><td>Logs show</td></tr>
-            <tr><td>20:24:33</td><td>A link from Telegram opens in Chrome and downloads <code>uxEIE6L8dDSh.apk</code>.</td><td>Logs show</td></tr>
-            <tr><td>20:24:50</td><td>The stage-1 dropper is installed, labelled “BaDoo”.</td><td>Logs show</td></tr>
-            <tr><td>20:25:19 to 20:25:34</td><td>The dropper asks for VPN permission three times.</td><td>Logs show</td></tr>
-            <tr><td>20:25:35</td><td>“Install unknown apps” is allowed for the dropper.</td><td>Logs show</td></tr>
-            <tr><td>20:25:38</td><td>The stage-2 trojan is installed (<code>com.byteflow.android.helperllh</code>, also labelled “BaDoo”).</td><td>Logs show</td></tr>
-            <tr><td>20:26:11 to 20:26:34</td><td>Accessibility is turned on for the trojan.</td><td>Logs show</td></tr>
-            <tr><td>20:26:46 to 20:27:34</td><td>In about 50 seconds the trojan gets: an exemption from battery optimisation, notification access, all-files access, a device-admin request, and permission to modify system settings.</td><td>Logs show</td></tr>
-            <tr><td>20:28:51 to 20:28:57</td><td>A Google sign-in screen opens on the phone, and Google emails a “New sign-in on RMX5000” alert.</td><td>Logs show it happened. Who or what caused it is not confirmed.</td></tr>
-            <tr><td>21:16:57</td><td>A verification-code email arrives for my code-hosting account.</td><td>Happened. Cause not confirmed.</td></tr>
-            <tr><td>22:32</td><td>A bank SMS arrives on the phone.</td><td>Logs show the SMS arrived. Whether the malware read it is not logged.</td></tr>
-            <tr><td>9 Dec, 07:36 to 07:38</td><td>PhonePe’s balance is checked four times, with the UPI PIN entered each time.</td><td>Logs show</td></tr>
-            <tr><td>07:46 to 07:48</td><td>In PhonePe: Gift Card, then Checkout, then the UPI PIN is entered at 07:48:17. I did not do this.</td><td>Logs show</td></tr>
-            <tr><td>After 07:48</td><td>No money was taken. The account had no money left in it.</td><td>My own account</td></tr>
-            <tr><td>08:25</td><td>Accessibility is revoked, the app is force-stopped and disabled, evidence is saved, and the app is uninstalled.</td><td>Logs show</td></tr>
-          </tbody>
-        </table></div>
+        <div class="tl">
+          <h3 class="tl-day">Evening, 8 December</h3>
+          <ol>
+            <li class=""><time>20:24:19</time><div><p>Telegram is opened.</p><span class="tag log">Logs show</span></div></li>
+            <li class="hot"><time>20:24:33</time><div><p>A link from Telegram opens in Chrome and downloads <code>uxEIE6L8dDSh.apk</code>.</p><span class="tag log">Logs show</span></div></li>
+            <li class=""><time>20:24:50</time><div><p>The stage-1 dropper is installed, labelled “BaDoo”.</p><span class="tag log">Logs show</span></div></li>
+            <li class=""><time>20:25:19 to 20:25:34</time><div><p>The dropper asks for VPN permission three times.</p><span class="tag log">Logs show</span></div></li>
+            <li class=""><time>20:25:35</time><div><p>“Install unknown apps” is allowed for the dropper.</p><span class="tag log">Logs show</span></div></li>
+            <li class="hot"><time>20:25:38</time><div><p>The stage-2 trojan is installed (<code>com.byteflow.android.helperllh</code>, also labelled “BaDoo”).</p><span class="tag log">Logs show</span></div></li>
+            <li class="hot"><time>20:26:11 to 20:26:34</time><div><p>Accessibility is turned on for the trojan.</p><span class="tag log">Logs show</span></div></li>
+            <li class=""><time>20:26:46 to 20:27:34</time><div><p>In about 50 seconds the trojan gets an exemption from battery optimisation, notification access, all-files access, a device-admin request, and permission to modify system settings.</p><span class="tag log">Logs show</span></div></li>
+            <li class=""><time>20:28:51 to 20:28:57</time><div><p>A Google sign-in screen opens on the phone, and Google emails a “New sign-in on RMX5000” alert.</p><span class="tag unc">Logs show it happened. Cause not confirmed.</span></div></li>
+            <li class=""><time>21:16:57</time><div><p>A verification-code email arrives for my code-hosting account.</p><span class="tag unc">Cause not confirmed</span></div></li>
+            <li class=""><time>22:32</time><div><p>A bank SMS arrives on the phone.</p><span class="tag unc">Logs show it arrived. Whether the malware read it is not logged.</span></div></li>
+          </ol>
+          <h3 class="tl-day">Morning, 9 December</h3>
+          <ol>
+            <li class="hot"><time>07:36 to 07:38</time><div><p>PhonePe’s balance is checked four times, with the UPI PIN entered each time.</p><span class="tag log">Logs show</span></div></li>
+            <li class="hot"><time>07:46 to 07:48</time><div><p>In PhonePe: Gift Card, then Checkout, then the UPI PIN is entered at 07:48:17. I did not do this.</p><span class="tag log">Logs show</span></div></li>
+            <li class=""><time>After 07:48</time><div><p>No money was taken. The account had no money left in it.</p><span class="tag own">My own account</span></div></li>
+            <li class=""><time>08:25</time><div><p>Accessibility is revoked, the app is force-stopped and disabled, evidence is saved, and the app is uninstalled.</p><span class="tag ok">Logs show</span></div></li>
+          </ol>
+        </div>
         <p>That’s about 12 hours from infection to removal.</p>
 
         <h2 id="chain">How the attack chain works</h2>
+        <figure class="chain" aria-label="Attack chain diagram">
+          <ol>
+            <li><span>01</span>Telegram link</li>
+            <li><span>02</span>Dropper APK</li>
+            <li><span>03</span>VPN trick</li>
+            <li><span>04</span>Trojan installed</li>
+            <li><span>05</span>Accessibility</li>
+            <li><span>06</span>Remote control behind a fake update screen</li>
+            <li class="end"><span>07</span>UPI fraud attempt</li>
+          </ol>
+          <figcaption>The chain from one tap to a payment attempt. Steps 1 to 5 took about three minutes.</figcaption>
+        </figure>
         <ol>
           <li><strong>The bait: a Telegram link.</strong> The link opened in Chrome and downloaded an APK file. Nothing came from the Play Store.</li>
           <li><strong>The dropper.</strong> The downloaded app is small and heavily disguised. Its job is to get the real trojan onto the phone and then get out of the way.</li>
           <li><strong>The VPN trick.</strong> The dropper asks for VPN permission. An app holding the VPN can route the phone’s traffic through itself, which can cut a phone’s security scan off from the internet so it can’t check what’s being installed.</li>
           <li><strong>The trojan is installed.</strong> Once “Install unknown apps” is allowed, the dropper installs the second app and then removes itself, so only the trojan is left.</li>
-          <li><strong>Accessibility.</strong> The trojan gets Accessibility turned on. From here it can read what’s on screen and press buttons itself, including auto-clicking “Allow” on its own permission requests. That’s why the logs show five more permissions in under a minute.</li>
+          <li><strong>Accessibility.</strong> The trojan gets Accessibility turned on. From here it can read what’s on screen and press buttons itself, including auto-clicking “Allow” on its own permission requests. That’s why the logs show five more permission grants and requests in under a minute.</li>
           <li><strong>Remote control behind a fake update screen.</strong> The malware <i>can</i> stream the screen to the attacker and let them tap, swipe and type. While they do, it <i>can</i> show the owner a black “Updating System…” screen that hides what’s happening and blocks the owner’s touches.</li>
           <li><strong>UPI fraud.</strong> The malware <i>can</i> capture the UPI PIN by watching the PIN keypad, and read PhonePe balances. The next morning, logs show balance checks and a gift card checkout with the UPI PIN entered, which I did not do.</li>
         </ol>
+
+        <h2 id="removal">How I got it off the phone</h2>
+        <p>At 08:25 on 9 December I removed it, in this order:</p>
+        <ol>
+          <li><strong>Revoked Accessibility.</strong> The trojan’s code is built to back out of the uninstall screen, so taking away its control of the screen came first.</li>
+          <li><strong>Force-stopped and disabled the app.</strong></li>
+          <li><strong>Saved the evidence.</strong> Samples have been preserved for law enforcement.</li>
+          <li><strong>Uninstalled it.</strong></li>
+        </ol>
+        <p>If you’re cleaning up a phone like this, the full checklist is in <a class="link" href="#if-hit">If this happens to you</a> below.</p>
 
         <h2 id="analysis">Technical analysis</h2>
         <h3>Stage 1: the dropper</h3>
@@ -213,6 +271,28 @@ libkeep_alive_guardian.so
 libremote_security.so
 libkeep_alive_stub.so</pre></div>
 
+        <h2 id="traced">What I could trace, and what I couldn’t</h2>
+        <div class="two-col">
+          <div>
+            <span class="label">Traced</span>
+            <ul>
+              <li>Every step of the infection, to the second, from the phone’s own logs.</li>
+              <li>Both apps, their hashes, and the tool that packed them.</li>
+              <li>The attacker’s servers, and the exact paths the trojan uploads data to.</li>
+              <li>A likely link to the packing toolkit used by LWTV.</li>
+            </ul>
+          </div>
+          <div>
+            <span class="label">Not traced</span>
+            <ul>
+              <li>The real server. The domain sits behind shared Cloudflare addresses.</li>
+              <li>Who registered the domain. It was registered at GoDaddy on 25 Oct 2026 with the owner’s details hidden.</li>
+              <li>Whether the 20:28 Google sign-in and the 21:16 verification email were the attacker.</li>
+              <li>Whether the malware read the 22:32 bank SMS.</li>
+            </ul>
+          </div>
+        </div>
+
         <h2 id="known">Is it known? How it relates to LWTV and TZRat</h2>
         <p>As of 9 December 2026, neither hash, the domain, nor either package name appears in any public source I could find. The sample appears to be new.</p>
         <p>The closest known case is <strong>LWTV</strong>, a China-built Android remote-access trojan aimed at India, analysed on GitHub.</p>
@@ -269,6 +349,10 @@ adb shell appops query-op REQUEST_INSTALL_PACKAGES allow</pre></div>
           <li><a class="link" href="https://thecyberexpress.com/ghostbat-rat-targets-upi-pins/" target="_blank" rel="noopener">GhostBat RAT targets UPI PINs</a> (The Cyber Express)</li>
           <li><a class="link" href="https://www.businesstoday.in/technology/story/npci-upi-apps-seek-googles-intervention-to-curb-cyber-fraud-report-567919-2026-11-17" target="_blank" rel="noopener">NPCI and UPI apps seek Google’s help to curb cyber fraud</a> (Business Today)</li>
         </ul>
+        <aside class="author">
+          <img src="/global/site-icon.png" width="56" height="56" alt="" loading="lazy" />
+          <div><b>Mahendra Reddy</b><p>AI engineer in Bengaluru with five papers on IEEE Xplore, including work on IoT security and adversarial machine learning. <a class="link" href="/about">More about me</a></p></div>
+        </aside>
       </section>
       </article>
       <a class="next wrap" href="/blog"><span class="label">Blog</span><span class="t" style="font-size:clamp(28px,4vw,56px)">All posts <span class="arrow">↗</span></span></a>
