@@ -9,6 +9,8 @@ export default defineConfig({
         work: resolve(__dirname, "work.html"),
         freelance: resolve(__dirname, "freelance.html"),
         research: resolve(__dirname, "research.html"),
+        blog: resolve(__dirname, "blog.html"),
+        blogAndroidBankingTrojan: resolve(__dirname, "blog/android-banking-trojan.html"),
         about: resolve(__dirname, "about.html"),
         contact: resolve(__dirname, "contact.html"),
         project: resolve(__dirname, "project.html"),
