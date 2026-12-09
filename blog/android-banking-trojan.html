@@ -67,7 +67,7 @@
           <li><b>3 min 15 s</b><span>From opening Telegram to the trojan’s last permission grab in the logs</span></li>
           <li><b>~12 hours</b><span>On the phone before I removed it</span></li>
           <li><b>0</b><span>Public reports matching its hashes, domain or packages</span></li>
-          <li><b>No money</b><span>Lost, because the account had nothing left in it</span></li>
+          <li><b>₹0</b><span>Lost. PhonePe shows the payment failed for lack of balance</span></li>
         </ul>
       </section>
       <section class="wrap post">
@@ -105,7 +105,7 @@
           <li>That first app was a “dropper”. Its only job was to install a second, hidden app: the real trojan. Both called themselves “BaDoo”, copying the name of the Badoo dating app.</li>
           <li>Within about two minutes the trojan had been given Accessibility access and a list of other powerful permissions. Accessibility lets an app read the screen and tap, swipe and type as if it were you.</li>
           <li>The trojan is built to let an attacker watch the screen live and control the phone remotely, while showing the owner a fake black “Updating System…” screen. It can also steal the lock-screen PIN and the UPI PIN, and read SMS (including OTPs) and contacts.</li>
-          <li>The next morning, the phone’s logs show PhonePe being opened, the balance checked four times, and a gift card checkout with the UPI PIN entered. I did not do this. No money was lost, because the account had no money left in it.</li>
+          <li>The next morning, the phone’s logs show PhonePe being opened, the balance checked four times, and a gift card checkout with the UPI PIN entered. I did not do this. PhonePe shows the payment failed and no money was debited, because the balance was too low.</li>
           <li>I removed the trojan about 12 hours after it arrived. Samples have been preserved for law enforcement.</li>
         </ul>
         <p class="note">A note on how sure I am. I’ve marked what the phone’s logs actually show (“logs show”), what the malware’s code is capable of (“the malware <i>can</i>”), what I’ve reasoned out (“I think”), and what happened but has no confirmed cause (“not confirmed”). Please don’t read a capability as proof that it was used.</p>
@@ -145,7 +145,7 @@
             <li><b class="u">3</b><span><time>21:16</time> Code-hosting verification email.</span><span class="tag unc">Cause not confirmed</span></li>
             <li><b class="u">4</b><span><time>22:32</time> A bank SMS arrives.</span><span class="tag unc">Read by malware: not confirmed</span></li>
             <li><b class="c">5</b><span><time>07:36</time> PhonePe balance checked four times.</span><span class="tag log">Logs show</span></li>
-            <li><b class="c">6</b><span><time>07:48</time> Gift card checkout, UPI PIN entered.</span><span class="tag log">Logs show</span></li>
+            <li><b class="c">6</b><span><time>07:48</time> Gift card checkout, UPI PIN entered. The payment fails.</span><span class="tag log">Logs and PhonePe show</span></li>
             <li><b class="c">7</b><span><time>08:25</time> Trojan removed.</span><span class="tag ok">Logs show</span></li>
           </ol>
           <figcaption>The 12 hours at a glance. Solid markers are confirmed by the phone’s logs. Dashed markers happened, but what caused them isn’t confirmed.</figcaption>
@@ -169,7 +169,7 @@
           <ol>
             <li class="hot"><time>07:36 to 07:38</time><div><p>PhonePe’s balance is checked four times, with the UPI PIN entered each time.</p><span class="tag log">Logs show</span></div></li>
             <li class="hot"><time>07:46 to 07:48</time><div><p>In PhonePe: Gift Card, then Checkout, then the UPI PIN is entered at 07:48:17. I did not do this.</p><span class="tag log">Logs show</span></div></li>
-            <li class=""><time>After 07:48</time><div><p>No money was taken. The account had no money left in it.</p><span class="tag own">My own account</span></div></li>
+            <li class=""><time>07:48</time><div><p>The payment, a Google Play recharge code for about ₹1,000, fails. PhonePe says no money was debited because the balance was too low.</p><span class="tag ok">PhonePe shows</span></div></li>
             <li class=""><time>08:25</time><div><p>Accessibility is revoked, the app is force-stopped and disabled, evidence is saved, and the app is uninstalled.</p><span class="tag ok">Logs show</span></div></li>
           </ol>
         </div>
@@ -195,12 +195,17 @@
           <li><strong>The trojan is installed.</strong> Once “Install unknown apps” is allowed, the dropper installs the second app and then removes itself, so only the trojan is left.</li>
           <li><strong>Accessibility.</strong> The trojan gets Accessibility turned on. From here it can read what’s on screen and press buttons itself, including auto-clicking “Allow” on its own permission requests. That’s why the logs show five more permission grants and requests in under a minute.</li>
           <li><strong>Remote control behind a fake update screen.</strong> The malware <i>can</i> stream the screen to the attacker and let them tap, swipe and type. While they do, it <i>can</i> show the owner a black “Updating System…” screen that hides what’s happening and blocks the owner’s touches.</li>
-          <li><strong>UPI fraud.</strong> The malware <i>can</i> capture the UPI PIN by watching the PIN keypad, and read PhonePe balances. The next morning, logs show balance checks and a gift card checkout with the UPI PIN entered, which I did not do.</li>
+          <li><strong>UPI fraud.</strong> The malware <i>can</i> capture the UPI PIN by watching the PIN keypad, and read PhonePe balances. The next morning, logs show balance checks and a gift card checkout with the UPI PIN entered, which I did not do. The payment failed only because the balance was too low.</li>
         </ol>
 
         <figure class="recon reveal">
           <img src="/blog/android-banking-trojan-fake-update-reconstruction.jpg" width="720" height="1363" loading="lazy" alt="Reconstruction of the fake Updating System screen: a black phone screen with a progress bar at 6 percent and a warning not to turn off the phone. Labelled as a reconstruction, not a screenshot." />
           <figcaption><span class="tag unc">Reconstruction</span> What the fake update screen looks like, redrawn from the malware’s own black-screen feature. While it shows, I would see a stuck update and can’t use the phone. This is not a screenshot from my phone.</figcaption>
+        </figure>
+
+        <figure class="recon reveal">
+          <img src="/blog/android-banking-trojan-phonepe-failed-redacted.jpg" width="720" height="1064" loading="lazy" alt="PhonePe screen: Recharge Code purchase failed at 07:48 am on 9 Dec 2026. No money has been debited as the account balance is insufficient. The amount, transaction ID, account and UTR are hidden." />
+          <figcaption><span class="tag ok">Screenshot, redacted</span> The 07:48 payment the attacker started, as PhonePe shows it. It failed because the balance was too low. I’ve hidden the amount, transaction ID, account number and UTR.</figcaption>
         </figure>
 
         <h2 id="removal">How I got it off the phone</h2>
