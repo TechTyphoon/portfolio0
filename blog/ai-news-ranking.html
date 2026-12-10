@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>I built an AI that picks the day’s top news. Here’s the exact formula it uses. | Mahendra Reddy</title>
+    <meta name="description" content="How BharatIntel ranks the news: four LLM scores, three free signals, the exact weights, a diversity penalty that stops one topic taking over, and how it keeps LLM costs down." />
+    <meta name="author" content="Mahendra Reddy" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="https://www.techtyphoon.me/blog/ai-news-ranking" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Mahendra Reddy" />
+    <meta property="og:title" content="I built an AI that picks the day’s top news. Here’s the exact formula it uses. | Mahendra Reddy" />
+    <meta property="og:description" content="How BharatIntel ranks the news: four LLM scores, three free signals, the exact weights, a diversity penalty that stops one topic taking over, and how it keeps LLM costs down." />
+    <meta property="og:url" content="https://www.techtyphoon.me/blog/ai-news-ranking" />
+    <meta property="og:image" content="https://www.techtyphoon.me/blog/ai-news-ranking-cover.jpg" />
+    <meta property="og:image:width" content="1600" />
+    <meta property="og:image:height" content="840" />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="article:published_time" content="2026-12-10" />
+    <meta property="article:author" content="https://www.techtyphoon.me/about" />
+    <meta property="article:section" content="AI engineering" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@TechTyph00n" />
+    <meta name="twitter:creator" content="@TechTyph00n" />
+    <meta name="twitter:title" content="I built an AI that picks the day’s top news. Here’s the exact formula it uses. | Mahendra Reddy" />
+    <meta name="twitter:description" content="How BharatIntel ranks the news: four LLM scores, three free signals, the exact weights, a diversity penalty that stops one topic taking over, and how it keeps LLM costs down." />
+    <meta name="twitter:image" content="https://www.techtyphoon.me/blog/ai-news-ranking-cover.jpg" />
+    <meta name="theme-color" content="#0d0d0c" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f5f4ef" media="(prefers-color-scheme: light)" />
+    <script>(function(){var d=document.documentElement,t;try{t=localStorage.getItem("theme")}catch(e){}if(t==="light"||t==="dark"){d.dataset.theme=t;d.dataset.themePref=t}else{d.dataset.themePref="system"}})()</script>
+    <link rel="icon" href="/global/site-icon.png" />
+    <link rel="apple-touch-icon" href="/global/site-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@500&display=swap" />
+    <link rel="stylesheet" href="/css/site.css" />
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "@id": "https://www.techtyphoon.me/#person", "name": "Mahendra Reddy", "givenName": "Mahendra", "familyName": "Reddy", "alternateName": ["Settypalli Mahendra Reddy", "S. Mahendra Reddy", "TechTyphoon"], "url": "https://www.techtyphoon.me/", "image": "https://www.techtyphoon.me/global/og-image.jpg", "email": "mailto:hello@techtyphoon.me", "jobTitle": "AI Engineer", "description": "AI engineer in Bengaluru who builds AI-powered apps, websites and pipelines, takes freelance projects and has five papers on IEEE Xplore.", "worksFor": {"@type": "Organization", "name": "EduTinker"}, "alumniOf": {"@type": "CollegeOrUniversity", "name": "Amrita Vishwa Vidyapeetham", "department": "Amrita School of Engineering, Bengaluru"}, "address": {"@type": "PostalAddress", "addressLocality": "Bengaluru", "addressCountry": "IN"}, "knowsAbout": ["AI engineering", "Generative AI", "Full-stack development", "React", "Next.js", "TypeScript", "Flutter", "Kotlin", "Spring Boot", "Python", "LLM pipelines", "Federated learning", "Edge AI", "IoT security"], "sameAs": ["https://github.com/TechTyphoon", "https://www.linkedin.com/in/s-mahendra-reddy/", "https://x.com/TechTyph00n", "https://ieeexplore.ieee.org/author/557699179520819", "https://scholar.google.com/citations?user=0Jo8HcUAAAAJ", "https://orcid.org/0009-0006-3596-4688"]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "I built an AI that picks the day’s top news. Here’s the exact formula it uses.", "description": "How BharatIntel ranks the news: four LLM scores, three free signals, the exact weights, a diversity penalty that stops one topic taking over, and how it keeps LLM costs down.", "datePublished": "2026-12-10", "dateModified": "2026-12-10", "author": {"@id": "https://www.techtyphoon.me/#person"}, "publisher": {"@id": "https://www.techtyphoon.me/#person"}, "image": "https://www.techtyphoon.me/blog/ai-news-ranking-cover.jpg", "mainEntityOfPage": "https://www.techtyphoon.me/blog/ai-news-ranking", "url": "https://www.techtyphoon.me/blog/ai-news-ranking", "inLanguage": "en-IN", "keywords": "LLM ranking, AI news aggregator, multi-agent pipeline, litellm, sentence embeddings, diversity reranking, BharatIntel"}</script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="/" aria-label="Mahendra Reddy, home">Mahendra Reddy <small>TechTyphoon</small></a>
+        <nav class="nav" aria-label="Main"><a href="/work">Work</a><a href="/freelance">Freelance</a><a href="/research">Research</a><a href="/blog" aria-current="page">Blog</a><a href="/about">About</a><a href="/contact">Contact</a></nav>
+        <div class="tools">
+          <span class="status"><span class="dot" aria-hidden="true"></span>Open to roles and freelance</span>
+          <button class="theme-btn" type="button" aria-label="Theme: match system" title="Theme: match system">
+            <svg class="i-sys" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>
+            <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+            <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+          </button>
+          <button class="menu-btn" aria-expanded="false" aria-label="Open menu">Menu</button>
+        </div>
+      </div>
+    </header>
+    <main id="main">
+      <article>
+      <section class="page-head wrap">
+        <span class="label reveal"><a href="/blog">Blog</a> / AI engineering</span>
+        <h1 class="long reveal">I built an AI that picks the day’s top news. Here’s the exact formula it uses.</h1>
+        <p class="intro reveal">BharatIntel reads 15 news feeds, throws out the duplicates, picks the 25 stories that matter and writes a briefing PDF, with no human in the loop. Fetching the news was the easy part. Deciding what counts as important was the real work. This is the whole ranking formula, every weight, and why each piece is there.</p>
+        <div class="byline reveal"><span>Mahendra Reddy</span><span aria-hidden="true">·</span><time datetime="2026-12-10">10 December 2026</time><span aria-hidden="true">·</span><span>5 min read</span></div>
+        <figure class="cover reveal"><img src="/blog/ai-news-ranking-cover.jpg" width="1600" height="840" alt="Title card: I built an AI that picks the day’s top news. The steps run 15 feeds, remove duplicates, score 7 signals, limit repeats, top 25." /></figure>
+        <ul class="stats reveal" aria-label="BharatIntel in numbers">
+          <li><b>15</b><span>News feeds it reads, from Reuters and BBC to The Hindu and Nature</span></li>
+          <li><b>7</b><span>Signals behind every story’s score: 4 from an LLM, 3 plain math</span></li>
+          <li><b>25</b><span>Stories that make it into the briefing</span></li>
+        </ul>
+      </section>
+      <section class="wrap post">
+        <aside class="takeaways" aria-label="Key takeaways">
+          <span class="label">Key takeaways</span>
+          <ul>
+            <li>Asking an LLM for one “importance” score mixes up different things. Score them separately.</li>
+            <li>Some of the best signals need no LLM at all, so they cost nothing.</li>
+            <li>Without a check, whichever topic got the most coverage took over the briefing. A small penalty fixed it.</li>
+            <li>Use a fast model to sort and a stronger model to write.</li>
+          </ul>
+        </aside>
+        <nav class="toc" aria-label="On this page">
+          <span class="label">On this page</span>
+          <ol>
+            <li><a href="#task">The task</a></li>
+            <li><a href="#pipeline">The pipeline</a></li>
+            <li><a href="#one-score">Why one score doesn’t work</a></li>
+            <li><a href="#free">Three signals that cost nothing</a></li>
+            <li><a href="#formula">The formula</a></li>
+            <li><a href="#takeover">Stopping one topic from taking over</a></li>
+            <li><a href="#dupes">The same story, five times</a></li>
+            <li><a href="#cost">Keeping the LLM bill down</a></li>
+            <li><a href="#lessons">What I’d tell anyone building one</a></li>
+          </ol>
+        </nav>
+
+        <h2 id="task">The task</h2>
+        <p>A hiring assignment for an AI generalist role asked for something that sounds simple: a system that finds the day’s news, filters it, ranks it, summarises it and publishes a professional briefing as a PDF, without anyone touching it.</p>
+        <p>The briefing had to cover six sections: geopolitics, technology and AI, Indian politics and governance, science, civilisation and culture, and an Editor’s Picks section where the model surfaces stories that cross the other five.</p>
+        <p>I called it BharatIntel. Pulling articles from a feed took very little code. The question that took real thought was this one: out of a couple of hundred articles, which 25 deserve a reader’s morning?</p>
+
+        <h2 id="pipeline">The pipeline</h2>
+        <p>I split the work into four agents. Each one does one job and can be tested on its own.</p>
+        <ol>
+          <li><b>Collector.</b> Fetches up to 15 articles each from 15 feeds in parallel: Reuters, BBC, Al Jazeera, The Hindu, NDTV, Ars Technica, Hacker News, Nature, Science Daily and the GNews API.</li>
+          <li><b>Curator.</b> Removes duplicates, then ranks what’s left.</li>
+          <li><b>Summarizer.</b> Writes the headlines, each section’s story and an executive summary.</li>
+          <li><b>Publisher.</b> Outputs a PDF, an HTML page and a JSON archive.</li>
+        </ol>
+        <p>If one feed fails, the run carries on with the rest. A news pipeline that dies because one website was slow is useless.</p>
+
+        <h2 id="one-score">Why one score doesn’t work</h2>
+        <p>The obvious first move is to hand the LLM an article and ask, “How important is this, out of 10?”</p>
+        <p>That number mixes up different things. A story can matter a lot but be two days old. It can be brand new but minor. A niche science result can be genuinely new and still affect almost nobody. One number can’t tell these apart, so the ranking can’t either.</p>
+        <p>So the LLM scores every article on four separate dimensions, each from 1 to 10:</p>
+        <ul>
+          <li><b>Relevance:</b> how much it matters to an informed reader of a daily briefing.</li>
+          <li><b>Impact:</b> how many people it affects, and how much.</li>
+          <li><b>Novelty:</b> new or surprising, versus routine and expected.</li>
+          <li><b>Timeliness:</b> breaking or developing now, versus old.</li>
+        </ul>
+        <p>The prompt tells it to score each one on its own, so a niche breakthrough can be high on novelty and low on impact at the same time. Articles go to the model in batches of 10, which keeps the number of calls down.</p>
+
+        <h2 id="free">Three signals that cost nothing</h2>
+        <p>Some things an LLM shouldn’t be asked at all, because plain code answers them better and for free.</p>
+        <ul>
+          <li><b>Recency.</b> A story loses half its score every 12 hours. An article with no publish date gets a neutral 0.4.</li>
+          <li><b>Source trust.</b> Each outlet has a fixed rating out of 10. Reuters and BBC get 9, Al Jazeera and The Hindu get 8, NDTV and Ars Technica 7, Hacker News 6, and anything unknown 5.</li>
+          <li><b>Depth.</b> Longer article summaries score higher, up to 400 characters. A one-line teaser rarely makes a good briefing item.</li>
+        </ul>
+
+        <h2 id="formula">The formula</h2>
+        <p>The four LLM scores are scaled down to between 0 and 1, so they sit on the same scale as the free signals. Then every story gets one weighted score:</p>
+        <div class="table-wrap"><table class="kv">
+          <tbody>
+            <tr><th>Relevance (LLM)</th><td>25%</td></tr>
+            <tr><th>Impact (LLM)</th><td>20%</td></tr>
+            <tr><th>Novelty (LLM)</th><td>15%</td></tr>
+            <tr><th>Recency (math)</th><td>15%</td></tr>
+            <tr><th>Timeliness (LLM)</th><td>10%</td></tr>
+            <tr><th>Source trust (math)</th><td>10%</td></tr>
+            <tr><th>Depth (math)</th><td>5%</td></tr>
+          </tbody>
+        </table></div>
+        <p>About 70% of the score is the LLM’s judgement and 30% is plain math. Every weight lives in a settings file, so tuning the briefing doesn’t mean touching code.</p>
+
+        <h2 id="takeover">Stopping one topic from taking over</h2>
+        <p>Sorting by that score and taking the top 25 has a problem. On a day with one huge story, every outlet covers it from ten angles, and those angles all score well. Without a check, whichever topic had the most coverage took most of the slots.</p>
+        <p>So the final pick is greedy, one story at a time, with a penalty. The first story from a section counts in full. Every extra story from that section has its score cut: 15% for the second, 30% for the third, and so on, capped at 50%.</p>
+        <div class="term"><div class="term-bar"><i></i><i></i><i></i><span>agents/ranker/composite.py</span></div><pre>if cat_count &gt;= min_per_category:
+    excess = cat_count - min_per_category + 1
+    penalty = diversity_penalty * excess          # 0.15 per extra story
+    effective = composite * (1.0 - min(penalty, 0.5))  # never more than 50%
+else:
+    effective = composite</pre></div>
+        <p>This isn’t a hard quota. A truly big story still breaks through the penalty. A pile of similar ones doesn’t.</p>
+
+        <h2 id="dupes">The same story, five times</h2>
+        <p>When something big happens, every outlet covers it, each with its own headline. Matching headlines doesn’t catch that, because nobody writes the same headline.</p>
+        <p>So the curator turns each article into a sentence embedding with a small model, all-MiniLM-L6-v2, about 80 MB. Two articles that mean the same thing land close together even when the words differ. If two score 0.85 or higher for similarity, only the earlier one stays.</p>
+        <p>One of the last things I added: on a small server with 650 MB of memory or less, the curator skips the model and compares the words the articles share instead. It’s cruder, but it still runs on a free hosting plan.</p>
+
+        <h2 id="cost">Keeping the LLM bill down</h2>
+        <p>Ranking and writing are different jobs. Ranking needs volume: hundreds of short judgements. Writing needs quality: a few long, careful passages.</p>
+        <p>So they use separate models, each set by its own environment variable. I went through litellm, which talks to most providers with the same code, so switching a model is a one-line config change.</p>
+        <p>The summarizer also keeps a running count against a budget of 50,000 tokens per run. Once the budget is used up, it stops making calls and cuts the remaining sections short instead of running up the bill.</p>
+
+        <h2 id="lessons">What I’d tell anyone building one</h2>
+        <ul>
+          <li>Split “important” into the parts you actually care about, and score them separately.</li>
+          <li>Don’t ask an LLM what plain code can answer for free.</li>
+          <li>Check what your top results have in common. If it’s all one topic, your ranking needs a brake.</li>
+          <li>Don’t let one failing step kill the whole run.</li>
+          <li>Use a fast model to sort and a stronger one to write.</li>
+        </ul>
+        <p>The code is open source on <a class="link" href="https://github.com/TechTyphoon/bharatintel" target="_blank" rel="noopener">GitHub</a>, with a sample briefing PDF in the repo.</p>
+
+        <h2 id="sources">Sources</h2>
+        <ul>
+          <li>Every number in this post comes from BharatIntel’s own code and settings on <a class="link" href="https://github.com/TechTyphoon/bharatintel" target="_blank" rel="noopener">GitHub</a>.</li>
+        </ul>
+        <aside class="author">
+          <img src="/global/site-icon.png" width="56" height="56" alt="" loading="lazy" />
+          <div><b>Mahendra Reddy</b><p>AI engineer in Bengaluru with five papers on IEEE Xplore. I build AI-powered apps and take freelance projects. <a class="link" href="/about">More about me</a></p></div>
+        </aside>
+      </section>
+      </article>
+
+
+      <a class="next wrap" href="/blog"><span class="label">Blog</span><span class="t" style="font-size:clamp(28px,4vw,56px)">All posts <span class="arrow">↗</span></span></a>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <span>© 2026 Mahendra Reddy · TechTyphoon</span>
+        <span>Bengaluru · <span data-clock>IST</span></span>
+        <span class="note"><a class="link" href="#main">Back to top ↑</a></span>
+      </div>
+    </footer>
+    <script type="module" src="/js/main.js"></script>
+  </body>
+</html>

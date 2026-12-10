@@ -13,6 +13,7 @@ export default defineConfig({
         blogAndroidBankingTrojan: resolve(__dirname, "blog/android-banking-trojan.html"),
         blogGithubSuspension: resolve(__dirname, "blog/github-account-suspension.html"),
         blogPdfRedaction: resolve(__dirname, "blog/pdf-redaction.html"),
+        blogAiNewsRanking: resolve(__dirname, "blog/ai-news-ranking.html"),
         about: resolve(__dirname, "about.html"),
         contact: resolve(__dirname, "contact.html"),
         project: resolve(__dirname, "project.html"),
