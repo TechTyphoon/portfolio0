@@ -64,3 +64,30 @@ document.querySelectorAll("[data-copy]").forEach((b) => {
     setTimeout(() => (b.textContent = "Copy"), 1800);
   });
 });
+
+// homepage hero: "Can you still copy it?" redaction illustration (synthetic text only, never touches the clipboard)
+const redact = document.querySelector("[data-redact-demo]");
+if (redact) {
+  const address = redact.querySelector(".redaction-text").textContent;
+  const result = redact.querySelector("[data-redact-result]");
+  const idle = result.innerHTML;
+  const mode = () => redact.querySelector('input[name="redact-mode"]:checked').value;
+  const setMode = () => { redact.dataset.mode = mode(); result.innerHTML = idle; };
+  redact.querySelectorAll('input[name="redact-mode"]').forEach((r) => r.addEventListener("change", setMode));
+  redact.querySelector("[data-redact-try]").addEventListener("click", () => {
+    const covered = mode() === "covered";
+    const out = document.createElement("div");
+    const label = document.createElement("span");
+    label.className = "label";
+    label.textContent = "You copied";
+    const paste = document.createElement("code");
+    paste.className = "redact-paste";
+    paste.textContent = covered ? address : "[No address to copy]";
+    const verdict = document.createElement("p");
+    verdict.className = "redact-verdict";
+    verdict.textContent = covered ? "The text is still there." : "The original text is gone.";
+    out.append(label, paste, verdict);
+    result.replaceChildren(out);
+  });
+  setMode();
+}

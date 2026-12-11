@@ -55,14 +55,45 @@
     </header>
     <main id="main">
       <section class="hero wrap" aria-labelledby="hero-title">
-        <span class="label reveal">AI engineer · Bengaluru, India</span>
-        <h1 id="hero-title" class="reveal">Mahendra Reddy builds AI-powered apps, websites and pipelines, and <em>somehow</em> found time for five IEEE papers.</h1>
-        <div class="hero-foot">
-          <p class="reveal">I studied electronics, fell for software and stayed. For the past year I've shipped frontend and backend features as a <strong>Jr. Fullstack Developer intern at EduTinker</strong>. Now looking for a remote AI engineering role, and taking on <a class="link" href="/freelance">freelance builds</a>.</p>
+        <div class="hero-intro">
+          <span class="label reveal">Mahendra Reddy · Bengaluru, India</span>
+          <h1 id="hero-title" class="reveal">I design and build software, from the first screen to what runs <em>underneath.</em></h1>
+          <p class="hero-copy reveal">I built an Android PDF tool that works offline, and a news pipeline that decides which stories are worth a reader’s morning.</p>
           <div class="actions reveal">
-            <a class="btn primary" href="/work">See the work <span class="arrow">↗</span></a>
+            <a class="btn primary" href="/work">See my work <span class="arrow">↗</span></a>
             <a class="btn" href="mailto:hello@techtyphoon.me">Email me</a>
           </div>
+        </div>
+        <div class="hero-demo reveal">
+          <section class="redact" aria-labelledby="redact-title" data-redact-demo>
+            <div class="redact-head">
+              <span class="label">Interactive illustration</span>
+              <h2 id="redact-title">Can you still copy it?</h2>
+            </div>
+            <fieldset class="redact-modes">
+              <legend class="sr-only">How the address is hidden</legend>
+              <label><input type="radio" name="redact-mode" value="covered" checked /><span>Covered</span></label>
+              <label><input type="radio" name="redact-mode" value="redacted" /><span>Redacted</span></label>
+            </fieldset>
+            <div class="redact-paper">
+              <div class="paper-top"><span>Delivery note</span><span>p. 1 / 1</span></div>
+              <p class="paper-line">Ref. 0042 · Sample Couriers</p>
+              <p class="paper-field">Deliver to</p>
+              <div class="paper-row">
+                <div class="paper-redaction">
+                  <span class="redaction-text" aria-hidden="true">Flat 4C, 17 Example Lane</span>
+                  <span class="redaction-bar" role="img" aria-label="Address hidden under a black bar"></span>
+                </div>
+                <span class="paper-note" aria-hidden="true">← address</span>
+              </div>
+              <p class="paper-line">Leave with the guard if nobody answers.</p>
+            </div>
+            <button class="btn redact-try" type="button" data-redact-try>Try copying the text</button>
+            <div class="redact-result" role="status" aria-live="polite" data-redact-result>
+              <p class="redact-idle">Pick a mode, then try copying.</p>
+            </div>
+          </section>
+          <p class="redact-caption">SnapPDF re-renders redacted pages so the original text is gone. The tradeoff: those pages lose searchable text. <a class="link" href="/project">Read the SnapPDF case study ↗</a></p>
         </div>
       </section>
 
