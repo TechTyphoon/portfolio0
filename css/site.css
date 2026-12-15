@@ -123,6 +123,10 @@ a:hover .arrow{transform:translate(3px,-3px)}
 /* work grid */
 .work-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,5vw,72px) clamp(20px,3vw,40px)}
 .card{display:block}
+.card.wide{grid-column:1 / -1}
+.card.wide .media{aspect-ratio:2/1}
+.card.wide .media img{object-position:top center}
+.card.wide p{max-width:70ch}
 .card .media{position:relative;overflow:hidden;border-radius:10px;background:var(--bg-3);aspect-ratio:16/10}
 .card .media img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease),filter .5s}
 .card:hover .media img{transform:scale(1.025)}
