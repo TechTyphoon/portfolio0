@@ -16,6 +16,7 @@ export default defineConfig({
         blogAiNewsRanking: resolve(__dirname, "blog/ai-news-ranking.html"),
         about: resolve(__dirname, "about.html"),
         contact: resolve(__dirname, "contact.html"),
+        circuitsaathi: resolve(__dirname, "circuitsaathi.html"),
         project: resolve(__dirname, "project.html"),
         project2: resolve(__dirname, "project2.html"),
         project3: resolve(__dirname, "project3.html"),
