@@ -1,3 +1,5 @@
+import { initAnalytics } from "./analytics.js";
+
 document.documentElement.classList.add("js");
 
 // theme: system (default) -> light -> dark
@@ -91,3 +93,6 @@ if (redact) {
   });
   setMode();
 }
+
+// analytics: off unless configured for production and the visitor allows it (see ANALYTICS.md)
+initAnalytics();
