@@ -420,3 +420,4 @@ main{flex:1}
 .analytics-settings .consent-actions{margin-top:16px}
 .analytics-settings .btn{cursor:pointer;background:none;color:var(--text);font:inherit;font-size:15px;font-weight:500}
 .analytics-settings .btn.primary{background:var(--text);color:var(--bg)}
+.consent-actions[hidden]{display:none}
