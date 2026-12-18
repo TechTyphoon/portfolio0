@@ -44,7 +44,7 @@ function bundleFor(dir) {
 
 /**
  * Open a built page at a URL and run the site's bundle in it.
- * opts: { build: "withId" | "noId", consent, debug, gpc, referrer }
+ * opts: { build: "withId" | "noId", consent, debug, gpc, referrer, sharedStorage }
  */
 function open(file, url, opts = {}) {
   const dir = dirs[opts.build || "withId"];
@@ -55,6 +55,7 @@ function open(file, url, opts = {}) {
   });
   const w = dom.window;
   opened.push(w);
+  if (opts.sharedStorage) Object.defineProperty(w, "localStorage", { value: opts.sharedStorage });
   if (opts.consent) w.localStorage.setItem("tt-analytics-consent", opts.consent);
   if (opts.debug) w.localStorage.setItem("tt-analytics-debug", "1");
   if (opts.gpc) Object.defineProperty(w.navigator, "globalPrivacyControl", { value: true });
@@ -265,4 +266,73 @@ test("local debug mode records events in the page only, never loading gtag.js", 
   // the debug switch is ignored on the real site
   const prod = open("index.html", "https://www.techtyphoon.me/", { build: "noId", debug: true, consent: "granted" });
   assert.equal(prod.__ttAnalyticsEvents, undefined);
+});
+
+const CONSENT_KEY = "tt-analytics-consent";
+const disabled = (w) => w["ga-disable-" + TEST_ID];
+
+function openTabs() {
+  // Separate jsdom windows do not share Storage; give them a shared backing
+  // store and control when notifications are delivered, including missed ones.
+  const entries = new Map([[CONSENT_KEY, "granted"]]);
+  const sharedStorage = {
+    getItem: (key) => entries.get(key) ?? null,
+    setItem: (key, value) => { entries.set(key, value); },
+    clear: () => entries.clear(),
+  };
+  const home = open("index.html", "https://www.techtyphoon.me/", { sharedStorage });
+  const privacy = open("privacy.html", "https://www.techtyphoon.me/privacy", { sharedStorage });
+  const choose = (value) => click(privacy, privacy.document.querySelector(`[data-analytics-settings] [data-consent="${value}"]`));
+  const notify = (key = CONSENT_KEY, newValue = sharedStorage.getItem(CONSENT_KEY)) =>
+    home.dispatchEvent(new home.StorageEvent("storage", { key, newValue }));
+  return { home, privacy, sharedStorage, choose, notify };
+}
+
+test("withdrawal in another tab blocks a case-study click even before storage notification", () => {
+  const { home, choose, notify } = openTabs();
+  const card = home.document.querySelector('a.card[href="/project2"]');
+  assert.equal(named(home, "page_view").length, 1);
+  assert.equal(disabled(home), false);
+  choose("denied");
+  click(home, card);
+  assert.equal(named(home, "case_study_open").length, 0);
+  assert.equal(disabled(home), true);
+  notify();
+  assert.equal(gtagCalls(home).filter((c) => c[0] === "consent" && c[1] === "update").length, 1);
+});
+
+test("cross-tab storage change disables the loaded tag, then explicit re-opt-in restores collection", () => {
+  const { home, choose, notify } = openTabs();
+  choose("denied");
+  notify();
+  assert.equal(disabled(home), true);
+  const card = home.document.querySelector('a.card[href="/project3"]');
+  click(home, card);
+  assert.equal(named(home, "case_study_open").length, 0);
+  choose("granted");
+  notify(CONSENT_KEY, "denied"); // stale notification: storage already has the newer grant
+  assert.equal(disabled(home), false);
+  click(home, card);
+  assert.equal(named(home, "case_study_open").length, 1);
+  assert.equal(named(home, "page_view").length, 1);
+  assert.equal(home.document.querySelectorAll("script[data-gtag]").length, 1);
+  assert.equal(gtagCalls(home).filter((c) => c[0] === "config").length, 1);
+});
+
+test("restoring a cached tab after it missed withdrawal does not send a new page view", () => {
+  const { home, choose } = openTabs();
+  choose("denied");
+  home.dispatchEvent(new home.PageTransitionEvent("pageshow", { persisted: true }));
+  assert.equal(named(home, "page_view").length, 1);
+  assert.equal(disabled(home), true);
+  click(home, home.document.querySelector("[data-redact-try]"));
+  assert.equal(named(home, "demo_open").length, 0);
+});
+
+test("clearing the shared choice stops the tag and shows the choice again", () => {
+  const { home, sharedStorage, notify } = openTabs();
+  sharedStorage.clear();
+  notify(null);
+  assert.equal(disabled(home), true);
+  assert.ok(banner(home));
 });
