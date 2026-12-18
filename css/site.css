@@ -467,7 +467,7 @@ main{flex:1}
 .also span{color:var(--muted)}
 .also a:hover b{color:var(--accent)}
 .research-intro{color:var(--muted);max-width:62ch;margin-bottom:24px}
-.research-strip .paper a.row{grid-template-columns:150px 1fr 180px}
+.research-strip .paper a.row,.writing-strip .paper a.row{grid-template-columns:150px 1fr 180px}
 .research-strip .papers-foot{display:flex;gap:24px;flex-wrap:wrap}
 .cta h2{max-width:18ch}
 .cta-copy{margin-top:24px;color:var(--muted);font-size:clamp(17px,1.5vw,20px);max-width:60ch}
@@ -476,9 +476,9 @@ main{flex:1}
 @media (max-width:900px){
   .proof{grid-template-columns:1fr}
   .proof-circuit .proof-shot{order:2}
-  .research-strip .paper a.row{display:block}
-  .research-strip .paper .topic,.research-strip .paper .venue{display:block}
-  .research-strip .paper h3{margin:6px 0}
+  .research-strip .paper a.row,.writing-strip .paper a.row{display:block}
+  .research-strip .paper .topic,.research-strip .paper .venue,.writing-strip .paper .topic,.writing-strip .paper .venue{display:block}
+  .research-strip .paper h3,.writing-strip .paper h3{margin:6px 0}
 }
 @media (max-width:640px){
   .built-list a,.also a{grid-template-columns:1fr;gap:2px}
