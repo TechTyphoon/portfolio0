@@ -46,21 +46,37 @@ export function initAnalytics(win = window) {
   const dedupe = createDeduper(1000);
   const sentPageViews = new Set();
   let sink = null;
+  let gaStarted = false;
   let navCount = 0;
+  const disableKey = "ga-disable-" + MEASUREMENT_ID;
+  const allowed = () => mode !== "off" && !gpc && store.get(CONSENT_KEY) === "granted";
 
   const send = (name, params = {}) => {
-    if (!sink) return;
+    // A click can run before the other tab's queued storage event, or after a
+    // frozen document is restored. Never treat the in-memory sink as consent.
+    if (!allowed()) {
+      stop();
+      return false;
+    }
+    if (!sink) return false;
     sink(name, sanitizeParams({ page_id: pageId, ...params }));
+    return true;
   };
 
   const sendPageView = () => {
     const key = "nav" + navCount;
     if (!sink || sentPageViews.has(key)) return;
-    sentPageViews.add(key);
-    send("page_view");
+    if (send("page_view")) sentPageViews.add(key);
   };
 
   const startGa = () => {
+    win[disableKey] = false;
+    if (gaStarted) {
+      win.gtag("consent", "update", { analytics_storage: "granted" });
+      sink = (name, params) => win.gtag("event", name, params);
+      return;
+    }
+    gaStarted = true;
     win.dataLayer = win.dataLayer || [];
     win.gtag = win.gtag || function gtag() { win.dataLayer.push(arguments); };
     win.gtag("consent", "default", {
@@ -94,14 +110,19 @@ export function initAnalytics(win = window) {
   };
 
   const start = () => {
-    if (sink) return;
+    if (sink || !allowed()) return;
     if (mode === "ga") startGa(); else if (mode === "debug") startDebug();
     sendPageView();
   };
 
   const stop = () => {
+    if (!sink) return;
     sink = null;
-    if (mode === "ga" && win.gtag) win.gtag("consent", "update", { analytics_storage: "denied" });
+    if (mode === "ga") {
+      // Disable an already loaded tag before notifying it of denied consent.
+      win[disableKey] = true;
+      win.gtag("consent", "update", { analytics_storage: "denied" });
+    }
     // remove GA cookies (_ga, _ga_<id>) set on this host or the parent domain
     for (const c of doc.cookie.split(";")) {
       const name = c.split("=")[0].trim();
@@ -116,9 +137,7 @@ export function initAnalytics(win = window) {
   const hideBanner = () => { if (banner.el) { banner.el.remove(); banner.el = null; } };
   const choose = (choice) => {
     store.set(CONSENT_KEY, choice);
-    hideBanner();
-    if (choice === "granted") start(); else stop();
-    renderSettings();
+    syncConsent();
   };
   const showBanner = () => {
     if (banner.el || !doc.body) return;
@@ -183,23 +202,39 @@ export function initAnalytics(win = window) {
     let used = false;
     const onUse = () => {
       if (used || !sink) return;
-      used = true;
-      send("demo_open", { demo_id: "redaction_illustration", link_location: "hero" });
+      used = send("demo_open", { demo_id: "redaction_illustration", link_location: "hero" });
     };
     demo.addEventListener("click", (e) => { if (e.target.closest("[data-redact-try]")) onUse(); });
     demo.addEventListener("change", onUse);
   }
 
-  // A back/forward restore from the page cache is a new navigation: count it once.
+  function syncConsent() {
+    const choice = store.get(CONSENT_KEY);
+    if (allowed()) {
+      hideBanner();
+      start();
+    } else {
+      stop();
+      if (mode !== "off" && !gpc && choice !== "denied") showBanner();
+      else hideBanner();
+    }
+    renderSettings();
+  }
+
+  // The initiating tab handles its own update; other tabs receive a storage event.
+  // Read the latest stored choice, not the event payload, which may already be stale.
+  win.addEventListener("storage", (e) => {
+    if (e.key === CONSENT_KEY || e.key === null) syncConsent();
+  });
+  doc.addEventListener("visibilitychange", () => {
+    if (doc.visibilityState === "visible") syncConsent();
+  });
+  // A frozen document may have missed the update. Reconcile before any restored view.
   win.addEventListener("pageshow", (e) => {
-    if (e.persisted) { navCount += 1; sendPageView(); }
+    if (e.persisted) navCount += 1;
+    syncConsent();
+    if (e.persisted) sendPageView();
   });
 
-  // Decide.
-  const choice = store.get(CONSENT_KEY);
-  if (mode !== "off" && !gpc) {
-    if (choice === "granted") start();
-    else if (choice !== "denied") showBanner();
-  }
-  renderSettings();
+  syncConsent();
 }

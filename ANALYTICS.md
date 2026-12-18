@@ -20,7 +20,7 @@ Nothing is collected unless all of these are true:
 3. The visitor pressed **Allow** on the banner (stored in `localStorage` as `tt-analytics-consent`).
 4. Their browser doesn't send a Global Privacy Control signal.
 
-Until then `gtag.js` is never requested. Visitors can change their choice on `/privacy`; turning it off also clears the `_ga` cookies.
+Until then `gtag.js` is never requested. Visitors can change their choice on `/privacy`; turning it off disables the active tag across open tabs and clears the `_ga` cookies. Before sending, the site rechecks the stored choice, including after a back/forward cache restore.
 
 ### Switching it on
 
