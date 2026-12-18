@@ -55,15 +55,28 @@
     </header>
     <main id="main">
       <section class="page-head wrap">
-        <span class="label reveal"><a href="/work">Work</a> / 03</span>
+        <span class="label reveal"><a href="/work">Work</a></span>
         <h1 class="reveal">BharatIntel</h1>
         <p class="intro reveal">Reads 15 news sources, drops the duplicates, ranks what matters and writes a daily briefing PDF on its own.</p>
         <div class="meta-grid reveal">
-          <div><span class="label">Year</span>2026</div>
+          <div><span class="label">Built</span>By me alone, 2026</div>
           <div><span class="label">Type</span>AI pipeline</div>
           <div><span class="label">Status</span>Open source, built as a technical assignment</div>
           <div><span class="label">Links</span><a class="link" href="https://github.com/TechTyphoon/BharatIntel" target="_blank" rel="noopener">Code on GitHub ↗</a><a class="link" href="/blog/ai-news-ranking">How the ranking works</a></div>
         </div>
+      </section>
+      <section class="wrap decision" aria-labelledby="decision-title">
+        <h2 id="decision-title">The decision: don’t let one section fill the briefing</h2>
+        <p class="decision-lede">BharatIntel picks 25 stories a morning from 15 sources. On a busy news day, one section can have the top scores all morning. So after a section gets a story into the briefing, its next story loses 15% of its score, the one after that 30%, then 45%, and never more than 50%.</p>
+        <ol class="decision-steps">
+          <li><b>Same story twice?</b> Two articles that come out 0.85 or more similar count as one, and the earlier one stays.</li>
+          <li><b>How much does it matter?</b> Seven signals, from relevance (25) to depth (5), add up to one score.</li>
+          <li><b>Is the section already full?</b> The cut above. A very big story still gets in, because the cut stops at half.</li>
+        </ol>
+        <dl class="decision-notes">
+          <div><dt>Constraint</dt><dd>It has to run on a free hosting plan. With 650 MB of memory or less, the curator skips the embedding model and compares shared words instead. Each run also stops calling the LLM after 50,000 tokens.</dd></div>
+          <div><dt>Check it yourself</dt><dd>The rule is in <a class="link" href="https://github.com/TechTyphoon/BharatIntel/blob/main/agents/ranker/composite.py" target="_blank" rel="noopener">composite.py</a>, the 15 sources are in <a class="link" href="https://github.com/TechTyphoon/BharatIntel/blob/main/config/sources.yaml" target="_blank" rel="noopener">sources.yaml</a>, and every weight is explained in <a class="link" href="/blog/ai-news-ranking">my post on the ranking</a>. The pages below are from a real briefing it wrote on 9 April 2026.</dd></div>
+        </dl>
       </section>
       <section class="wrap">
         <figure class="figure reveal"><div class="media"><img src="/work/bharatintel-1.jpg" srcset="/work/bharatintel-1-800.jpg 800w, /work/bharatintel-1.jpg 1600w" sizes="(max-width: 1280px) 100vw, 1280px" width="1600" height="1000" alt="First page of a real briefing BharatIntel generated on 9 April 2026" decoding="async" fetchpriority="high" /></div><figcaption>First page of a real briefing BharatIntel generated on 9 April 2026</figcaption></figure>
@@ -84,7 +97,7 @@
       <div class="wrap">
         <span>© 2026 Mahendra Reddy · TechTyphoon</span>
         <span>Bengaluru · <span data-clock>IST</span></span>
-        <span class="note"><a class="link" href="/privacy">Privacy</a> · <a class="link" href="#main">Back to top ↑</a></span>
+        <span class="note"><a class="link" href="mailto:hello@techtyphoon.me">hello@techtyphoon.me</a> · <a class="link" href="/privacy">Privacy</a> · <a class="link" href="#main">Back to top ↑</a></span>
       </div>
     </footer>
     <script type="module" src="/js/main.js"></script>

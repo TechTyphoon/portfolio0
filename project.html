@@ -55,15 +55,28 @@
     </header>
     <main id="main">
       <section class="page-head wrap">
-        <span class="label reveal"><a href="/work">Work</a> / 02</span>
+        <span class="label reveal"><a href="/work">Work</a></span>
         <h1 class="reveal">SnapPDF</h1>
         <p class="intro reveal">An offline PDF and photo toolkit for Android that never asks for internet or storage access.</p>
         <div class="meta-grid reveal">
-          <div><span class="label">Year</span>2026</div>
+          <div><span class="label">Built</span>By me alone, 2026</div>
           <div><span class="label">Type</span>Android app</div>
           <div><span class="label">Status</span>On Google Play (India)</div>
           <div><span class="label">Links</span><a class="link" href="https://github.com/TechTyphoon/snappdf-android" target="_blank" rel="noopener">Code on GitHub ↗</a><a class="link" href="/blog/pdf-redaction">How the redaction works</a></div>
         </div>
+      </section>
+      <section class="wrap decision" aria-labelledby="decision-title">
+        <h2 id="decision-title">The decision: delete the text, then prove it’s gone</h2>
+        <p class="decision-lede">A black bar drawn over text in a PDF often hides nothing: the words are still in the file. So a page you redact in SnapPDF is redrawn as a 200 DPI image with the black painted into the pixels, and the app refuses to save if any text can still be read from it.</p>
+        <div class="compare">
+          <div><h3>Covering the text</h3><p>One more instruction is added: draw a black rectangle here. Copy, search and screen readers skip the rectangle and read the words underneath.</p></div>
+          <div class="is-choice"><h3>What SnapPDF does</h3><p>Each marked box is grown by one pixel and painted into the image. The old page, with its text, fonts, annotations and form values, is thrown away, and text extraction runs on the saved file.</p></div>
+        </div>
+        <dl class="decision-notes">
+          <div><dt>Constraint</dt><dd>The release build asks for no internet and no storage permission, so all of this runs on the phone.</dd></div>
+          <div><dt>What it costs</dt><dd>A redacted page can’t be searched or selected any more, and the file can get bigger. Pages you didn’t mark keep their text.</dd></div>
+          <div><dt>Check it yourself</dt><dd>Try <a class="link" href="/">the copy test on the homepage</a>, read <a class="link" href="https://github.com/TechTyphoon/snappdf-android" target="_blank" rel="noopener">the code</a>, or run the 30-second check in <a class="link" href="/blog/pdf-redaction">the redaction post</a> on your own files.</dd></div>
+        </dl>
       </section>
       <section class="wrap">
         <figure class="figure reveal"><div class="media"><img src="/work/snappdf-1.jpg" srcset="/work/snappdf-1-800.jpg 800w, /work/snappdf-1.jpg 1600w" sizes="(max-width: 1280px) 100vw, 1280px" width="1600" height="1000" alt="The redaction engine in Kotlin: marked pages are re-rendered so the original text is removed, not covered" decoding="async" fetchpriority="high" /></div><figcaption>The redaction engine in Kotlin: marked pages are re-rendered so the original text is removed, not covered</figcaption></figure>
@@ -83,7 +96,7 @@
       <div class="wrap">
         <span>© 2026 Mahendra Reddy · TechTyphoon</span>
         <span>Bengaluru · <span data-clock>IST</span></span>
-        <span class="note"><a class="link" href="/privacy">Privacy</a> · <a class="link" href="#main">Back to top ↑</a></span>
+        <span class="note"><a class="link" href="mailto:hello@techtyphoon.me">hello@techtyphoon.me</a> · <a class="link" href="/privacy">Privacy</a> · <a class="link" href="#main">Back to top ↑</a></span>
       </div>
     </footer>
     <script type="module" src="/js/main.js"></script>

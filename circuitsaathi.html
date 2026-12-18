@@ -55,7 +55,7 @@
     </header>
     <main id="main">
       <section class="page-head wrap">
-        <span class="label reveal"><a href="/work">Work</a> / 01</span>
+        <span class="label reveal"><a href="/work">Work</a></span>
         <h1 class="reveal">CircuitSaathi</h1>
         <p class="intro reveal">A virtual electronics lab for ECE and EEE students. Wire a real-size breadboard, use bench instruments and test 74LS chips before the college practical.</p>
         <div class="meta-grid reveal">
@@ -65,8 +65,17 @@
           <div><span class="label">Links</span><a class="link" href="https://circuitsaathi.tech/" target="_blank" rel="noopener">Open circuitsaathi.tech ↗</a></div>
         </div>
       </section>
+      <section class="wrap decision" aria-labelledby="decision-title">
+        <h2 id="decision-title">The decision: the parts are a little off, like real ones</h2>
+        <figure class="figure decision-shot"><div class="media"><img src="/work/circuitsaathi-2.jpg" srcset="/work/circuitsaathi-2-800.jpg 800w, /work/circuitsaathi-2.jpg 1600w" sizes="(max-width: 1280px) 100vw, 1280px" width="1600" height="1000" alt="The Ohm's law experiment: lab manual on the left, the power supply, multimeter and a 1 kΩ resistor on the breadboard, live readings on the right" decoding="async" fetchpriority="high" /></div><figcaption>Verification of Ohm’s law: the resistor works out to 995 Ω, not 1 kΩ, because parts and the meter carry real tolerance.</figcaption></figure>
+        <p class="decision-lede">CircuitSaathi is practice for the college practical, so the bench behaves like the one in the lab. Resistors and capacitors are a little off their marked value. The ammeter has 1 Ω inside, so putting it across the supply blows its fuse.</p>
+        <dl class="decision-notes">
+          <div><dt>Constraint</dt><dd>It runs fully in the browser, on a laptop or a phone, and works offline once loaded.</dd></div>
+          <div><dt>Check it yourself</dt><dd><a class="link" href="https://circuitsaathi.tech/" target="_blank" rel="noopener">Open circuitsaathi.tech</a> and run the Ohm’s law experiment. No account is needed to start.</dd></div>
+        </dl>
+      </section>
       <section class="wrap">
-        <figure class="figure reveal"><div class="media"><img src="/work/circuitsaathi-1.jpg" srcset="/work/circuitsaathi-1-800.jpg 800w, /work/circuitsaathi-1.jpg 1600w" sizes="(max-width: 1280px) 100vw, 1280px" width="1600" height="1000" alt="The two-bit binary calculator on the breadboard: 7486, 7408 and 7432 chips wired to a trainer kit, showing 3 + 3 = 6 on the LEDs" decoding="async" fetchpriority="high" /></div><figcaption>The two-bit binary calculator built from 7486, 7408 and 7432 chips, adding 3 + 3 on the live site</figcaption></figure>
+        <figure class="figure reveal"><div class="media"><img src="/work/circuitsaathi-1.jpg" srcset="/work/circuitsaathi-1-800.jpg 800w, /work/circuitsaathi-1.jpg 1600w" sizes="(max-width: 1280px) 100vw, 1280px" width="1600" height="1000" alt="The two-bit binary calculator on the breadboard: 7486, 7408 and 7432 chips wired to a trainer kit, showing 3 + 3 = 6 on the LEDs" decoding="async" loading="lazy" /></div><figcaption>The two-bit binary calculator built from 7486, 7408 and 7432 chips, adding 3 + 3 on the live site</figcaption></figure>
       </section>
       <section class="wrap">
         <div class="block"><span class="label reveal">The problem</span><div class="body reveal"><p>In a college electronics lab you get a short slot, a shared kit and one try. Most students meet the breadboard, the multimeter and the 74LS chips for the first time during the practical itself. I wanted a place to practise the same experiment first, on a laptop or a phone, and make the mistakes there.</p></div></div>
@@ -75,16 +84,13 @@
         <div class="block"><span class="label reveal">Checked</span><div class="body reveal"><p>215 automated tests cover the solver, every guided build, all 16 calculator sums and the readings of all 30 boards. Playwright and axe-core check desktop and phone layouts and accessibility. A few of the checks: every 74LS gate matches its truth table exactly, an LED with 470 Ω from 9 V reads 15.0 mA with ideal parts, and a 6 V divider read by a 10 MΩ meter shows 5.999 V.</p></div></div>
         <div class="block"><span class="label reveal">Stack</span><div class="body reveal"><ul class="stack"><li>JavaScript (no framework)</li><li>Three.js</li><li>Service worker (offline)</li><li>Supabase Auth</li><li>Cloudflare Pages</li><li>Playwright + axe-core</li></ul></div></div>
       </section>
-      <section class="wrap">
-        <figure class="figure reveal"><div class="media"><img src="/work/circuitsaathi-2.jpg" srcset="/work/circuitsaathi-2-800.jpg 800w, /work/circuitsaathi-2.jpg 1600w" sizes="(max-width: 1280px) 100vw, 1280px" width="1600" height="1000" alt="The Ohm's law experiment: lab manual on the left, the power supply, multimeter and a 1 kΩ resistor on the breadboard, live readings on the right" decoding="async" loading="lazy" /></div><figcaption>Verification of Ohm’s law: the resistor works out to 995 Ω, not 1 kΩ, because parts and the meter carry real tolerance</figcaption></figure>
-      </section>
       <a class="next wrap" href="/project"><span class="label">Next project</span><span class="t">SnapPDF <span class="arrow">↗</span></span></a>
     </main>
     <footer class="site-footer">
       <div class="wrap">
         <span>© 2026 Mahendra Reddy · TechTyphoon</span>
         <span>Bengaluru · <span data-clock>IST</span></span>
-        <span class="note"><a class="link" href="/privacy">Privacy</a> · <a class="link" href="#main">Back to top ↑</a></span>
+        <span class="note"><a class="link" href="mailto:hello@techtyphoon.me">hello@techtyphoon.me</a> · <a class="link" href="/privacy">Privacy</a> · <a class="link" href="#main">Back to top ↑</a></span>
       </div>
     </footer>
     <script type="module" src="/js/main.js"></script>

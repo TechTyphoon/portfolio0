@@ -76,6 +76,11 @@ if (redact) {
   const mode = () => redact.querySelector('input[name="redact-mode"]:checked').value;
   const setMode = () => { redact.dataset.mode = mode(); result.innerHTML = idle; };
   redact.querySelectorAll('input[name="redact-mode"]').forEach((r) => r.addEventListener("change", setMode));
+  const reset = redact.querySelector("[data-redact-reset]");
+  if (reset) reset.addEventListener("click", () => {
+    redact.querySelector('input[name="redact-mode"][value="covered"]').checked = true;
+    setMode();
+  });
   redact.querySelector("[data-redact-try]").addEventListener("click", () => {
     const covered = mode() === "covered";
     const out = document.createElement("div");
@@ -92,6 +97,34 @@ if (redact) {
     result.replaceChildren(out);
   });
   setMode();
+}
+
+// homepage: BharatIntel diversity rule, stepped through with example scores.
+// Rule from agents/ranker/composite.py: with min_per_category 1, a section's
+// next story loses 15% per story it already has in the briefing, capped at 50%.
+const rank = document.querySelector("[data-rank-demo]");
+if (rank) {
+  const input = rank.querySelector("[data-rank-count]");
+  const out = rank.querySelector("[data-rank-count-out]");
+  const cut = rank.querySelector("[data-rank-cut]");
+  const eff = rank.querySelector("[data-rank-eff]");
+  const verdict = rank.querySelector("[data-rank-verdict]");
+  const pol = rank.querySelector('[data-rank-row="politics"]');
+  const sci = rank.querySelector('[data-rank-row="science"]');
+  const update = () => {
+    const n = Number(input.value);
+    const penalty = Math.min(0.15 * n, 0.5);
+    const score = 8.0 * (1 - penalty);
+    out.textContent = String(n);
+    cut.textContent = Math.round(penalty * 100) + "%";
+    eff.textContent = score.toFixed(1);
+    const politicsWins = score > 6.5;
+    pol.classList.toggle("win", politicsWins);
+    sci.classList.toggle("win", !politicsWins);
+    verdict.textContent = politicsWins ? "Politics still goes in next." : "Science goes in next.";
+  };
+  input.addEventListener("input", update);
+  update();
 }
 
 // analytics: off unless configured for production and the visitor allows it (see ANALYTICS.md)

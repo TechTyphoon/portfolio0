@@ -143,24 +143,24 @@ test("running the bundle twice on one page does not double count", () => {
   w.eval(`{${bundleFor(dirs.withId)}\n}`);
   assert.equal(named(w, "page_view").length, 1);
   assert.equal(w.document.querySelectorAll("script[data-gtag]").length, 1);
-  click(w, w.document.querySelector('a.card[href="/project2"]'));
+  click(w, w.document.querySelector('.proof a[href="/project2"]'));
   assert.equal(named(w, "case_study_open").length, 1);
 });
 
 test("case_study_open, demo_open and contact_click carry IDs only, and double clicks count once", () => {
   const home = open("index.html", "https://www.techtyphoon.me/", { consent: "granted" });
-  const card = home.document.querySelector('a.card[href="/circuitsaathi"]');
+  const card = home.document.querySelector('.proof a[href="/circuitsaathi"]');
   click(home, card);
   click(home, card);
-  click(home, home.document.querySelector('a[href^="mailto:hello@techtyphoon.me?subject"]'));
+  click(home, home.document.querySelector('.cta a.mail[href^="mailto:hello@techtyphoon.me"]'));
   assert.deepEqual(named(home, "case_study_open").map((e) => e.params), [
     { page_id: "home", project_id: "circuitsaathi", link_location: "card" },
   ]);
   assert.deepEqual(named(home, "contact_click").map((e) => e.params), [
-    { page_id: "home", method: "email", link_location: "inline" },
+    { page_id: "home", method: "email", link_location: "cta" },
   ]);
   // a middle click opens a new tab: counts, but not twice with the click that may follow
-  const p2 = home.document.querySelector('a.card[href="/project2"]');
+  const p2 = home.document.querySelector('.proof a[href="/project2"]');
   p2.dispatchEvent(new home.MouseEvent("auxclick", { bubbles: true, button: 1 }));
   click(home, p2);
   assert.equal(named(home, "case_study_open").filter((e) => e.params.project_id === "bharatintel").length, 1);
@@ -259,7 +259,7 @@ test("local debug mode records events in the page only, never loading gtag.js", 
   assert.equal(gtagScript(w), null);
   assert.equal(w.dataLayer, undefined);
   assert.deepEqual(plain(w.__ttAnalyticsEvents[0]), { name: "page_view", params: { page_id: "home" } });
-  click(w, w.document.querySelector('a.card[href="/project3"]'));
+  click(w, w.document.querySelector('.also a[href="/project3"]'));
   assert.deepEqual(plain(w.__ttAnalyticsEvents[1]), {
     name: "case_study_open", params: { page_id: "home", project_id: "finance_backend", link_location: "card" },
   });
@@ -290,7 +290,7 @@ function openTabs() {
 
 test("withdrawal in another tab blocks a case-study click even before storage notification", () => {
   const { home, choose, notify } = openTabs();
-  const card = home.document.querySelector('a.card[href="/project2"]');
+  const card = home.document.querySelector('.proof a[href="/project2"]');
   assert.equal(named(home, "page_view").length, 1);
   assert.equal(disabled(home), false);
   choose("denied");
@@ -306,7 +306,7 @@ test("cross-tab storage change disables the loaded tag, then explicit re-opt-in 
   choose("denied");
   notify();
   assert.equal(disabled(home), true);
-  const card = home.document.querySelector('a.card[href="/project3"]');
+  const card = home.document.querySelector('.also a[href="/project3"]');
   click(home, card);
   assert.equal(named(home, "case_study_open").length, 0);
   choose("granted");
@@ -335,4 +335,16 @@ test("clearing the shared choice stops the tag and shows the choice again", () =
   notify(null);
   assert.equal(disabled(home), true);
   assert.ok(banner(home));
+});
+
+test("homepage Reset button and ranking example send no events", () => {
+  const w = open("index.html", "https://www.techtyphoon.me/", { consent: "granted" });
+  click(w, w.document.querySelector("[data-redact-reset]"));
+  const range = w.document.querySelector("[data-rank-count]");
+  range.dispatchEvent(new w.Event("input", { bubbles: true }));
+  range.dispatchEvent(new w.Event("change", { bubbles: true }));
+  assert.deepEqual(events(w).map((e) => e.name), ["page_view"]);
+  // the first real use of the illustration still counts once
+  click(w, w.document.querySelector("[data-redact-try]"));
+  assert.equal(named(w, "demo_open").length, 1);
 });

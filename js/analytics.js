@@ -19,7 +19,7 @@ const storage = (win) => ({
 function linkLocation(a) {
   if (a.closest(".site-header")) return "header";
   if (a.closest(".site-footer")) return "footer";
-  if (a.closest(".card")) return "card";
+  if (a.closest(".card, .proof, .also")) return "card";
   if (a.closest(".next")) return "next_link";
   if (a.closest(".cta")) return "cta";
   if (a.closest(".hero")) return "hero";
