@@ -1,7 +1,6 @@
 {
   "name": "mahendra-portfolio",
   "version": "1.0.0",
-  "main": "index.js",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
@@ -12,13 +11,9 @@
   "keywords": [],
   "author": "Mahendra Reddy",
   "license": "ISC",
-  "description": "",
-  "dependencies": {
-    "gsap": "^3.13.0",
-    "lenis": "^1.3.8",
-    "vite": "^7.0.5"
-  },
+  "description": "Portfolio site of Mahendra Reddy (TechTyphoon), www.techtyphoon.me",
   "devDependencies": {
-    "jsdom": "^26.1.0"
+    "jsdom": "^29.1.1",
+    "vite": "^7.3.8"
   }
 }
