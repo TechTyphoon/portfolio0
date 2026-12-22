@@ -11,7 +11,9 @@ Both are written by `vite build` (the `techtyphoon-seo-files` plugin in `vite.co
 
 `npm test` builds the site and checks titles, descriptions, H1s, canonicals, link previews, JSON-LD, internal links, the sitemap and robots.txt.
 
-## Analytics (Google Analytics 4, off by default)
+## Analytics (Google Analytics 4, off until a visitor agrees)
+
+Checked on 22 December 2026: the live site is built with a measurement ID, so visitors see the banner.
 
 Nothing is collected unless all of these are true:
 

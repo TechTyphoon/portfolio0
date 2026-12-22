@@ -196,3 +196,69 @@ test("vercel.json keeps clean URLs and marks 404 and privacy noindex", () => {
   const h = v.headers.find((x) => x.source === "/(404|privacy)");
   assert.deepEqual(h.headers, [{ key: "X-Robots-Tag", value: "noindex" }]);
 });
+
+test("headings never skip a level", () => {
+  for (const { route, doc } of pages) {
+    let last = 0;
+    for (const h of doc.querySelectorAll("h1,h2,h3,h4")) {
+      const level = Number(h.tagName[1]);
+      assert.ok(level <= last + 1, `${route}: "${h.textContent.trim().slice(0, 40)}" jumps from h${last} to h${level}`);
+      last = level;
+    }
+  }
+});
+
+test("areas that scroll sideways can be reached with the keyboard and have their own names", () => {
+  for (const { route, doc } of pages) {
+    const names = new Set();
+    for (const el of doc.querySelectorAll(".table-wrap, .tlg-scroll")) {
+      assert.equal(el.getAttribute("tabindex"), "0", `${route}: scroll area without tabindex`);
+      assert.equal(el.getAttribute("role"), "region", `${route}: scroll area without a role`);
+      const name = el.getAttribute("aria-label");
+      assert.ok(name && !names.has(name), `${route}: scroll area name "${name}" is missing or repeated`);
+      names.add(name);
+    }
+    for (const pre of doc.querySelectorAll(".post pre")) assert.equal(pre.getAttribute("tabindex"), "0", `${route}: pre without tabindex`);
+  }
+});
+
+test("fonts, icons and responsive images are all served from this site", () => {
+  for (const { route, doc } of pages) {
+    const html = doc.documentElement.outerHTML;
+    assert.doesNotMatch(html, /fonts\.(googleapis|gstatic)\.com/, `${route}: still asks Google for fonts`);
+    for (const l of doc.querySelectorAll('link[rel="preload"], link[rel="icon"], link[rel="apple-touch-icon"]')) {
+      assert.ok(resolveLocal(l.getAttribute("href")), `${route}: missing ${l.getAttribute("href")}`);
+    }
+    for (const img of doc.querySelectorAll("img[srcset]")) {
+      for (const part of img.getAttribute("srcset").split(",")) {
+        const src = part.trim().split(" ")[0];
+        assert.ok(resolveLocal(src), `${route}: missing ${src}`);
+      }
+    }
+    for (const img of doc.querySelectorAll("img")) {
+      assert.ok(img.hasAttribute("alt") && img.getAttribute("width") && img.getAttribute("height"), `${route}: ${img.getAttribute("src")} needs alt, width and height`);
+    }
+  }
+  const css = readFileSync(join(ROOT, "css/site.css"), "utf8");
+  for (const m of css.matchAll(/url\((\/fonts\/[^)]+)\)/g)) assert.ok(resolveLocal(m[1]), `css: missing ${m[1]}`);
+  const [w, h] = imageSize(join(dist, "global/site-icon.png"));
+  assert.equal(w, h, "the site icon must be square");
+  assert.ok(existsSync(join(dist, "favicon.ico")), "favicon.ico is missing");
+});
+
+test("every page states the same job title, and CircuitSaathi is credited as a contribution", () => {
+  for (const { route, doc } of pages) {
+    for (const s of doc.querySelectorAll('script[type="application/ld+json"]')) {
+      const data = JSON.parse(s.textContent);
+      if (data["@id"] === ORIGIN + "/#person" && data.jobTitle) assert.equal(data.jobTitle, "AI Software Engineer", route);
+      if (data.name === "CircuitSaathi") assert.ok(data.contributor && !data.author, `${route}: CircuitSaathi must list a contributor, not an author`);
+    }
+  }
+});
+
+test("vercel.json sends security headers and caches fonts and images", () => {
+  const { headers } = JSON.parse(readFileSync(join(ROOT, "vercel.json"), "utf8"));
+  const all = headers.find((x) => x.source === "/(.*)").headers.map((h) => h.key);
+  for (const k of ["X-Content-Type-Options", "Referrer-Policy", "Permissions-Policy", "Content-Security-Policy"]) assert.ok(all.includes(k), k);
+  assert.match(headers.find((x) => x.source === "/fonts/(.*)").headers[0].value, /immutable/);
+});

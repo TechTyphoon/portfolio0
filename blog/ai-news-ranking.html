@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>I built an AI that picks the day’s top news. Here’s the exact formula it uses. | Mahendra Reddy</title>
+    <title>How an AI ranks the day’s news: the exact formula | Mahendra Reddy</title>
     <meta name="description" content="How BharatIntel ranks the news: four LLM scores, three free signals, the exact weights, a diversity penalty that stops one topic taking over, and how it keeps LLM costs down." />
     <meta name="author" content="Mahendra Reddy" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
@@ -28,12 +28,11 @@
     <meta name="twitter:image" content="https://www.techtyphoon.me/blog/ai-news-ranking-cover.jpg" />
     <meta name="theme-color" content="#0d0d0c" media="(prefers-color-scheme: dark)" />
     <meta name="theme-color" content="#f5f4ef" media="(prefers-color-scheme: light)" />
-    <script>(function(){var d=document.documentElement,t;try{t=localStorage.getItem("theme")}catch(e){}if(t==="light"||t==="dark"){d.dataset.theme=t;d.dataset.themePref=t}else{d.dataset.themePref="system"}})()</script>
-    <link rel="icon" href="/global/site-icon.png" />
-    <link rel="apple-touch-icon" href="/global/site-icon.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@500&display=swap" />
+    <script>(function(){var d=document.documentElement,t;d.classList.add("js");try{t=localStorage.getItem("theme")}catch(e){}if(t==="light"||t==="dark"){d.dataset.theme=t;d.dataset.themePref=t}else{d.dataset.themePref="system"}})()</script>
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/global/site-icon.png" type="image/png" sizes="512x512" />
+    <link rel="apple-touch-icon" href="/global/apple-touch-icon.png" />
+    <link rel="preload" href="/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/css/site.css" />
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "@id": "https://www.techtyphoon.me/#person", "name": "Mahendra Reddy", "givenName": "Mahendra", "familyName": "Reddy", "alternateName": ["Settypalli Mahendra Reddy", "S. Mahendra Reddy", "TechTyphoon"], "url": "https://www.techtyphoon.me/", "image": "https://www.techtyphoon.me/global/og-image.jpg", "email": "mailto:hello@techtyphoon.me", "jobTitle": "AI Software Engineer", "description": "AI software engineer in Bengaluru who builds AI-powered apps, websites and pipelines and has five papers on IEEE Xplore.", "worksFor": {"@type": "Organization", "name": "EduTinker"}, "alumniOf": {"@type": "CollegeOrUniversity", "name": "Amrita Vishwa Vidyapeetham", "department": "Amrita School of Engineering, Bengaluru"}, "address": {"@type": "PostalAddress", "addressLocality": "Bengaluru", "addressCountry": "IN"}, "knowsAbout": ["AI engineering", "Generative AI", "Full-stack development", "React", "Next.js", "TypeScript", "Flutter", "Kotlin", "Spring Boot", "Python", "LLM pipelines", "Federated learning", "Edge AI", "IoT security"], "sameAs": ["https://github.com/TechTyphoon", "https://www.linkedin.com/in/s-mahendra-reddy/", "https://x.com/TechTyph00n", "https://ieeexplore.ieee.org/author/557699179520819", "https://scholar.google.com/citations?user=0Jo8HcUAAAAJ", "https://orcid.org/0009-0006-3596-4688"]}</script>
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "I built an AI that picks the day’s top news. Here’s the exact formula it uses.", "description": "How BharatIntel ranks the news: four LLM scores, three free signals, the exact weights, a diversity penalty that stops one topic taking over, and how it keeps LLM costs down.", "datePublished": "2026-12-10", "dateModified": "2026-12-10", "author": {"@id": "https://www.techtyphoon.me/#person"}, "publisher": {"@id": "https://www.techtyphoon.me/#person"}, "image": "https://www.techtyphoon.me/blog/ai-news-ranking-cover.jpg", "mainEntityOfPage": "https://www.techtyphoon.me/blog/ai-news-ranking", "url": "https://www.techtyphoon.me/blog/ai-news-ranking", "inLanguage": "en-IN", "keywords": "LLM ranking, AI news aggregator, multi-agent pipeline, litellm, sentence embeddings, diversity reranking, BharatIntel"}</script>
@@ -44,7 +43,7 @@
     <header class="site-header">
       <div class="wrap">
         <a class="brand" href="/" aria-label="Mahendra Reddy, home">Mahendra Reddy <small>TechTyphoon</small></a>
-        <nav class="nav" aria-label="Main"><a href="/work">Work</a><a href="/research">Research</a><a href="/blog" aria-current="page">Blog</a><a href="/about">About</a><a href="/freelance">Freelance</a><a href="/contact">Contact</a></nav>
+        <nav class="nav" id="site-nav" aria-label="Main"><a href="/work">Work</a><a href="/research">Research</a><a href="/blog" aria-current="page">Blog</a><a href="/about">About</a><a href="/freelance">Freelance</a><a href="/contact">Contact</a></nav>
         <div class="tools">
           <span class="status"><span class="dot" aria-hidden="true"></span>Open to remote roles</span>
           <button class="theme-btn" type="button" aria-label="Theme: match system" title="Theme: match system">
@@ -52,19 +51,18 @@
             <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
             <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
           </button>
-          <button class="menu-btn" aria-expanded="false" aria-label="Open menu">Menu</button>
+          <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
         </div>
       </div>
     </header>
     <main id="main">
       <article>
       <section class="page-head wrap">
-        <span class="label reveal"><a href="/blog">Blog</a> / AI engineering</span>
-        <h1 class="long reveal">I built an AI that picks the day’s top news. Here’s the exact formula it uses.</h1>
-        <p class="intro reveal">BharatIntel reads 15 news feeds, throws out the duplicates, picks the 25 stories that matter and writes a briefing PDF, with no human in the loop. Fetching the news was the easy part. Deciding what counts as important was the real work. This is the whole ranking formula, every weight, and why each piece is there.</p>
-        <div class="byline reveal"><span>Mahendra Reddy</span><span aria-hidden="true">·</span><time datetime="2026-12-10">10 December 2026</time><span aria-hidden="true">·</span><span>5 min read</span></div>
-        <figure class="cover reveal"><img src="/blog/ai-news-ranking-cover.jpg" width="1600" height="840" alt="Title card: I built an AI that picks the day’s top news. The steps run 15 feeds, remove duplicates, score 7 signals, limit repeats, top 25." /></figure>
-        <ul class="stats reveal" aria-label="BharatIntel in numbers">
+        <span class="label"><a href="/blog">Blog</a> / AI engineering</span>
+        <h1 class="long">I built an AI that picks the day’s top news. Here’s the exact formula it uses.</h1>
+        <p class="intro">BharatIntel reads 15 news feeds, throws out the duplicates, picks the 25 stories that matter and writes a briefing PDF, with no human in the loop. Fetching the news was the easy part. Deciding what counts as important was the real work. This is the whole ranking formula, every weight, and why each piece is there.</p>
+        <div class="byline"><span>Mahendra Reddy</span><span aria-hidden="true">·</span><time datetime="2026-12-10">10 December 2026</time><span aria-hidden="true">·</span><span>5 min read</span></div>
+        <ul class="stats" aria-label="BharatIntel in numbers">
           <li><b>15</b><span>News feeds it reads, from Reuters and BBC to The Hindu and Nature</span></li>
           <li><b>7</b><span>Signals behind every story’s score: 4 from an LLM, 3 plain math</span></li>
           <li><b>25</b><span>Stories that make it into the briefing</span></li>
@@ -132,7 +130,7 @@
 
         <h2 id="formula">The formula</h2>
         <p>The four LLM scores are scaled down to between 0 and 1, so they sit on the same scale as the free signals. Then every story gets one weighted score:</p>
-        <div class="table-wrap"><table class="kv">
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Table: The formula"><table class="kv">
           <tbody>
             <tr><th>Relevance (LLM)</th><td>25%</td></tr>
             <tr><th>Impact (LLM)</th><td>20%</td></tr>
@@ -148,7 +146,7 @@
         <h2 id="takeover">Stopping one topic from taking over</h2>
         <p>Sorting by that score and taking the top 25 has a problem. On a day with one huge story, every outlet covers it from ten angles, and those angles all score well. Without a check, whichever topic had the most coverage took most of the slots.</p>
         <p>So the final pick is greedy, one story at a time, with a penalty. The first story from a section counts in full. Every extra story from that section has its score cut: 15% for the second, 30% for the third, and so on, capped at 50%.</p>
-        <div class="term"><div class="term-bar"><i></i><i></i><i></i><span>agents/ranker/composite.py</span></div><pre>if cat_count &gt;= min_per_category:
+        <div class="term"><div class="term-bar"><i></i><i></i><i></i><span>agents/ranker/composite.py</span></div><pre tabindex="0">if cat_count &gt;= min_per_category:
     excess = cat_count - min_per_category + 1
     penalty = diversity_penalty * excess          # 0.15 per extra story
     effective = composite * (1.0 - min(penalty, 0.5))  # never more than 50%
@@ -182,20 +180,20 @@ else:
         </ul>
         <aside class="author">
           <img src="/global/site-icon.png" width="56" height="56" alt="" loading="lazy" />
-          <div><b>Mahendra Reddy</b><p>AI software engineer in Bengaluru with five papers on IEEE Xplore. I build AI-powered apps and take freelance projects. <a class="link" href="/about">More about me</a></p></div>
+          <div><b>Mahendra Reddy</b><p>AI software engineer in Bengaluru with five papers on IEEE Xplore. I build AI-powered apps and I’m looking for a remote role. <a class="link" href="/about">More about me</a></p></div>
         </aside>
       </section>
       </article>
 
 
-      <a class="next wrap" href="/blog"><span class="label">Blog</span><span class="t" style="font-size:clamp(28px,4vw,56px)">All posts <span class="arrow">↗</span></span></a>
+      <a class="next wrap" href="/blog"><span class="label">Blog</span><span class="t">All posts <span class="arrow">↗</span></span></a>
     </main>
 
     <footer class="site-footer">
       <div class="wrap">
         <span>© 2026 Mahendra Reddy · TechTyphoon</span>
         <span>Bengaluru · <span data-clock>IST</span></span>
-        <span class="note"><a class="link" href="mailto:hello@techtyphoon.me">hello@techtyphoon.me</a> · <a class="link" href="/privacy">Privacy</a> · <a class="link" href="#main">Back to top ↑</a></span>
+        <span class="note"><a class="link" href="mailto:hello@techtyphoon.me">hello@techtyphoon.me</a><a class="link" href="/privacy">Privacy</a><a class="link" href="#main">Back to top ↑</a></span>
       </div>
     </footer>
     <script type="module" src="/js/main.js"></script>

@@ -7,6 +7,7 @@ Portfolio site of Mahendra Reddy, live at https://www.techtyphoon.me. Plain HTML
 - `css/site.css`: all styles, light and dark themes included.
 - `js/main.js`: menu, theme button, clock and the homepage demos. `js/analytics.js` and `js/analytics-core.js`: analytics that load only after consent (see `ANALYTICS.md`).
 - `public/`: images and other files served as they are. `public/ba543e1a2caf9d0d1a45c232d1402a4c.txt` is the IndexNow key. Nothing links to it, but keep it.
+- `public/fonts/`: Inter Tight and JetBrains Mono, with their open licences.
 - `tests/`: Node tests. They build the site into a temp folder.
 
 ## Commands
@@ -15,6 +16,8 @@ Portfolio site of Mahendra Reddy, live at https://www.techtyphoon.me. Plain HTML
 - `npm test` must pass before a change is merged.
 
 ## Rules
+- Read `DESIGN.md` before changing how anything looks.
+- Pages use WebP images with an 800px version. Keep a JPG only where a link preview (`og:image`) needs it.
 - The header, footer and Person JSON-LD are repeated in every page. Change them in all pages at once.
 - Use clean internal links (`/work`, not `/work.html`).
 - Each page needs one `h1`, its own title and description, a canonical URL and matching Open Graph and Twitter tags.

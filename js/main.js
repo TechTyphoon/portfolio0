@@ -1,7 +1,5 @@
 import { initAnalytics } from "./analytics.js";
 
-document.documentElement.classList.add("js");
-
 // theme: system (default) -> light -> dark
 const root = document.documentElement;
 const themeBtn = document.querySelector(".theme-btn");
@@ -30,11 +28,18 @@ window.addEventListener("scroll", onScroll, { passive: true });
 const btn = document.querySelector(".menu-btn");
 const nav = document.querySelector(".nav");
 if (btn && nav) {
-  btn.addEventListener("click", () => {
-    const open = nav.classList.toggle("open");
+  const setMenu = (open) => {
+    nav.classList.toggle("open", open);
     btn.setAttribute("aria-expanded", String(open));
     btn.textContent = open ? "Close" : "Menu";
+  };
+  btn.addEventListener("click", () => setMenu(!nav.classList.contains("open")));
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && nav.classList.contains("open")) { setMenu(false); btn.focus(); }
   });
+  // a tap outside the header, or a page restored by the back button, starts with the menu shut
+  document.addEventListener("click", (e) => { if (!e.target.closest(".site-header")) setMenu(false); });
+  window.addEventListener("pageshow", () => setMenu(false));
 }
 
 // local time in Bengaluru
@@ -44,17 +49,6 @@ if (clock) {
   const tick = () => { clock.textContent = fmt.format(new Date()) + " IST"; };
   tick();
   setInterval(tick, 15000);
-}
-
-// reveal on scroll
-const items = document.querySelectorAll(".reveal");
-if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
-  }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
-  items.forEach((el) => io.observe(el));
-} else {
-  items.forEach((el) => el.classList.add("in"));
 }
 
 // copy citation

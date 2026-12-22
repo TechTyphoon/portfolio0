@@ -25,12 +25,11 @@
     <meta name="twitter:image" content="https://www.techtyphoon.me/global/og-image.jpg" />
     <meta name="theme-color" content="#0d0d0c" media="(prefers-color-scheme: dark)" />
     <meta name="theme-color" content="#f5f4ef" media="(prefers-color-scheme: light)" />
-    <script>(function(){var d=document.documentElement,t;try{t=localStorage.getItem("theme")}catch(e){}if(t==="light"||t==="dark"){d.dataset.theme=t;d.dataset.themePref=t}else{d.dataset.themePref="system"}})()</script>
-    <link rel="icon" href="/global/site-icon.png" />
-    <link rel="apple-touch-icon" href="/global/site-icon.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@500&display=swap" />
+    <script>(function(){var d=document.documentElement,t;d.classList.add("js");try{t=localStorage.getItem("theme")}catch(e){}if(t==="light"||t==="dark"){d.dataset.theme=t;d.dataset.themePref=t}else{d.dataset.themePref="system"}})()</script>
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/global/site-icon.png" type="image/png" sizes="512x512" />
+    <link rel="apple-touch-icon" href="/global/apple-touch-icon.png" />
+    <link rel="preload" href="/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/css/site.css" />
     <meta name="citation_title" content="RAFL: Resource-Aware Federated Learning with Adaptive Edge Coordination" />
     <meta name="citation_author" content="Settypalli Mahendra Reddy" />
@@ -51,7 +50,7 @@
     <header class="site-header">
       <div class="wrap">
         <a class="brand" href="/" aria-label="Mahendra Reddy, home">Mahendra Reddy <small>TechTyphoon</small></a>
-        <nav class="nav" aria-label="Main"><a href="/work">Work</a><a href="/research" aria-current="page">Research</a><a href="/blog">Blog</a><a href="/about">About</a><a href="/freelance">Freelance</a><a href="/contact">Contact</a></nav>
+        <nav class="nav" id="site-nav" aria-label="Main"><a href="/work">Work</a><a href="/research" aria-current="page">Research</a><a href="/blog">Blog</a><a href="/about">About</a><a href="/freelance">Freelance</a><a href="/contact">Contact</a></nav>
         <div class="tools">
           <span class="status"><span class="dot" aria-hidden="true"></span>Open to remote roles</span>
           <button class="theme-btn" type="button" aria-label="Theme: match system" title="Theme: match system">
@@ -59,17 +58,17 @@
             <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
             <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
           </button>
-          <button class="menu-btn" aria-expanded="false" aria-label="Open menu">Menu</button>
+          <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
         </div>
       </div>
     </header>
     <main id="main">
       <article>
       <section class="page-head wrap">
-        <span class="label reveal"><a href="/research">Research</a> / IEEE ICECA 2025</span>
-        <h1 class="long reveal">RAFL: Resource-Aware Federated Learning with Adaptive Edge Coordination</h1>
-        <p class="authors reveal"><b>Settypalli Mahendra Reddy</b>, Harshavardhan Reddy Kommidi, Raja Lokesh Sai Varun, Swaminadhan Rajula</p>
-        <div class="meta-grid reveal">
+        <span class="label"><a href="/research">Research</a> / IEEE ICECA 2025</span>
+        <h1 class="long">RAFL: Resource-Aware Federated Learning with Adaptive Edge Coordination</h1>
+        <p class="authors"><b>Settypalli Mahendra Reddy</b>, Harshavardhan Reddy Kommidi, Raja Lokesh Sai Varun, Swaminadhan Rajula</p>
+        <div class="meta-grid">
           <div><span class="label">Conference</span>IEEE ICECA 2025, Coimbatore, India</div>
           <div><span class="label">Held</span>5–7 November 2025</div>
           <div><span class="label">On IEEE Xplore</span>13 February 2026</div>
@@ -77,10 +76,10 @@
         </div>
       </section>
       <section class="wrap">
-        <div class="block"><span class="label reveal">Abstract</span><div class="body abstract reveal"><p>Federated Learning (FL) enables collaborative model training across decentralized Internet of Things (IoT) edge devices while preserving data privacy. However, its practical application is severely hampered by system and statistical heterogeneity, where disparities in computational power, network conditions, and non-IID data distributions create significant performance bottlenecks. Standard algorithms like FedAvg are often inefficient in these environments, slowed by &quot;straggler&quot; devices and susceptible to model divergence.</p><p>To address these challenges, we introduce RAFL (Resource-Aware Federated Learning), a novel coordination framework designed for heterogeneous edge ecosystems. RAFL implements a dynamic client selection strategy that calculates a utility score based on real-time device resource metrics and a fairness component, ensuring both efficient training and equitable participation. This is complemented by a confidence-weighted model aggregation mechanism that adaptively reduces the influence of low-quality or divergent model updates, thereby enhancing global model accuracy.</p><p>Through extensive simulations on a non-IID distribution of the Fashion-MNIST dataset, we demonstrate that RAFL accelerates wall-clock convergence time by up to 30% and improves final model accuracy by 4–6% compared to established baselines like FedAvg and FedProx, showcasing its effectiveness for robust and efficient federated learning in real-world conditions.</p></div></div>
-        <div class="block"><span class="label reveal">Keywords</span><div class="body reveal"><ul class="kw"><li>Federated Learning</li><li>Edge Computing</li><li>Resource Management</li><li>IoT</li><li>Distributed AI</li><li>Non-IID Data</li></ul></div></div>
-        <div class="block"><span class="label reveal">Published in</span><div class="body reveal"><p>2025 9th International Conference on Electronics, Communication and Aerospace Technology (ICECA). Coimbatore, India, 5–7 November 2025.</p><p><a class="btn" href="https://ieeexplore.ieee.org/document/11382633" target="_blank" rel="noopener">Read it on IEEE Xplore <span class="arrow">↗</span></a></p><div class="paper-thumb"><img src="/publications/RAFL.jpg" width="900" height="951" loading="lazy" decoding="async" alt="First page of RAFL: Resource-Aware Federated Learning with Adaptive Edge Coordination" /></div></div></div>
-        <div class="block"><span class="label reveal">Cite</span><div class="body reveal"><div class="cite"><button class="copy" type="button" data-copy="bib">Copy</button><pre id="bib">@inproceedings{reddy2025rafl,
+        <div class="block"><h2 class="label">Abstract</h2><div class="body abstract"><p>Federated Learning (FL) enables collaborative model training across decentralized Internet of Things (IoT) edge devices while preserving data privacy. However, its practical application is severely hampered by system and statistical heterogeneity, where disparities in computational power, network conditions, and non-IID data distributions create significant performance bottlenecks. Standard algorithms like FedAvg are often inefficient in these environments, slowed by &quot;straggler&quot; devices and susceptible to model divergence.</p><p>To address these challenges, we introduce RAFL (Resource-Aware Federated Learning), a novel coordination framework designed for heterogeneous edge ecosystems. RAFL implements a dynamic client selection strategy that calculates a utility score based on real-time device resource metrics and a fairness component, ensuring both efficient training and equitable participation. This is complemented by a confidence-weighted model aggregation mechanism that adaptively reduces the influence of low-quality or divergent model updates, thereby enhancing global model accuracy.</p><p>Through extensive simulations on a non-IID distribution of the Fashion-MNIST dataset, we demonstrate that RAFL accelerates wall-clock convergence time by up to 30% and improves final model accuracy by 4–6% compared to established baselines like FedAvg and FedProx, showcasing its effectiveness for robust and efficient federated learning in real-world conditions.</p></div></div>
+        <div class="block"><h2 class="label">Keywords</h2><div class="body"><ul class="kw"><li>Federated Learning</li><li>Edge Computing</li><li>Resource Management</li><li>IoT</li><li>Distributed AI</li><li>Non-IID Data</li></ul></div></div>
+        <div class="block"><h2 class="label">Published in</h2><div class="body"><p>2025 9th International Conference on Electronics, Communication and Aerospace Technology (ICECA). Coimbatore, India, 5–7 November 2025.</p><p><a class="btn" href="https://ieeexplore.ieee.org/document/11382633" target="_blank" rel="noopener">Read it on IEEE Xplore <span class="arrow">↗</span></a></p><div class="paper-thumb"><img src="/publications/RAFL.webp" width="900" height="951" loading="lazy" decoding="async" alt="First page of RAFL: Resource-Aware Federated Learning with Adaptive Edge Coordination" /></div></div></div>
+        <div class="block"><h2 class="label">Cite</h2><div class="body"><div class="cite"><button class="copy" type="button" data-copy="bib">Copy</button><pre id="bib">@inproceedings{reddy2025rafl,
   title     = {RAFL: Resource-Aware Federated Learning with Adaptive Edge Coordination},
   author    = {Settypalli Mahendra Reddy and Harshavardhan Reddy Kommidi and Raja Lokesh Sai Varun and Swaminadhan Rajula},
   booktitle = {2025 9th International Conference on Electronics, Communication and Aerospace Technology (ICECA)},
@@ -88,16 +87,16 @@
   publisher = {IEEE},
   doi       = {10.1109/ICECA66444.2025.11382633},
   url       = {https://ieeexplore.ieee.org/document/11382633}
-}</pre></div><p style="margin-top:16px;font-size:14px" class="muted">© IEEE. Abstract shown for personal, non-commercial use.</p></div></div>
+}</pre></div><p class="fine muted">© IEEE. Abstract shown for personal, non-commercial use.</p></div></div>
       </section>
       </article>
-      <a class="next wrap" href="/publication5"><span class="label">Next paper</span><span class="t" style="font-size:clamp(28px,4vw,56px)">Blockchain + AI for IoT <span class="arrow">↗</span></span></a>
+      <a class="next wrap" href="/publication5"><span class="label">Next paper</span><span class="t">Blockchain + AI for IoT <span class="arrow">↗</span></span></a>
     </main>
     <footer class="site-footer">
       <div class="wrap">
         <span>© 2026 Mahendra Reddy · TechTyphoon</span>
         <span>Bengaluru · <span data-clock>IST</span></span>
-        <span class="note"><a class="link" href="mailto:hello@techtyphoon.me">hello@techtyphoon.me</a> · <a class="link" href="/privacy">Privacy</a> · <a class="link" href="#main">Back to top ↑</a></span>
+        <span class="note"><a class="link" href="mailto:hello@techtyphoon.me">hello@techtyphoon.me</a><a class="link" href="/privacy">Privacy</a><a class="link" href="#main">Back to top ↑</a></span>
       </div>
     </footer>
     <script type="module" src="/js/main.js"></script>
