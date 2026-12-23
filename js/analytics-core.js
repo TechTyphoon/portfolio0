@@ -53,6 +53,13 @@ export const DEMO_HOSTS = {
   "carousel-studio-taupe.vercel.app": "carousel_studio",
 };
 
+// Places where a visitor checks the work itself, matched on the exact host. A click here is interest, not a lead.
+export const PROOF_HOSTS = {
+  "github.com": "github",
+  "www.github.com": "github",
+  "play.google.com": "google_play",
+};
+
 // Contact channels, matched on the exact host of the link. mailto: is handled separately.
 export const CONTACT_HOSTS = {
   "www.linkedin.com": "linkedin",
@@ -115,12 +122,15 @@ export function classifyLink(href, ownHost = PRODUCTION_HOST) {
   if (u.protocol === "mailto:") return { name: "contact_click", params: { method: "email" } };
   if (u.protocol !== "https:" && u.protocol !== "http:") return null;
   if (u.hostname === ownHost || u.hostname === PRODUCTION_HOST) {
-    const project = CASE_STUDIES[cleanPath(u.pathname)];
+    const path = cleanPath(u.pathname);
+    if (path.startsWith("/resume/")) return { name: "resume_download", params: {} };
+    const project = CASE_STUDIES[path];
     return project ? { name: "case_study_open", params: { project_id: project } } : null;
   }
   const host = u.hostname.toLowerCase();
   if (DEMO_HOSTS[host]) return { name: "demo_open", params: { demo_id: DEMO_HOSTS[host] } };
   if (CONTACT_HOSTS[host]) return { name: "contact_click", params: { method: CONTACT_HOSTS[host] } };
+  if (PROOF_HOSTS[host]) return { name: "proof_open", params: { method: PROOF_HOSTS[host] } };
   return null;
 }
 
