@@ -259,6 +259,13 @@ test("every page states the same job title, and CircuitSaathi lists the founder 
   }
 });
 
+test("the homepage names its owner in the text, and search data knows both spellings", () => {
+  const { doc } = pages.find((p) => p.route === "/");
+  assert.match(doc.querySelector("main").textContent, /Mahendra Reddy \(TechTyphoon\)/);
+  const site = [...doc.querySelectorAll('script[type="application/ld+json"]')].map((s) => JSON.parse(s.textContent)).find((d) => d["@type"] === "WebSite");
+  for (const n of ["TechTyphoon", "Tech Typhoon"]) assert.ok(site.alternateName.includes(n), n);
+});
+
 test("vercel.json sends security headers and caches fonts and images", () => {
   const { headers } = JSON.parse(readFileSync(join(ROOT, "vercel.json"), "utf8"));
   const all = headers.find((x) => x.source === "/(.*)").headers.map((h) => h.key);
