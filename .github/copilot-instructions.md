@@ -22,7 +22,7 @@ Portfolio site of Mahendra Reddy, live at https://www.techtyphoon.me. Plain HTML
 - Use clean internal links (`/work`, not `/work.html`).
 - Each page needs one `h1`, its own title and description, a canonical URL and matching Open Graph and Twitter tags.
 - A new page needs an entry in `PAGE_IDS` in `js/analytics-core.js`.
-- If the job title changes, `public/global/og-image.jpg` has it as text too.
+- If the job title changes, `public/global/og-image.jpg` has it as text too. After changing that image, raise the `?v=` number in every `og:image` and `twitter:image`, because LinkedIn keeps the old picture otherwise.
 
 ## Facts to keep right
 - Title: AI software engineer. The site's main goal is a job; freelance comes second.
