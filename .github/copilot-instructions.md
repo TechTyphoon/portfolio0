@@ -26,6 +26,6 @@ Portfolio site of Mahendra Reddy, live at https://www.techtyphoon.me. Plain HTML
 
 ## Facts to keep right
 - Title: AI software engineer. The site's main goal is a job; freelance comes second.
-- CircuitSaathi: Mahendra is a contributor, not the owner, and the repo is private. Don't write that it was built by one person or that its code is public.
+- CircuitSaathi: say "founder and developer". The repo is private, so don't say its code is public. Don't write "solo" or "alone".
 - SnapPDF, BharatIntel, Finance Backend and Carousel Studio have public repos under github.com/TechTyphoon.
 - Don't add numbers, clients or claims that can't be checked.

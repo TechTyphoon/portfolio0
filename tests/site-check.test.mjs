@@ -246,12 +246,15 @@ test("fonts, icons and responsive images are all served from this site", () => {
   assert.ok(existsSync(join(dist, "favicon.ico")), "favicon.ico is missing");
 });
 
-test("every page states the same job title, and CircuitSaathi is credited as a contribution", () => {
+test("every page states the same job title, and CircuitSaathi lists the founder role", () => {
   for (const { route, doc } of pages) {
     for (const s of doc.querySelectorAll('script[type="application/ld+json"]')) {
       const data = JSON.parse(s.textContent);
       if (data["@id"] === ORIGIN + "/#person" && data.jobTitle) assert.equal(data.jobTitle, "AI Software Engineer", route);
-      if (data.name === "CircuitSaathi") assert.ok(data.contributor && !data.author, `${route}: CircuitSaathi must list a contributor, not an author`);
+      if (data.name === "CircuitSaathi") {
+        assert.ok(data.creator, `${route}: CircuitSaathi must list a creator`);
+        assert.match(doc.querySelector("main").textContent, /Founder and developer/, route);
+      }
     }
   }
 });

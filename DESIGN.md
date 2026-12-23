@@ -40,4 +40,4 @@ All colours are variables at the top of `css/site.css`, with a light and a dark 
 
 ## Words
 - Plain and specific. No claims that can't be checked, no invented numbers, no testimonials that don't exist.
-- CircuitSaathi is a contribution, not a solo build.
+- CircuitSaathi: say "founder and developer". Don't write "solo" or "alone".
