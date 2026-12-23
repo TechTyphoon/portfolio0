@@ -10,6 +10,7 @@ import {
 
 const MEASUREMENT_ID = String(import.meta.env.VITE_GA_MEASUREMENT_ID || "").trim();
 const IS_PROD_BUILD = Boolean(import.meta.env.PROD);
+const TAG_SETTLE_MS = 300;
 
 const storage = (win) => ({
   get(k) { try { return win.localStorage.getItem(k); } catch { return null; } },
@@ -47,6 +48,8 @@ export function initAnalytics(win = window) {
   const sentPageViews = new Set();
   let sink = null;
   let gaStarted = false;
+  let tagReady = false;
+  const waiting = [];
   let navCount = 0;
   const disableKey = "ga-disable-" + MEASUREMENT_ID;
   const allowed = () => mode !== "off" && !gpc && store.get(CONSENT_KEY) === "granted";
@@ -69,36 +72,56 @@ export function initAnalytics(win = window) {
     if (send("page_view")) sentPageViews.add(key);
   };
 
-  const startGa = () => {
+  const gaSettings = {
+    page_location: pageLocationFor(path),
+    page_referrer: safeReferrer(doc.referrer),
+    page_title: doc.title,
+    allow_google_signals: false,
+    allow_ad_personalization_signals: false,
+  };
+  const gaSink = (name, params) => {
+    if (tagReady) win.gtag("event", name, params); else waiting.push([name, params]);
+  };
+
+  // Google's tag sends a page view of its own while it starts, whatever send_page_view says,
+  // with the full address and referrer. So it stays disabled until it has started. Then the
+  // clean settings go in with "set" (it can ignore "config") and the waiting events follow.
+  const openTag = () => {
+    tagReady = true;
+    if (!sink || !allowed()) return;
     win[disableKey] = false;
+    win.gtag("set", gaSettings);
+    for (const [name, params] of waiting.splice(0)) win.gtag("event", name, params);
+  };
+
+  const startGa = () => {
     if (gaStarted) {
       win.gtag("consent", "update", { analytics_storage: "granted" });
-      sink = (name, params) => win.gtag("event", name, params);
+      if (tagReady) {
+        win[disableKey] = false;
+        win.gtag("set", gaSettings);
+      }
+      sink = gaSink;
       return;
     }
     gaStarted = true;
+    win[disableKey] = true;
     win.dataLayer = win.dataLayer || [];
     win.gtag = win.gtag || function gtag() { win.dataLayer.push(arguments); };
     win.gtag("consent", "default", {
       ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied", analytics_storage: "granted",
     });
     win.gtag("js", new Date());
-    win.gtag("config", MEASUREMENT_ID, {
-      send_page_view: false,
-      page_location: pageLocationFor(path),
-      page_referrer: safeReferrer(doc.referrer),
-      page_title: doc.title,
-      allow_google_signals: false,
-      allow_ad_personalization_signals: false,
-    });
+    win.gtag("config", MEASUREMENT_ID, { send_page_view: false, ...gaSettings });
+    sink = gaSink;
     if (!doc.querySelector("script[data-gtag]")) {
       const s = doc.createElement("script");
       s.async = true;
       s.dataset.gtag = "";
       s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(MEASUREMENT_ID);
+      s.addEventListener("load", () => win.setTimeout(openTag, TAG_SETTLE_MS));
       doc.head.appendChild(s);
     }
-    sink = (name, params) => win.gtag("event", name, params);
   };
 
   const startDebug = () => {
@@ -118,6 +141,8 @@ export function initAnalytics(win = window) {
   const stop = () => {
     if (!sink) return;
     sink = null;
+    waiting.length = 0;
+    if (!tagReady) sentPageViews.clear(); // it was waiting, so it never went out
     if (mode === "ga") {
       // Disable an already loaded tag before notifying it of denied consent.
       win[disableKey] = true;

@@ -41,6 +41,8 @@ Every event carries `page_id`, a fixed ID for the page (`home`, `case_snappdf`, 
 
 There is no contact form, so there is no `contact_submit`.
 
+Google's own tag sends a page view while it starts, with the full address, even with `send_page_view: false`. So `js/analytics.js` keeps the tag disabled until 300 ms after it loads, then sends the clean page view. Don't remove that wait: without it every page counts twice.
+
 What is never sent: full URLs, query strings, link targets, email addresses or anything typed. `page_location` is always the canonical clean URL and `page_referrer` is cut down to a page on this site or another site's origin. Parameters are filtered to short lowercase IDs. Repeated clicks within one second count once.
 
 ### GA4 property settings

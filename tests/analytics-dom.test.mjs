@@ -44,7 +44,8 @@ function bundleFor(dir) {
 
 /**
  * Open a built page at a URL and run the site's bundle in it.
- * opts: { build: "withId" | "noId", consent, debug, gpc, referrer, sharedStorage }
+ * opts: { build: "withId" | "noId", consent, debug, gpc, referrer, sharedStorage, holdTag }
+ * gtag.js counts as loaded and started at once, unless holdTag is set; then call w.finishTag().
  */
 function open(file, url, opts = {}) {
   const dir = dirs[opts.build || "withId"];
@@ -60,6 +61,17 @@ function open(file, url, opts = {}) {
   if (opts.debug) w.localStorage.setItem("tt-analytics-debug", "1");
   if (opts.gpc) Object.defineProperty(w.navigator, "globalPrivacyControl", { value: true });
   w.console.info = () => {};
+  const timers = [];
+  const setTimer = w.setTimeout.bind(w);
+  w.setTimeout = (fn, ms, ...rest) => (ms === 300 ? timers.push(fn) : setTimer(fn, ms, ...rest));
+  w.finishTag = () => {
+    gtagScript(w)?.dispatchEvent(new w.Event("load"));
+    for (const fn of timers.splice(0)) fn();
+  };
+  if (!opts.holdTag) {
+    const append = w.document.head.appendChild.bind(w.document.head);
+    w.document.head.appendChild = (el) => { append(el); if (el.dataset?.gtag === "") w.finishTag(); return el; };
+  }
   w.eval(`{${bundleFor(dir)}\n}`);
   return w;
 }
@@ -125,6 +137,30 @@ test("Allow: loads gtag.js once and sends exactly one clean page_view", () => {
   assert.equal(views.length, 1);
   assert.deepEqual(views[0].params, { page_id: "contact" });
   assertClean(w);
+});
+
+test("Google's tag stays disabled until it has started, so its own page view can't go out", () => {
+  const w = open("contact.html", "https://www.techtyphoon.me/contact?token=secret", { consent: "granted", holdTag: true });
+  assert.equal(w["ga-disable-" + TEST_ID], true, "disabled while loading");
+  assert.equal(events(w).length, 0, "nothing queued for the tag yet");
+  w.finishTag();
+  assert.equal(w["ga-disable-" + TEST_ID], false);
+  const calls = gtagCalls(w);
+  const set = calls.findIndex((c) => c[0] === "set");
+  assert.equal(calls[set][1].page_location, "https://www.techtyphoon.me/contact");
+  assert.ok(set < calls.findIndex((c) => c[0] === "event"), "clean settings come before the first event");
+  assert.deepEqual(named(w, "page_view").map((e) => e.params), [{ page_id: "contact" }]);
+});
+
+test("saying no while Google's tag is still loading sends nothing, and yes again sends one page_view", () => {
+  const w = open("privacy.html", "https://www.techtyphoon.me/privacy", { consent: "granted", holdTag: true });
+  click(w, w.document.querySelector('[data-analytics-settings] [data-consent="denied"]'));
+  w.finishTag();
+  assert.equal(w["ga-disable-" + TEST_ID], true, "stays disabled");
+  assert.equal(events(w).length, 0);
+  click(w, w.document.querySelector('[data-analytics-settings] [data-consent="granted"]'));
+  assert.equal(w["ga-disable-" + TEST_ID], false);
+  assert.equal(named(w, "page_view").length, 1);
 });
 
 test("returning visitor who allowed: one page_view per navigation, bfcache restore counts once more", () => {
