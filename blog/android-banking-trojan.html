@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>A fake “BaDoo” app took over my phone for 12 hours. Here’s how it worked. | Mahendra Reddy</title>
+    <title>How a fake “BaDoo” Android trojan took over my phone | Mahendra Reddy</title>
     <meta name="description" content="How a Telegram link put a two-stage Android banking trojan on my realme phone: timeline, attack chain, packing tricks, attacker infrastructure, indicators of compromise and how to protect yourself." />
     <meta name="author" content="Mahendra Reddy" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
@@ -28,14 +28,13 @@
     <meta name="twitter:image" content="https://www.techtyphoon.me/blog/android-banking-trojan-cover.jpg" />
     <meta name="theme-color" content="#0d0d0c" media="(prefers-color-scheme: dark)" />
     <meta name="theme-color" content="#f5f4ef" media="(prefers-color-scheme: light)" />
-    <script>(function(){var d=document.documentElement,t;try{t=localStorage.getItem("theme")}catch(e){}if(t==="light"||t==="dark"){d.dataset.theme=t;d.dataset.themePref=t}else{d.dataset.themePref="system"}})()</script>
-    <link rel="icon" href="/global/site-icon.png" />
-    <link rel="apple-touch-icon" href="/global/site-icon.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@500&display=swap" />
+    <script>(function(){var d=document.documentElement,t;d.classList.add("js");try{t=localStorage.getItem("theme")}catch(e){}if(t==="light"||t==="dark"){d.dataset.theme=t;d.dataset.themePref=t}else{d.dataset.themePref="system"}})()</script>
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/global/site-icon.png" type="image/png" sizes="512x512" />
+    <link rel="apple-touch-icon" href="/global/apple-touch-icon.png" />
+    <link rel="preload" href="/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/css/site.css" />
-    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "@id": "https://www.techtyphoon.me/#person", "name": "Mahendra Reddy", "givenName": "Mahendra", "familyName": "Reddy", "alternateName": ["Settypalli Mahendra Reddy", "S. Mahendra Reddy", "TechTyphoon"], "url": "https://www.techtyphoon.me/", "image": "https://www.techtyphoon.me/global/og-image.jpg", "email": "mailto:hello@techtyphoon.me", "jobTitle": "AI Engineer", "description": "AI engineer in Bengaluru who builds AI-powered apps, websites and pipelines, takes freelance projects and has five papers on IEEE Xplore.", "worksFor": {"@type": "Organization", "name": "EduTinker"}, "alumniOf": {"@type": "CollegeOrUniversity", "name": "Amrita Vishwa Vidyapeetham", "department": "Amrita School of Engineering, Bengaluru"}, "address": {"@type": "PostalAddress", "addressLocality": "Bengaluru", "addressCountry": "IN"}, "knowsAbout": ["AI engineering", "Generative AI", "Full-stack development", "React", "Next.js", "TypeScript", "Flutter", "Kotlin", "Spring Boot", "Python", "LLM pipelines", "Federated learning", "Edge AI", "IoT security"], "sameAs": ["https://github.com/TechTyphoon", "https://www.linkedin.com/in/s-mahendra-reddy/", "https://x.com/TechTyph00n", "https://ieeexplore.ieee.org/author/557699179520819", "https://scholar.google.com/citations?user=0Jo8HcUAAAAJ", "https://orcid.org/0009-0006-3596-4688"]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "@id": "https://www.techtyphoon.me/#person", "name": "Mahendra Reddy", "givenName": "Mahendra", "familyName": "Reddy", "alternateName": ["Settypalli Mahendra Reddy", "S. Mahendra Reddy", "TechTyphoon"], "url": "https://www.techtyphoon.me/", "image": "https://www.techtyphoon.me/global/og-image.jpg", "email": "mailto:hello@techtyphoon.me", "jobTitle": "AI Software Engineer", "description": "AI software engineer in Bengaluru who builds AI-powered apps, websites and pipelines and has five papers on IEEE Xplore.", "worksFor": {"@type": "Organization", "name": "EduTinker"}, "alumniOf": {"@type": "CollegeOrUniversity", "name": "Amrita Vishwa Vidyapeetham", "department": "Amrita School of Engineering, Bengaluru"}, "address": {"@type": "PostalAddress", "addressLocality": "Bengaluru", "addressCountry": "IN"}, "knowsAbout": ["AI engineering", "Generative AI", "Full-stack development", "React", "Next.js", "TypeScript", "Flutter", "Kotlin", "Spring Boot", "Python", "LLM pipelines", "Federated learning", "Edge AI", "IoT security"], "sameAs": ["https://github.com/TechTyphoon", "https://www.linkedin.com/in/s-mahendra-reddy/", "https://x.com/TechTyph00n", "https://ieeexplore.ieee.org/author/557699179520819", "https://scholar.google.com/citations?user=0Jo8HcUAAAAJ", "https://orcid.org/0009-0006-3596-4688"]}</script>
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "A fake “BaDoo” app took over my phone for 12 hours. Here’s how it worked.", "description": "How a Telegram link put a two-stage Android banking trojan on my realme phone: timeline, attack chain, packing tricks, attacker infrastructure, indicators of compromise and how to protect yourself.", "datePublished": "2026-12-09", "dateModified": "2026-12-09", "author": {"@id": "https://www.techtyphoon.me/#person"}, "publisher": {"@id": "https://www.techtyphoon.me/#person"}, "image": "https://www.techtyphoon.me/blog/android-banking-trojan-cover.jpg", "mainEntityOfPage": "https://www.techtyphoon.me/blog/android-banking-trojan", "url": "https://www.techtyphoon.me/blog/android-banking-trojan", "inLanguage": "en-IN", "keywords": "Android malware, banking trojan, UPI fraud, Accessibility abuse, dropper, IOCs, PhonePe, Telegram"}</script>
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.techtyphoon.me/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://www.techtyphoon.me/blog"}, {"@type": "ListItem", "position": 3, "name": "A fake “BaDoo” app took over my phone for 12 hours. Here’s how it worked.", "item": "https://www.techtyphoon.me/blog/android-banking-trojan"}]}</script>
   </head>
@@ -44,27 +43,26 @@
     <header class="site-header">
       <div class="wrap">
         <a class="brand" href="/" aria-label="Mahendra Reddy, home">Mahendra Reddy <small>TechTyphoon</small></a>
-        <nav class="nav" aria-label="Main"><a href="/work">Work</a><a href="/freelance">Freelance</a><a href="/research">Research</a><a href="/blog" aria-current="page">Blog</a><a href="/about">About</a><a href="/contact">Contact</a></nav>
+        <nav class="nav" id="site-nav" aria-label="Main"><a href="/work">Work</a><a href="/research">Research</a><a href="/blog" aria-current="page">Blog</a><a href="/about">About</a><a href="/freelance">Freelance</a><a href="/contact">Contact</a></nav>
         <div class="tools">
-          <span class="status"><span class="dot" aria-hidden="true"></span>Open to roles and freelance</span>
+          <span class="status"><span class="dot" aria-hidden="true"></span>Open to remote roles</span>
           <button class="theme-btn" type="button" aria-label="Theme: match system" title="Theme: match system">
             <svg class="i-sys" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>
             <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
             <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
           </button>
-          <button class="menu-btn" aria-expanded="false" aria-label="Open menu">Menu</button>
+          <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
         </div>
       </div>
     </header>
     <main id="main">
       <article>
       <section class="page-head wrap">
-        <span class="label reveal"><a href="/blog">Blog</a> / Android security</span>
-        <h1 class="long reveal">A fake “BaDoo” app took over my phone for 12 hours. Here’s how it worked.</h1>
-        <p class="intro reveal">A Telegram link put a banking trojan on my second Android phone. By the next morning someone had used it to start a gift card payment in PhonePe that I never made. I pulled the malware apart and read my phone’s logs. This is what I found, in plain language first, with the technical detail further down.</p>
-        <div class="byline reveal"><span>Mahendra Reddy</span><span aria-hidden="true">·</span><time datetime="2026-12-09">9 December 2026</time><span aria-hidden="true">·</span><span>11 min read</span></div>
-        <figure class="cover reveal"><img src="/blog/android-banking-trojan-cover.jpg" width="1600" height="840" alt="Title card: a fake BaDoo app took over my phone for 12 hours. The attack chain runs Telegram link, dropper, trojan, Accessibility, remote control." /></figure>
-        <ul class="stats reveal" aria-label="The incident in numbers">
+        <span class="label"><a href="/blog">Blog</a> / Android security</span>
+        <h1 class="long">A fake “BaDoo” app took over my phone for 12 hours. Here’s how it worked.</h1>
+        <p class="intro">A Telegram link put a banking trojan on my second Android phone. By the next morning someone had used it to start a gift card payment in PhonePe that I never made. I pulled the malware apart and read my phone’s logs. This is what I found, in plain language first, with the technical detail further down.</p>
+        <div class="byline"><span>Mahendra Reddy</span><span aria-hidden="true">·</span><time datetime="2026-12-09">9 December 2026</time><span aria-hidden="true">·</span><span>11 min read</span></div>
+        <ul class="stats" aria-label="The incident in numbers">
           <li><b>3 min 15 s</b><span>From opening Telegram to the trojan’s last permission grab in the logs</span></li>
           <li><b>~12 hours</b><span>On the phone before I removed it</span></li>
           <li><b>0</b><span>Public reports matching its hashes, domain or packages</span></li>
@@ -113,8 +111,8 @@
 
         <h2 id="timeline">Timeline</h2>
         <p>Device: realme 13+ 5G (RMX5000), Android 15 with realme UI. All times are IST.</p>
-        <figure class="tlg reveal">
-          <div class="tlg-scroll"><svg viewBox="0 0 820 200" role="img" aria-labelledby="tl12-t"><title id="tl12-t">Twelve hours, from 20:24 on 8 December to 08:25 on 9 December. Seven events are marked; four are confirmed by the logs and three have an unconfirmed cause.</title>
+        <figure class="tlg">
+          <div class="tlg-scroll" tabindex="0" role="region" aria-label="Timeline"><svg viewBox="0 0 820 200" role="img" aria-labelledby="tl12-t"><title id="tl12-t">Twelve hours, from 20:24 on 8 December to 08:25 on 9 December. Seven events are marked; four are confirmed by the logs and three have an unconfirmed cause.</title>
 <rect class="tlg-bar" x="40" y="112" width="740" height="12" rx="6"/>
 <rect class="tlg-hot" x="40" y="112" width="8" height="12" rx="4"/>
 <rect class="tlg-hot" x="729.7" y="112" width="50.3" height="12" rx="4"/>
@@ -199,13 +197,13 @@
           <li><strong>UPI fraud.</strong> The malware <i>can</i> capture the UPI PIN by watching the PIN keypad, and read PhonePe balances. The next morning, logs show balance checks and a gift card checkout with the UPI PIN entered, which I did not do. The payment failed only because the balance was too low.</li>
         </ol>
 
-        <figure class="recon reveal">
-          <img src="/blog/android-banking-trojan-fake-update-reconstruction.jpg" width="720" height="1363" loading="lazy" alt="Reconstruction of the fake Updating System screen: a black phone screen with a progress bar at 6 percent and a warning not to turn off the phone. Labelled as a reconstruction, not a screenshot." />
+        <figure class="recon">
+          <img src="/blog/android-banking-trojan-fake-update-reconstruction.webp" width="720" height="1363" loading="lazy" alt="Reconstruction of the fake Updating System screen: a black phone screen with a progress bar at 6 percent and a warning not to turn off the phone. Labelled as a reconstruction, not a screenshot." />
           <figcaption><span class="tag unc">Reconstruction</span> What the fake update screen looks like, redrawn from the malware’s own black-screen feature. While it shows, I would see a stuck update and can’t use the phone. This is not a screenshot from my phone.</figcaption>
         </figure>
 
-        <figure class="recon reveal">
-          <img src="/blog/android-banking-trojan-phonepe-failed-redacted.jpg" width="720" height="1064" loading="lazy" alt="PhonePe screen: Recharge Code purchase failed at 07:48 am on 9 Dec 2026. No money has been debited as the account balance is insufficient. The amount, transaction ID, account and UTR are hidden." />
+        <figure class="recon">
+          <img src="/blog/android-banking-trojan-phonepe-failed-redacted.webp" width="720" height="1064" loading="lazy" alt="PhonePe screen: Recharge Code purchase failed at 07:48 am on 9 Dec 2026. No money has been debited as the account balance is insufficient. The amount, transaction ID, account and UTR are hidden." />
           <figcaption><span class="tag ok">Screenshot, redacted</span> The 07:48 payment the attacker started, as PhonePe shows it. It failed because the balance was too low. I’ve hidden the amount, transaction ID, account number and UTR.</figcaption>
         </figure>
 
@@ -222,12 +220,12 @@
 
         <h2 id="analysis">Technical analysis</h2>
         <p>Both samples, hashed. You can check any copy you find against these.</p>
-        <div class="term"><div class="term-bar"><i></i><i></i><i></i><span>sha256sum</span></div><pre>$ sha256sum *.apk
+        <div class="term"><div class="term-bar"><i></i><i></i><i></i><span>sha256sum</span></div><pre tabindex="0">$ sha256sum *.apk
 68f00191f887a4ad272372e2344d56279417c7fa355c61b78b0d35900aa10b83  com.byteflow.android.helperllh_base.apk
 f37df43096a7da0789f4984b84a0d839d151bb6ccc63fc84eeffb32d940f2e6d  uxEIE6L8dDSh.apk</pre></div>
 
         <h3>Stage 1: the dropper</h3>
-        <div class="table-wrap"><table class="kv">
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Table: Stage 1: the dropper"><table class="kv">
           <tbody>
             <tr><th>File</th><td><code>uxEIE6L8dDSh.apk</code> (9,180,337 bytes)</td></tr>
             <tr><th>SHA-256</th><td><code>f37df43096a7da0789f4984b84a0d839d151bb6ccc63fc84eeffb32d940f2e6d</code></td></tr>
@@ -246,7 +244,7 @@ f37df43096a7da0789f4984b84a0d839d151bb6ccc63fc84eeffb32d940f2e6d  uxEIE6L8dDSh.a
         <p>I think this dropper may have been built for me specifically. The timestamps inside the archive read 22:45 on 8 December. If the builder’s clock was set to UTC+8, that’s about 20:15 IST, minutes before the link was opened. That’s an inference from the timestamps, not something I can prove.</p>
 
         <h3>Stage 2: the trojan</h3>
-        <div class="table-wrap"><table class="kv">
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Table: Stage 2: the trojan"><table class="kv">
           <tbody>
             <tr><th>File</th><td><code>com.byteflow.android.helperllh_base.apk</code> (3,879,716 bytes)</td></tr>
             <tr><th>SHA-256</th><td><code>68f00191f887a4ad272372e2344d56279417c7fa355c61b78b0d35900aa10b83</code></td></tr>
@@ -280,7 +278,7 @@ f37df43096a7da0789f4984b84a0d839d151bb6ccc63fc84eeffb32d940f2e6d  uxEIE6L8dDSh.a
         <p>Its internal labels are in Chinese. For example, <span lang="zh">积分余额</span> (“points balance”) and <span lang="zh">积分交易提示</span> (“points transaction alert”) are used as code words for a bank balance and a transaction alert.</p>
 
         <h3>Attacker infrastructure</h3>
-        <div class="table-wrap"><table class="kv">
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Table: Attacker infrastructure"><table class="kv">
           <tbody>
             <tr><th>HTTP API (device registration and data upload)</th><td><code>api[.]dfd953[.]top</code></td></tr>
             <tr><th>Live remote-control channel (Socket.IO over WebSocket)</th><td><code>wss://socket[.]dfd953[.]top/wss</code></td></tr>
@@ -289,7 +287,7 @@ f37df43096a7da0789f4984b84a0d839d151bb6ccc63fc84eeffb32d940f2e6d  uxEIE6L8dDSh.a
           </tbody>
         </table></div>
         <p>Server paths found in the trojan’s code. They show what the malware is built to upload:</p>
-        <div class="term"><div class="term-bar"><i></i><i></i><i></i><span>Server paths in the trojan’s code</span></div><pre>/api/v1/auth/register
+        <div class="term"><div class="term-bar"><i></i><i></i><i></i><span>Server paths in the trojan’s code</span></div><pre tabindex="0">/api/v1/auth/register
 /api/v1/app/device/info
 /api/v1/app/device/apps
 /api/v1/app/device/contacts
@@ -303,7 +301,7 @@ f37df43096a7da0789f4984b84a0d839d151bb6ccc63fc84eeffb32d940f2e6d  uxEIE6L8dDSh.a
         <h2 id="iocs">Indicators of compromise</h2>
         <p>Copy and paste these. The domains are defanged: replace <code>[.]</code> with <code>.</code> only inside your blocking tool.</p>
         <div class="ioc-card"><div class="ioc-head"><span>Indicators card</span><span>BaDoo trojan · dfd953[.]top · Dec 2026</span></div>
-        <div class="cite"><button class="copy" type="button" data-copy="iocs-block">Copy</button><pre id="iocs-block"># SHA-256
+        <div class="cite"><button class="copy" type="button" data-copy="iocs-block">Copy</button><pre tabindex="0" id="iocs-block"># SHA-256
 f37df43096a7da0789f4984b84a0d839d151bb6ccc63fc84eeffb32d940f2e6d  uxEIE6L8dDSh.apk (stage 1 dropper)
 68f00191f887a4ad272372e2344d56279417c7fa355c61b78b0d35900aa10b83  com.byteflow.android.helperllh_base.apk (stage 2 trojan)
 
@@ -380,7 +378,7 @@ libkeep_alive_stub.so</pre></div></div>
 
         <h2 id="adb">Check your own phone for free (optional, for technical readers)</h2>
         <p>These <code>adb</code> commands only read settings. They change nothing. You’ll need USB debugging turned on and a computer with <code>adb</code>.</p>
-        <div class="cite"><button class="copy" type="button" data-copy="adb-block">Copy</button><pre id="adb-block"># Which apps have Accessibility turned on
+        <div class="cite"><button class="copy" type="button" data-copy="adb-block">Copy</button><pre tabindex="0" id="adb-block"># Which apps have Accessibility turned on
 adb shell settings get secure enabled_accessibility_services
 
 # Which apps are device admins
@@ -408,17 +406,17 @@ adb shell appops query-op REQUEST_INSTALL_PACKAGES allow</pre></div>
         </ul>
         <aside class="author">
           <img src="/global/site-icon.png" width="56" height="56" alt="" loading="lazy" />
-          <div><b>Mahendra Reddy</b><p>AI engineer in Bengaluru with five papers on IEEE Xplore, including work on IoT security and adversarial machine learning. <a class="link" href="/about">More about me</a></p></div>
+          <div><b>Mahendra Reddy</b><p>AI software engineer in Bengaluru with five papers on IEEE Xplore, including work on IoT security and adversarial machine learning. <a class="link" href="/about">More about me</a></p></div>
         </aside>
       </section>
       </article>
-      <a class="next wrap" href="/blog"><span class="label">Blog</span><span class="t" style="font-size:clamp(28px,4vw,56px)">All posts <span class="arrow">↗</span></span></a>
+      <a class="next wrap" href="/blog"><span class="label">Blog</span><span class="t">All posts <span class="arrow">↗</span></span></a>
     </main>
     <footer class="site-footer">
       <div class="wrap">
         <span>© 2026 Mahendra Reddy · TechTyphoon</span>
         <span>Bengaluru · <span data-clock>IST</span></span>
-        <span class="note"><a class="link" href="mailto:hello@techtyphoon.me">hello@techtyphoon.me</a> · <a class="link" href="/privacy">Privacy</a> · <a class="link" href="#main">Back to top ↑</a></span>
+        <span class="note"><a class="link" href="mailto:hello@techtyphoon.me">hello@techtyphoon.me</a><a class="link" href="/privacy">Privacy</a><a class="link" href="#main">Back to top ↑</a></span>
       </div>
     </footer>
     <script type="module" src="/js/main.js"></script>

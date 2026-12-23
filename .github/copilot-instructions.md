@@ -1,41 +1,31 @@
-# Copilot Instructions for TechTyphoon
+# TechTyphoon: guide for coding agents
 
-## Project Overview
-TechTyphoon is a static website project structured with HTML, CSS, and JavaScript. The architecture is modular, with separate files for each page and feature. No backend or build system is present; all logic is client-side.
+Portfolio site of Mahendra Reddy, live at https://www.techtyphoon.me. Plain HTML, CSS and JavaScript, built with Vite and hosted on Vercel. No framework.
 
-## Directory Structure
-- `index.html`, `about.html`, `contact.html`, `project.html`, `work.html`: Main HTML entry points for each section.
-- `css/`: Contains page-specific and shared CSS files. Use these for styling changes.
-- `script/`: Contains JS files for each page and shared features (e.g., `anime.js`, `lenis-scroll.js`, `menu.js`).
-- `public/`: Static assets (images, symbols) organized by feature/page.
+## Layout
+- `*.html` in the root and `blog/*.html`: one file per page. `vite.config.js` picks up new ones automatically.
+- `css/site.css`: all styles, light and dark themes included.
+- `js/main.js`: menu, theme button, clock and the homepage demos. `js/analytics.js` and `js/analytics-core.js`: analytics that load only after consent (see `ANALYTICS.md`).
+- `public/`: images and other files served as they are. `public/ba543e1a2caf9d0d1a45c232d1402a4c.txt` is the IndexNow key. Nothing links to it, but keep it.
+- `public/fonts/`: Inter Tight and JetBrains Mono, with their open licences.
+- `tests/`: Node tests. They build the site into a temp folder.
 
-## Key Patterns & Conventions
-- **Page-specific logic**: Each page has a dedicated JS and CSS file (e.g., `about.js` and `about.css` for `about.html`).
-- **Global styles**: Use `globals.css` for site-wide CSS rules.
-- **Transitions & Animations**: Managed in `transition.js` and `anime.js`. Reuse these for new animated features.
-- **Navigation/Menu**: Controlled via `menu.js` and styled in `menu.css`.
-- **Image assets**: Organized by feature in `public/`. Reference images using relative paths in HTML/JS.
+## Commands
+- `npm install`, then `npm run dev` to work locally.
+- `npm run build` writes `dist/`, including `sitemap.xml` and `robots.txt`. Don't write those two by hand.
+- `npm test` must pass before a change is merged.
 
-## Developer Workflows
-- **No build step**: Directly edit HTML, CSS, and JS files. Changes are reflected immediately.
-- **Preview**: Use a local static server (e.g., `npx serve .` or `python3 -m http.server`) from the project root to preview changes.
-- **No tests**: There are no automated tests or test runners.
-- **Debugging**: Use browser dev tools. Console logs are the primary debugging method.
+## Rules
+- Read `DESIGN.md` before changing how anything looks.
+- Pages use WebP images with an 800px version. Keep a JPG only where a link preview (`og:image`) needs it.
+- The header, footer and Person JSON-LD are repeated in every page. Change them in all pages at once.
+- Use clean internal links (`/work`, not `/work.html`).
+- Each page needs one `h1`, its own title and description, a canonical URL and matching Open Graph and Twitter tags.
+- A new page needs an entry in `PAGE_IDS` in `js/analytics-core.js`.
+- If the job title changes, `public/global/og-image.jpg` has it as text too.
 
-## Integration Points
-- **External dependencies**: Managed via CDN links in HTML or imported in JS (check HTML files for `<script src=...>` tags).
-- **Vercel**: Deployment is configured via `vercel.json`.
-- **Vite**: Project includes `vite.config.js` for local development, but no advanced build features are used.
-
-## Examples
-- To add a new page, create `newpage.html`, `css/newpage.css`, and `script/newpage.js`. Link the JS and CSS in the HTML file.
-- For a new animation, add logic to `anime.js` or create a new JS file in `script/` and import as needed.
-
-## References
-- Main entry: `index.html`
-- Shared logic: `script/anime.js`, `script/transition.js`, `script/menu.js`
-- Global styles: `globals.css`
-- Deployment: `vercel.json`
-
----
-_If any conventions or workflows are unclear, please provide feedback so this guide can be improved._
+## Facts to keep right
+- Title: AI software engineer. The site's main goal is a job; freelance comes second.
+- CircuitSaathi: say "founder and developer". The repo is private, so don't say its code is public. Don't write "solo" or "alone".
+- SnapPDF, BharatIntel, Finance Backend and Carousel Studio have public repos under github.com/TechTyphoon.
+- Don't add numbers, clients or claims that can't be checked.
