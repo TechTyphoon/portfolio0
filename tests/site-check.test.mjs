@@ -116,6 +116,14 @@ test("link previews: title, description and an image that exists at the stated s
   }
 });
 
+test("post dates carry a time and time zone, and match the date shown", () => {
+  for (const { route, doc } of pages.filter((p) => p.route.startsWith("/blog/"))) {
+    const post = [...doc.querySelectorAll('script[type="application/ld+json"]')].map((s) => JSON.parse(s.textContent)).find((d) => d["@type"] === "BlogPosting");
+    for (const d of [post.datePublished, post.dateModified]) assert.match(d, /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d[+-]\d\d:\d\d$/, route);
+    assert.equal(post.datePublished.slice(0, 10), doc.querySelector(".byline time").getAttribute("datetime"), route);
+  }
+});
+
 test("structured data parses, and breadcrumbs end at the page itself", () => {
   for (const { route, doc } of pages) {
     for (const s of doc.querySelectorAll('script[type="application/ld+json"]')) {
