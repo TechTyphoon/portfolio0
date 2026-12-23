@@ -3,26 +3,28 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Quantifying the Impact of Data Poisoning: A Case Study on CNN-based Intrusion Detection Systems | Mahendra Reddy, IEEE ICCES 2025</title>
+    <title>Data poisoning in a CNN intrusion detector | Mahendra Reddy</title>
     <meta name="description" content="IEEE ICCES 2025 paper by Settypalli Mahendra Reddy, S P Sumukh Vishwa Adithya and others. The integration of Artificial Intelligence (AI) into Network Intrusion Detection Systems (IDS) has significantly…" />
     <meta name="author" content="Mahendra Reddy" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <link rel="canonical" href="https://www.techtyphoon.me/publication3" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Mahendra Reddy" />
-    <meta property="og:title" content="Quantifying the Impact of Data Poisoning: A Case Study on CNN-based Intrusion Detection Systems | Mahendra Reddy, IEEE ICCES 2025" />
+    <meta property="og:title" content="Data poisoning in a CNN intrusion detector | Mahendra Reddy" />
     <meta property="og:description" content="IEEE ICCES 2025 paper by Settypalli Mahendra Reddy, S P Sumukh Vishwa Adithya and others. The integration of Artificial Intelligence (AI) into Network Intrusion Detection Systems (IDS) has significantly…" />
     <meta property="og:url" content="https://www.techtyphoon.me/publication3" />
     <meta property="og:image" content="https://www.techtyphoon.me/global/og-image.jpg?v=2" />
+    <meta property="og:image:alt" content="Mahendra Reddy, AI software engineer in Bengaluru: AI pipelines, Android apps and web tools, and 5 papers on IEEE Xplore." />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:locale" content="en_IN" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@TechTyph00n" />
     <meta name="twitter:creator" content="@TechTyph00n" />
-    <meta name="twitter:title" content="Quantifying the Impact of Data Poisoning: A Case Study on CNN-based Intrusion Detection Systems | Mahendra Reddy, IEEE ICCES 2025" />
+    <meta name="twitter:title" content="Data poisoning in a CNN intrusion detector | Mahendra Reddy" />
     <meta name="twitter:description" content="IEEE ICCES 2025 paper by Settypalli Mahendra Reddy, S P Sumukh Vishwa Adithya and others. The integration of Artificial Intelligence (AI) into Network Intrusion Detection Systems (IDS) has significantly…" />
     <meta name="twitter:image" content="https://www.techtyphoon.me/global/og-image.jpg?v=2" />
+    <meta name="twitter:image:alt" content="Mahendra Reddy, AI software engineer in Bengaluru: AI pipelines, Android apps and web tools, and 5 papers on IEEE Xplore." />
     <meta name="theme-color" content="#0d0d0c" media="(prefers-color-scheme: dark)" />
     <meta name="theme-color" content="#f5f4ef" media="(prefers-color-scheme: light)" />
     <script>(function(){var d=document.documentElement,t;d.classList.add("js");try{t=localStorage.getItem("theme")}catch(e){}if(t==="light"||t==="dark"){d.dataset.theme=t;d.dataset.themePref=t}else{d.dataset.themePref="system"}})()</script>
@@ -76,6 +78,7 @@
         </div>
       </section>
       <section class="wrap">
+        <div class="block"><h2 class="label">In short</h2><div class="body"><dl class="in-short"><dt>Question</dt><dd>How much does poisoned training data hurt a CNN that detects network attacks?</dd><dt>How</dt><dd>Trains a CNN intrusion detector on CICIDS2017 and UNSW-NB15, then relabels part of the malicious training samples as benign (a label-flipping attack).</dd><dt>Result</dt><dd>Accuracy, precision, recall and F1 all drop, and recall for the targeted attack falls sharply, leaving a blind spot. The paper discusses data sanitisation and adversarial training as defences.</dd></dl><p class="fine muted">A plain summary of the published abstract below.</p></div></div>
         <div class="block"><h2 class="label">Abstract</h2><div class="body abstract"><p>The integration of Artificial Intelligence (AI) into Network Intrusion Detection Systems (IDS) has significantly enhanced their ability to identify complex and novel threats. However, this reliance on data-driven models introduces critical vulnerabilities to adversarial machine learning. Data poisoning attacks, in particular, compromise the integrity of the training process by injecting malicious data, thereby creating systemic weaknesses in the resulting model.</p><p>This paper provides a quantitative analysis of the impact of poisoning attacks on a Convolutional Neural Network (CNN) based IDS designed for network traffic classification. Using the CICIDS2017 and UNSW-NB15 datasets, a targeted label-flipping poisoning attack is simulated, where a fraction of malicious training samples are intentionally mislabeled as benign.</p><p>Experimental results demonstrate a severe degradation in model performance, with a notable drop in accuracy, precision, recall, and F1-score. More critically, the attack successfully creates a blind spot, as evidenced by a drastic reduction in recall for the targeted attack category. This study underscores the fragility of AI-based IDS in adversarial settings and highlights the urgent need for robust defense mechanisms. The paper concludes by discussing viable defense strategies, such as data sanitization and adversarial training, to fortify AI-based security systems against such integrity-based attacks.</p></div></div>
         <div class="block"><h2 class="label">Keywords</h2><div class="body"><ul class="kw"><li>Data Poisoning</li><li>Label Flipping</li><li>Intrusion Detection</li><li>Convolutional Neural Networks</li><li>CICIDS2017, UNSW-NB15</li><li>Adversarial Machine Learning</li></ul></div></div>
         <div class="block"><h2 class="label">Published in</h2><div class="body"><p>2025 10th International Conference on Communication and Electronics Systems (ICCES). Coimbatore, India, 28–30 October 2025.</p><p><a class="btn" href="https://ieeexplore.ieee.org/document/11337104" target="_blank" rel="noopener">Read it on IEEE Xplore <span class="arrow">↗</span></a></p><div class="paper-thumb"><img src="/publications/Qunatifying.webp" width="900" height="951" loading="lazy" decoding="async" alt="First page of Quantifying the Impact of Data Poisoning: A Case Study on CNN-based Intrusion Detection Systems" /></div></div></div>
@@ -96,7 +99,7 @@
       <div class="wrap">
         <span>© 2026 Mahendra Reddy · TechTyphoon</span>
         <span>Bengaluru · <span data-clock>IST</span></span>
-        <span class="note"><a class="link" href="mailto:hello@techtyphoon.me">hello@techtyphoon.me</a><a class="link" href="/privacy">Privacy</a><a class="link" href="#main">Back to top ↑</a></span>
+        <span class="note"><a class="link" href="mailto:hello@techtyphoon.me">hello@techtyphoon.me</a><a class="link" href="/resume/Mahendra-Reddy-Resume.pdf" download>Résumé</a><a class="link" href="/privacy">Privacy</a><a class="link" href="#main">Back to top ↑</a></span>
       </div>
     </footer>
     <script type="module" src="/js/main.js"></script>
