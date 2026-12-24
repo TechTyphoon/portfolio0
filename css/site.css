@@ -592,3 +592,9 @@ main{flex:1}
   .btn:hover,.proof-shot a:hover img,.phone-shots img:hover{transform:none}
   .nav a::before{transition:none}
 }
+
+/* calmer rhythm: less dead space between sections, one rule between them, not two */
+.section{padding-block:clamp(48px,6vw,88px)}
+.cta{padding-block:clamp(48px,6vw,88px)}
+.also li:last-child a,.writing-strip .paper:last-child,.research-strip .paper:last-child{border-bottom-color:transparent}
+.research-strip .papers-foot{justify-content:flex-start}
