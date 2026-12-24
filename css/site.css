@@ -447,7 +447,6 @@ main{flex:1}
 .consent-actions[hidden]{display:none}
 
 /* workbench homepage: hero list, proof blocks, ranking example */
-.hero-kicker{margin:0 0 18px;font-size:0.9375rem;color:var(--muted)}
 .built-list{list-style:none;margin:clamp(22px,2.6vw,30px) 0 0;padding:0;border-top:1px solid var(--line);max-width:56ch}
 .built-list a{display:grid;grid-template-columns:8.5em 1fr;gap:4px 16px;padding:12px 0;border-bottom:1px solid var(--line);min-height:44px;transition:color .2s}
 .built-list b{font-weight:600}
@@ -548,3 +547,48 @@ main{flex:1}
 .in-short dd{margin:0}
 @media (max-width:640px){.in-short{grid-template-columns:1fr;gap:2px}.in-short dd{margin-bottom:12px}}
 .paper .ask{display:block;color:var(--muted);font-size:0.9375rem;margin-top:4px}
+
+/* hover and press feedback: things you can open lift, move or light up.
+   Only on devices that really hover, and switched off by reduced motion. */
+@media (hover:hover) and (pointer:fine){
+  .brand{transition:color .2s}
+  .brand:hover{color:var(--accent-ink)}
+  .nav a::before{content:"";position:absolute;left:12px;right:12px;bottom:4px;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .25s var(--ease)}
+  .nav a:hover::before{transform:scaleX(1)}
+  .theme-btn svg{transition:transform .4s var(--ease)}
+  .theme-btn:hover svg{transform:rotate(45deg)}
+
+  .btn{transition:background .2s,color .2s,border-color .2s,transform .2s var(--ease),box-shadow .2s}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px -8px rgba(0,0,0,.35)}
+  .btn:active{transform:translateY(0);box-shadow:none}
+
+  .built-list a,.also a{position:relative;transition:padding-left .25s var(--ease),background .25s}
+  .built-list a::after,.also a::after{content:"→";position:absolute;right:4px;top:50%;transform:translate(-8px,-50%);opacity:0;color:var(--accent-ink);transition:opacity .2s,transform .25s var(--ease)}
+  .built-list a:hover,.also a:hover{padding-left:10px;background:linear-gradient(90deg,var(--bg-2),transparent)}
+  .built-list a:hover::after,.also a:hover::after{opacity:1;transform:translate(0,-50%)}
+
+  .paper a.row{transition:padding-left .25s var(--ease),background .25s}
+  .paper a.row:hover{padding-left:10px}
+  .paper a.row:hover h2,.paper a.row:hover h3{color:var(--accent-ink)}
+
+  .proof-shot a{display:block;border-radius:10px}
+  .proof-shot img{transition:transform .45s var(--ease),box-shadow .45s var(--ease)}
+  .proof-shot a:hover img{transform:translateY(-4px) scale(1.015);box-shadow:0 22px 44px -18px rgba(0,0,0,.35)}
+
+  .phone-shots img{transition:transform .45s var(--ease),box-shadow .45s var(--ease),opacity .3s}
+  .phone-shots:hover img{opacity:.75}
+  .phone-shots img:hover{opacity:1;transform:translateY(-10px) scale(1.04);box-shadow:0 26px 44px -20px rgba(0,0,0,.45)}
+
+  .redact{transition:border-color .3s,box-shadow .3s}
+  .redact:hover{border-color:var(--accent);box-shadow:0 18px 44px -26px rgba(0,0,0,.35)}
+  .rank-demo{transition:border-color .3s}
+  .rank-demo:hover{border-color:var(--accent)}
+
+  .card .media{transition:box-shadow .4s var(--ease)}
+  .card:hover .media{box-shadow:0 22px 44px -22px rgba(0,0,0,.4)}
+  .card:hover .media img{transform:scale(1.045)}
+}
+@media (prefers-reduced-motion:reduce){
+  .btn:hover,.proof-shot a:hover img,.phone-shots img:hover{transform:none}
+  .nav a::before{transition:none}
+}
