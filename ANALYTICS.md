@@ -38,6 +38,8 @@ Every event carries `page_id`, a fixed ID for the page (`home`, `case_snappdf`, 
 | `case_study_open` | click on a link to a case study (`/circuitsaathi`, `/project`...`/project4`) from another page | `project_id`, `link_location` |
 | `demo_open` | click on a live demo (circuitsaathi.tech, Carousel Studio) or first use of the homepage redaction illustration | `demo_id`, `link_location` |
 | `contact_click` | click on the email address, LinkedIn or X | `method` (`email`, `linkedin`, `x`), `link_location` |
+| `proof_open` | click through to GitHub or the Google Play listing. Interest in the work, not a lead | `method` (`github`, `google_play`), `link_location` |
+| `resume_download` | click on a résumé link | `link_location` |
 
 There is no contact form, so there is no `contact_submit`.
 
@@ -53,7 +55,7 @@ Set these in GA4 so it doesn't collect more than the code sends:
 - Admin > Data collection: **Google signals off**, **granular location and device data off**.
 - Admin > Data retention: **2 months**.
 - Admin > Custom definitions: add event-scoped dimensions `page_id`, `project_id`, `demo_id`, `method`, `link_location`.
-- Admin > Events: mark `contact_click` as a **key event**.
+- Admin > Events: mark `contact_click` as a **key event**. Don't mark `proof_open` or `resume_download`: a click isn't an enquiry. A real lead is an email that arrives.
 
 ### Checking it without sending anything
 

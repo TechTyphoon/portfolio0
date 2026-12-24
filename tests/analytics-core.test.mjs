@@ -44,7 +44,7 @@ test("sanitizeParams drops unknown keys and anything that isn't a short lowercas
   assert.deepEqual(sanitizeParams(null), {});
 });
 
-test("classifyLink maps links to the three tracked actions without leaking the target", () => {
+test("classifyLink maps links to the tracked actions without leaking the target", () => {
   assert.deepEqual(classifyLink("mailto:hello@techtyphoon.me?subject=Hi"), { name: "contact_click", params: { method: "email" } });
   assert.deepEqual(classifyLink("https://www.linkedin.com/in/s-mahendra-reddy/"), { name: "contact_click", params: { method: "linkedin" } });
   assert.deepEqual(classifyLink("https://x.com/TechTyph00n"), { name: "contact_click", params: { method: "x" } });
@@ -53,7 +53,10 @@ test("classifyLink maps links to the three tracked actions without leaking the t
   assert.deepEqual(classifyLink("https://circuitsaathi.tech/"), { name: "demo_open", params: { demo_id: "circuitsaathi" } });
   assert.deepEqual(classifyLink("https://carousel-studio-taupe.vercel.app"), { name: "demo_open", params: { demo_id: "carousel_studio" } });
   assert.equal(classifyLink("https://www.techtyphoon.me/blog"), null);
-  assert.equal(classifyLink("https://github.com/TechTyphoon"), null);
+  assert.deepEqual(classifyLink("https://github.com/TechTyphoon/snappdf-android"), { name: "proof_open", params: { method: "github" } });
+  assert.deepEqual(classifyLink("https://play.google.com/store/apps/details?id=com.techtyphoon.snappdf"), { name: "proof_open", params: { method: "google_play" } });
+  assert.deepEqual(classifyLink("https://www.techtyphoon.me/resume/Mahendra-Reddy-Resume.pdf"), { name: "resume_download", params: {} });
+  assert.equal(classifyLink("https://gist.github.com/someone"), null);
   assert.equal(classifyLink("https://evil.example/circuitsaathi.tech"), null);
   assert.equal(classifyLink("javascript:alert(1)"), null);
   // local debug: same-site links on localhost count as the site's own

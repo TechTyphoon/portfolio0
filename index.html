@@ -16,6 +16,7 @@
     <meta property="og:description" content="Mahendra Reddy (TechTyphoon), an AI software engineer in Bengaluru. I built SnapPDF, an offline Android PDF app, and BharatIntel, an AI news pipeline, and founded CircuitSaathi, a virtual electronics lab. Open to remote roles." />
     <meta property="og:url" content="https://www.techtyphoon.me/" />
     <meta property="og:image" content="https://www.techtyphoon.me/global/og-image.jpg?v=2" />
+    <meta property="og:image:alt" content="Mahendra Reddy, AI software engineer in Bengaluru: AI pipelines, Android apps and web tools, and 5 papers on IEEE Xplore." />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:locale" content="en_IN" />
@@ -25,6 +26,7 @@
     <meta name="twitter:title" content="Mahendra Reddy (TechTyphoon) | AI software engineer in Bengaluru" />
     <meta name="twitter:description" content="Mahendra Reddy (TechTyphoon), an AI software engineer in Bengaluru. I built SnapPDF, an offline Android PDF app, and BharatIntel, an AI news pipeline, and founded CircuitSaathi, a virtual electronics lab. Open to remote roles." />
     <meta name="twitter:image" content="https://www.techtyphoon.me/global/og-image.jpg?v=2" />
+    <meta name="twitter:image:alt" content="Mahendra Reddy, AI software engineer in Bengaluru: AI pipelines, Android apps and web tools, and 5 papers on IEEE Xplore." />
     <meta name="theme-color" content="#0d0d0c" media="(prefers-color-scheme: dark)" />
     <meta name="theme-color" content="#f5f4ef" media="(prefers-color-scheme: light)" />
     <script>(function(){var d=document.documentElement,t;d.classList.add("js");try{t=localStorage.getItem("theme")}catch(e){}if(t==="light"||t==="dark"){d.dataset.theme=t;d.dataset.themePref=t}else{d.dataset.themePref="system"}})()</script>
@@ -56,18 +58,19 @@
     <main id="main">
       <section class="hero wrap" aria-labelledby="hero-title">
         <div class="hero-intro">
-          <p class="hero-kicker">I’m Mahendra Reddy (TechTyphoon), an AI software engineer in Bengaluru, open to remote roles. I build full-stack features at EduTinker.</p>
-          <h1 id="hero-title">I built an offline PDF app and an AI news pipeline, and founded a virtual electronics lab.</h1>
-          <p class="hero-copy">Each one is here with a design decision and a way to check it. Start with <a class="link" href="#redact-title">the copy test from SnapPDF</a>: it shows why the app redraws a page instead of putting a black box on it.</p>
-          <ul class="built-list" aria-label="Main projects">
-            <li><a href="/project"><b>SnapPDF</b><span>Android PDF toolkit with no internet permission. On Google Play.</span></a></li>
-            <li><a href="/project2"><b>BharatIntel</b><span>Reads 15 news sources and writes one briefing PDF.</span></a></li>
-            <li><a href="/circuitsaathi"><b>CircuitSaathi</b><span>A breadboard lab with 28 experiments, live at circuitsaathi.tech. I founded it.</span></a></li>
-          </ul>
+          <p class="hero-kicker">Mahendra Reddy (TechTyphoon) · Bengaluru, India · open to remote roles</p>
+          <h1 id="hero-title">I’m an AI software engineer. I built SnapPDF on my own and shipped it to Google Play.</h1>
+          <p class="hero-copy">At EduTinker I build full-stack features. I also built BharatIntel, an LLM news pipeline, and founded CircuitSaathi, a virtual electronics lab. Five of my papers are on IEEE Xplore.</p>
           <div class="actions">
-            <a class="btn primary" href="/work">All my work</a>
-            <a class="btn" href="#contact-title">Work with me</a>
+            <a class="btn primary" href="/resume/Mahendra-Reddy-Resume.pdf" download>Download résumé <span class="btn-note">PDF</span></a>
+            <a class="btn" href="mailto:hello@techtyphoon.me">Email me</a>
           </div>
+          <ul class="built-list" aria-label="Main projects">
+            <li><a href="/project" aria-labelledby="n-snappdf" aria-describedby="n-snappdf-d"><b id="n-snappdf">SnapPDF</b><span id="n-snappdf-d">Offline Android PDF app, on Google Play.</span></a></li>
+            <li><a href="/project2" aria-labelledby="n-bharatintel" aria-describedby="n-bharatintel-d"><b id="n-bharatintel">BharatIntel</b><span id="n-bharatintel-d">LLM pipeline that writes a daily news briefing.</span></a></li>
+            <li><a href="/circuitsaathi" aria-labelledby="n-circuitsaathi" aria-describedby="n-circuitsaathi-d"><b id="n-circuitsaathi">CircuitSaathi</b><span id="n-circuitsaathi-d">Virtual electronics lab, live at circuitsaathi.tech.</span></a></li>
+          </ul>
+          <p class="hero-more"><a class="link" href="/work">All five projects</a></p>
         </div>
         <div class="hero-demo">
           <section class="redact" aria-labelledby="redact-title" data-redact-demo>
@@ -114,7 +117,7 @@
         <article class="proof proof-bharat" aria-labelledby="bharat-title">
           <div class="proof-text">
             <h3 id="bharat-title"><a href="/project2">BharatIntel</a></h3>
-            <p class="proof-lede">A news pipeline that picks 25 stories per run from 15 sources. Left alone, one busy section would fill the briefing.</p>
+            <p class="proof-lede">A news pipeline that collects 15 sources and puts 25 stories in each briefing. Left alone, one busy section would fill it.</p>
             <p><b>The decision:</b> once a section has a story in the briefing, its next story loses 15% of its score, the one after that 30%, then 45%. The cut never goes past 50%, so a big story still gets in.</p>
             <p class="proof-check"><b class="ink-tag">Check it</b> The rule is <a class="link" href="https://github.com/TechTyphoon/BharatIntel/blob/main/agents/ranker/composite.py" target="_blank" rel="noopener">composite.py in the repo</a>, and the weights are in <a class="link" href="/blog/ai-news-ranking">my post on the ranking</a>.</p>
           </div>
@@ -146,7 +149,7 @@
           <div class="proof-text">
             <h3 id="circuit-title"><a href="/circuitsaathi">CircuitSaathi</a></h3>
             <p class="proof-lede">A browser lab where ECE and EEE students practise the college experiment before the real practical. I founded it as an ECE student.</p>
-            <p><b>The decision:</b> resistors and capacitors are a little off their marked value, the way real parts are. The screenshot shows it: a 1 kΩ resistor reads 995 Ω. The ammeter also has 1 Ω inside, so wiring it across the supply blows its fuse.</p>
+            <p><b>The decision:</b> resistors and capacitors are a little off their marked value, the way real parts are. The screenshot shows it: a 1 kΩ resistor reads 995 Ω.</p>
             <p class="proof-check"><b class="ink-tag">Check it</b> <a class="link" href="https://circuitsaathi.tech/" target="_blank" rel="noopener">Open circuitsaathi.tech</a> and run the Ohm’s law experiment. No account needed.</p>
           </div>
         </article>
@@ -154,20 +157,20 @@
         <article class="proof proof-snap" aria-labelledby="snap-title">
           <div class="proof-text">
             <h3 id="snap-title"><a href="/project">SnapPDF</a></h3>
-            <p class="proof-lede">I built it because every PDF app I tried wanted my files on its servers. The release build asks for no internet and no storage permission.</p>
+            <p class="proof-lede">Every PDF app I tried wanted my files on its servers. SnapPDF’s release build asks for no internet or storage permission.</p>
             <p><b>The decision:</b> a redacted page is redrawn as a 200 DPI image, and the app refuses to save if any text can still be read from it. The cost is that a redacted page can’t be searched any more.</p>
             <p class="proof-check"><b class="ink-tag">Check it</b> Try the demo at the top of this page, <a class="link" href="https://play.google.com/store/apps/details?id=com.techtyphoon.snappdf" target="_blank" rel="noopener">get the app on Google Play</a>, or read <a class="link" href="https://github.com/TechTyphoon/snappdf-android" target="_blank" rel="noopener">the code on GitHub</a> and <a class="link" href="/blog/pdf-redaction">the redaction post</a>.</p>
           </div>
           <figure class="proof-shot">
-            <div class="phone-shots"><img src="/work/snappdf-app-home.webp" width="432" height="770" alt="SnapPDF home screen: search, scan a document, open a PDF, and quick actions such as compress, merge and sign" decoding="async" loading="lazy" /><img src="/work/snappdf-app-tools.webp" width="432" height="770" alt="SnapPDF tools list: merge, organize, split and extract pages, then edit, sign, fill forms and watermark" decoding="async" loading="lazy" /><img src="/work/snappdf-app-edit.webp" width="432" height="770" alt="Editing a sample PDF in SnapPDF, with an Approved stamp being placed on the page" decoding="async" loading="lazy" /></div>
+            <div class="phone-shots" tabindex="0" role="group" aria-label="SnapPDF screenshots"><img src="/work/snappdf-app-home.webp" width="432" height="770" alt="SnapPDF home screen: search, scan a document, open a PDF, and quick actions such as compress, merge and sign" decoding="async" loading="lazy" /><img src="/work/snappdf-app-tools.webp" width="432" height="770" alt="SnapPDF tools list: merge, organize, split and extract pages, then edit, sign, fill forms and watermark" decoding="async" loading="lazy" /><img src="/work/snappdf-app-edit.webp" width="432" height="770" alt="Editing a sample PDF in SnapPDF, with an Approved stamp being placed on the page" decoding="async" loading="lazy" /></div>
             <figcaption>SnapPDF’s Google Play screenshots. The document in the third one is a sample.</figcaption>
           </figure>
         </article>
 
         <ul class="also" aria-label="Other projects">
-          <li><a href="/project3"><b>Finance Backend</b><span>A records API where only admins change anything, and nobody can lock out the last admin.</span></a></li>
-          <li><a href="/project4"><b>Carousel Studio</b><span>Turns one sentence into a social media carousel.</span></a></li>
-          <li><a href="https://github.com/TechTyphoon" target="_blank" rel="me noopener"><b>GitHub</b><span>Smaller builds and experiments, half-finished ones included.</span></a></li>
+          <li><a href="/project3" aria-labelledby="n-finance-backend" aria-describedby="n-finance-backend-d"><b id="n-finance-backend">Finance Backend</b><span id="n-finance-backend-d">Role-based records API in Spring Boot.</span></a></li>
+          <li><a href="/project4" aria-labelledby="n-carousel-studio" aria-describedby="n-carousel-studio-d"><b id="n-carousel-studio">Carousel Studio</b><span id="n-carousel-studio-d">Turns one sentence into a social media carousel.</span></a></li>
+          <li><a href="https://github.com/TechTyphoon" target="_blank" rel="me noopener" aria-labelledby="n-github" aria-describedby="n-github-d"><b id="n-github">GitHub</b><span id="n-github-d">Smaller builds and experiments.</span></a></li>
         </ul>
       </section>
 
@@ -176,8 +179,7 @@
           <h2 id="writing-title">Writing</h2>
           <a class="link" href="/blog">All posts</a>
         </div>
-        <p class="research-intro">I write up what I build and what goes wrong. Each post answers one question:</p>
-        <ul class="papers">
+                <ul class="papers">
           <li class="paper"><a class="row" href="/blog/pdf-redaction">
             <span class="topic">SnapPDF</span>
             <h3>Why doesn’t a black box over PDF text hide it, and what does real redaction cost?</h3>
@@ -188,16 +190,6 @@
             <h3>How does BharatIntel decide which story goes first in the briefing?</h3>
             <span class="venue">10 Dec 2026</span>
           </a></li>
-          <li class="paper"><a class="row" href="/blog/github-account-suspension">
-            <span class="topic">GitHub</span>
-            <h3>What can you do when GitHub suspends your account with no notice?</h3>
-            <span class="venue">9 Dec 2026</span>
-          </a></li>
-          <li class="paper"><a class="row" href="/blog/android-banking-trojan">
-            <span class="topic">Android security</span>
-            <h3>How did a fake app from a Telegram link take over my phone?</h3>
-            <span class="venue">9 Dec 2026</span>
-          </a></li>
         </ul>
       </section>
 
@@ -206,31 +198,31 @@
           <h2 id="research-title">Research</h2>
           <a class="link" href="/research">All papers</a>
         </div>
-        <p class="research-intro">During my B.Tech in Electronics and Communication at Amrita, Bengaluru, I wrote papers on edge AI, federated learning and security. These are on IEEE Xplore:</p>
+        <p class="research-intro">Five papers on IEEE Xplore from my B.Tech at Amrita, Bengaluru. Each page says what the paper asks, how, and what it found.</p>
         <ul class="papers">
           <li class="paper"><a class="row" href="/publication4">
             <span class="topic">Federated learning</span>
-            <h3>RAFL: Resource-Aware Federated Learning with Adaptive Edge Coordination</h3>
+            <h3>How do you train one model across IoT devices that differ in speed, network and data?</h3>
             <span class="venue">IEEE ICECA 2025</span>
-          </a></li>
-          <li class="paper"><a class="row" href="/publication5">
-            <span class="topic">IoT security</span>
-            <h3>Blockchain-Integrated AI for Secure Data Transmission in IoT Ecosystems</h3>
-            <span class="venue">IEEE ICRTEECT 2025</span>
           </a></li>
           <li class="paper"><a class="row" href="/publication3">
             <span class="topic">Adversarial ML</span>
-            <h3>Quantifying the Impact of Data Poisoning: A Case Study on CNN-based Intrusion Detection Systems</h3>
+            <h3>How much does poisoned training data blind a CNN intrusion detector?</h3>
             <span class="venue">IEEE ICCES 2025</span>
           </a></li>
           <li class="paper"><a class="row" href="/publication1">
             <span class="topic">Edge AI</span>
-            <h3>A Comparative Study of Lightweight Deep Learning Models for Real-Time Object Detection on Edge Devices</h3>
+            <h3>Which small object-detection model suits a phone or edge device?</h3>
             <span class="venue">IEEE ICCES 2025</span>
+          </a></li>
+          <li class="paper"><a class="row" href="/publication5">
+            <span class="topic">IoT security</span>
+            <h3>Can a blockchain ledger keep IoT data trustworthy when AI detectors can be attacked?</h3>
+            <span class="venue">IEEE ICRTEECT 2025</span>
           </a></li>
           <li class="paper"><a class="row" href="/publication2">
             <span class="topic">Computer vision</span>
-            <h3>Advances in Automated Vehicle Detection and Counting Systems</h3>
+            <h3>Can YOLO models detect and count vehicles in real time?</h3>
             <span class="venue">IEEE ICONAT 2025</span>
           </a></li>
         </ul>
@@ -239,8 +231,9 @@
 
       <section class="cta wrap" aria-labelledby="contact-title">
         <h2 id="contact-title" tabindex="-1">Hiring an AI software engineer?</h2>
-        <p class="cta-copy">I’m looking for a remote role where I can own features from the model to the screen. Tell me about the team and what you need built, and I’ll reply with the work here that’s closest to it.</p>
+        <p class="cta-copy">I’m looking for a remote role where I own features from the model to the screen. Tell me what your team is building.</p>
         <a class="mail link" href="mailto:hello@techtyphoon.me">hello@techtyphoon.me</a>
+        <p class="cta-resume"><a class="btn" href="/resume/Mahendra-Reddy-Resume.pdf" download>Download résumé <span class="btn-note">PDF</span></a></p>
         <p class="cta-note">I’m in Bengaluru, on IST (UTC+5:30). I also take <a class="link" href="/freelance">freelance work</a>.</p>
         <div class="socials">
           <a href="https://github.com/TechTyphoon" rel="me noopener" target="_blank">GitHub</a>
@@ -253,7 +246,7 @@
       <div class="wrap">
         <span>© 2026 Mahendra Reddy · TechTyphoon</span>
         <span>Bengaluru · <span data-clock>IST</span></span>
-        <span class="note"><a class="link" href="mailto:hello@techtyphoon.me">hello@techtyphoon.me</a><a class="link" href="/privacy">Privacy</a><a class="link" href="#main">Back to top ↑</a></span>
+        <span class="note"><a class="link" href="mailto:hello@techtyphoon.me">hello@techtyphoon.me</a><a class="link" href="/resume/Mahendra-Reddy-Resume.pdf" download>Résumé</a><a class="link" href="/privacy">Privacy</a><a class="link" href="#main">Back to top ↑</a></span>
       </div>
     </footer>
     <script type="module" src="/js/main.js"></script>
